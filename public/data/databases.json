@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "category": "Databases",
+    "slug": "databases",
+    "count": 5,
+    "generatedAt": "2026-07-22T05:37:00.288Z"
+  },
+  "commands": [
+    {
+      "id": "psql_connect",
+      "command": {
+        "windows": "psql -U postgres",
+        "mac": "psql -U postgres",
+        "linux": "psql -U postgres"
+      },
+      "title": "Connect to PostgreSQL with psql",
+      "descriptionShort": "Open an interactive PostgreSQL shell.",
+      "descriptionLong": "`psql` is the official PostgreSQL command-line client. Once connected you get an interactive prompt where you can run SQL and backslash meta-commands. `-U` sets the user, `-h` the host, `-d` the database, `-p` the port.",
+      "searchKeywords": [
+        "psql",
+        "postgresql cli",
+        "connect to postgres",
+        "psql -U postgres",
+        "postgres shell"
+      ],
+      "intentKeywords": [
+        "open a postgres shell",
+        "connect to a postgresql database"
+      ],
+      "category": "Databases",
+      "subcategory": "PostgreSQL",
+      "variants": [
+        "psql -U postgres",
+        "psql -U <user> -d <database> -h <host>",
+        "psql -U postgres -d mydb"
+      ],
+      "examples": [
+        {
+          "scenario": "Connect to a local postgres instance as the postgres superuser",
+          "commandLine": "psql -U postgres",
+          "expectedOutputOrEffect": "Opens the psql prompt: postgres=#",
+          "notes": "On Linux you may need: sudo -u postgres psql"
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-U <user>",
+          "meaning": "PostgreSQL username to connect as"
+        },
+        {
+          "flag": "-d <db>",
+          "meaning": "Database to connect to"
+        },
+        {
+          "flag": "-h <host>",
+          "meaning": "Host (default: localhost)"
+        },
+        {
+          "flag": "-p <port>",
+          "meaning": "Port (default: 5432)"
+        }
+      ],
+      "relatedCommands": [
+        "psql_commands",
+        "kubectl_port_forward",
+        "ssh_tunnel_local"
+      ]
+    },
+    {
+      "id": "psql_commands",
+      "command": {
+        "windows": "\\l  \\c  \\dt  \\d",
+        "mac": "\\l  \\c  \\dt  \\d",
+        "linux": "\\l  \\c  \\dt  \\d"
+      },
+      "title": "Common psql meta-commands",
+      "descriptionShort": "Navigate databases and tables inside the psql shell.",
+      "descriptionLong": "psql has backslash meta-commands that aren't SQL — they're psql shortcuts. The most essential: `\\l` lists databases, `\\c <db>` connects to one, `\\dt` lists tables, `\\d <table>` describes a table's columns, `\\q` quits.",
+      "searchKeywords": [
+        "psql commands",
+        "psql backslash",
+        "list databases postgres",
+        "list tables postgres",
+        "\\l \\c \\dt \\d \\q"
+      ],
+      "intentKeywords": [
+        "list all databases in postgres",
+        "list tables in postgres",
+        "describe a table in postgres"
+      ],
+      "category": "Databases",
+      "subcategory": "PostgreSQL",
+      "variants": [
+        "\\l",
+        "\\c <database>",
+        "\\dt",
+        "\\dt <schema>.*",
+        "\\d <table>",
+        "\\dn (list schemas)",
+        "\\q"
+      ],
+      "examples": [
+        {
+          "scenario": "Switch to a database and list its tables",
+          "commandLine": "\\c myapp\n\\dt",
+          "expectedOutputOrEffect": "Connected to myapp database, then lists all tables in the public schema",
+          "notes": "\\dt+ also shows table sizes."
+        },
+        {
+          "scenario": "Inspect the columns and indexes of a specific table",
+          "commandLine": "\\d users",
+          "expectedOutputOrEffect": "Shows column names, types, nullable, defaults, and any indexes on the users table",
+          "notes": "\\d+ includes storage, comments, and statistics."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "psql_connect"
+      ]
+    },
+    {
+      "id": "psql_query",
+      "command": {
+        "windows": "SELECT / INSERT / UPDATE / DELETE",
+        "mac": "SELECT / INSERT / UPDATE / DELETE",
+        "linux": "SELECT / INSERT / UPDATE / DELETE"
+      },
+      "title": "Run SQL queries in psql",
+      "descriptionShort": "Execute SELECT, INSERT, UPDATE, DELETE, and other SQL inside psql.",
+      "descriptionLong": "Standard SQL works directly in the psql shell. Every statement must end with a semicolon. Use `\\e` to open your $EDITOR for multi-line queries. Run a SQL file with `\\i file.sql` or from the shell with `psql -U postgres -d mydb -f file.sql`.",
+      "searchKeywords": [
+        "psql select",
+        "sql query postgres",
+        "insert postgres",
+        "update postgres",
+        "psql run sql file"
+      ],
+      "intentKeywords": [
+        "run a sql query in postgres",
+        "query a postgres table",
+        "execute a sql file in postgres"
+      ],
+      "category": "Databases",
+      "subcategory": "PostgreSQL",
+      "variants": [
+        "SELECT * FROM users LIMIT 10;",
+        "SELECT COUNT(*) FROM orders WHERE status = 'pending';",
+        "\\i /path/to/migration.sql",
+        "psql -U postgres -d mydb -c \"SELECT COUNT(*) FROM events;\""
+      ],
+      "examples": [
+        {
+          "scenario": "Count rows in a table from the command line without entering the shell",
+          "commandLine": "psql -U postgres -d myapp -c \"SELECT COUNT(*) FROM events WHERE created_at > NOW() - INTERVAL '1 day';\"",
+          "expectedOutputOrEffect": "Returns the count of events in the last 24 hours",
+          "notes": "-c lets you run a one-off query without entering the interactive shell."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-c '<sql>'",
+          "meaning": "Run a single SQL command non-interactively"
+        },
+        {
+          "flag": "-f <file>",
+          "meaning": "Execute a SQL file"
+        }
+      ],
+      "relatedCommands": [
+        "psql_connect",
+        "psql_commands"
+      ]
+    },
+    {
+      "id": "mysql_connect",
+      "command": {
+        "windows": "mysql -u root -p",
+        "mac": "mysql -u root -p",
+        "linux": "mysql -u root -p"
+      },
+      "title": "Connect to MySQL with the CLI",
+      "descriptionShort": "Open an interactive MySQL shell as a specified user.",
+      "descriptionLong": "`mysql -u root -p` connects to a local MySQL server as root, prompting for the password. Add `-h <host>` for remote connections, `-D <database>` to connect straight to a database, and `-e '<sql>'` to run a one-off query non-interactively.",
+      "searchKeywords": [
+        "mysql",
+        "mysql cli",
+        "connect to mysql",
+        "mysql -u root -p",
+        "mysql shell"
+      ],
+      "intentKeywords": [
+        "open a mysql shell",
+        "connect to a mysql database"
+      ],
+      "category": "Databases",
+      "subcategory": "MySQL",
+      "variants": [
+        "mysql -u root -p",
+        "mysql -u <user> -p -h <host> -D <database>",
+        "mysql -u root -p mydb -e 'SELECT COUNT(*) FROM orders;'"
+      ],
+      "examples": [
+        {
+          "scenario": "Connect to a remote MySQL instance and select a database immediately",
+          "commandLine": "mysql -u app_user -p -h db.internal -D myapp",
+          "expectedOutputOrEffect": "Prompts for password, then opens the mysql prompt already in the myapp database",
+          "notes": "Avoid -p<password> (no space) in scripts — use a .my.cnf credentials file instead."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-u <user>",
+          "meaning": "MySQL username"
+        },
+        {
+          "flag": "-p",
+          "meaning": "Prompt for password"
+        },
+        {
+          "flag": "-h <host>",
+          "meaning": "Host (default: localhost)"
+        },
+        {
+          "flag": "-D <db>",
+          "meaning": "Database to use on connect"
+        },
+        {
+          "flag": "-e '<sql>'",
+          "meaning": "Execute a one-off SQL query and exit"
+        }
+      ],
+      "relatedCommands": [
+        "mysql_commands"
+      ]
+    },
+    {
+      "id": "mysql_commands",
+      "command": {
+        "windows": "SHOW DATABASES; USE db; SHOW TABLES;",
+        "mac": "SHOW DATABASES; USE db; SHOW TABLES;",
+        "linux": "SHOW DATABASES; USE db; SHOW TABLES;"
+      },
+      "title": "Common MySQL shell commands",
+      "descriptionShort": "Navigate databases and tables inside the MySQL shell.",
+      "descriptionLong": "Key commands inside the MySQL prompt: `SHOW DATABASES;` lists all databases, `USE <db>;` switches to one, `SHOW TABLES;` lists tables in the current database, `DESCRIBE <table>;` shows column definitions, `EXIT` or `\\q` quits.",
+      "searchKeywords": [
+        "mysql show databases",
+        "mysql list tables",
+        "mysql use database",
+        "mysql describe table",
+        "show tables mysql"
+      ],
+      "intentKeywords": [
+        "list all databases in mysql",
+        "list tables in mysql database",
+        "describe a mysql table"
+      ],
+      "category": "Databases",
+      "subcategory": "MySQL",
+      "variants": [
+        "SHOW DATABASES;",
+        "USE <database>;",
+        "SHOW TABLES;",
+        "DESCRIBE <table>;",
+        "SHOW CREATE TABLE <table>\\G"
+      ],
+      "examples": [
+        {
+          "scenario": "Switch to a database and check its tables",
+          "commandLine": "USE myapp;\nSHOW TABLES;",
+          "expectedOutputOrEffect": "Sets the active database to myapp, then lists all tables in it",
+          "notes": "All MySQL keywords are case-insensitive, but convention is UPPER CASE for SQL and lowercase for identifiers."
+        },
+        {
+          "scenario": "Inspect a table structure",
+          "commandLine": "DESCRIBE users;",
+          "expectedOutputOrEffect": "Shows Field, Type, Null, Key, Default, Extra for each column in the users table",
+          "notes": "SHOW CREATE TABLE users\\G shows the full CREATE TABLE statement."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "mysql_connect"
+      ]
+    }
+  ]
+}

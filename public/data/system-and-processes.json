@@ -2,8 +2,8 @@
   "meta": {
     "category": "System & Processes",
     "slug": "system-and-processes",
-    "count": 16,
-    "generatedAt": "2026-07-22T05:30:56.218Z"
+    "count": 19,
+    "generatedAt": "2026-07-22T05:37:00.285Z"
   },
   "commands": [
     {
@@ -765,6 +765,167 @@
       "relatedCommands": [
         "export",
         "alias"
+      ]
+    },
+    {
+      "id": "pgrep_pkill",
+      "command": {
+        "windows": "tasklist / taskkill (cmd)",
+        "mac": "pgrep / pkill",
+        "linux": "pgrep / pkill"
+      },
+      "title": "Find or kill processes by name",
+      "descriptionShort": "Search for a process by name and optionally kill it — without needing its PID first.",
+      "descriptionLong": "`pgrep` finds the PID(s) of processes matching a name pattern. `pkill` does the same search but sends a signal (default SIGTERM) to each match. Much faster than `ps aux | grep` + `kill` when you know the process name.",
+      "searchKeywords": [
+        "pgrep",
+        "pkill",
+        "find process by name",
+        "kill process by name",
+        "taskkill"
+      ],
+      "intentKeywords": [
+        "find pid by name",
+        "kill a process by name without knowing its pid"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System monitoring and management",
+      "variants": [
+        "pgrep <name>",
+        "pkill <name>",
+        "pkill -9 <name>",
+        "pgrep -l <name>"
+      ],
+      "examples": [
+        {
+          "scenario": "Kill all Python processes that are stuck",
+          "commandLine": "pkill python",
+          "expectedOutputOrEffect": "SIGTERM is sent to every process whose name matches 'python'",
+          "notes": "Use pkill -9 for a forceful kill if SIGTERM is ignored."
+        },
+        {
+          "scenario": "Find the PID of nginx without scrolling through ps aux",
+          "commandLine": "pgrep -l nginx",
+          "expectedOutputOrEffect": "1234 nginx\n1235 nginx:worker",
+          "notes": "-l shows the process name alongside the PID."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-l",
+          "meaning": "List the process name alongside the PID"
+        },
+        {
+          "flag": "-9",
+          "meaning": "(pkill) Send SIGKILL — force kill, cannot be ignored"
+        }
+      ],
+      "relatedCommands": [
+        "ps",
+        "kill",
+        "top_htop"
+      ]
+    },
+    {
+      "id": "uptime",
+      "command": {
+        "windows": "systeminfo | findstr 'Boot Time'",
+        "mac": "uptime",
+        "linux": "uptime"
+      },
+      "title": "Show system uptime and load average",
+      "descriptionShort": "See how long the system has been running and its current load.",
+      "descriptionLong": "`uptime` prints the current time, how long the system has been up, the number of logged-in users, and the 1/5/15-minute CPU load averages. Load averages above the number of CPU cores indicate the system is overloaded.",
+      "searchKeywords": [
+        "uptime",
+        "system uptime",
+        "load average",
+        "server uptime",
+        "how long running"
+      ],
+      "intentKeywords": [
+        "check how long the server has been running",
+        "see the cpu load average"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System information",
+      "variants": [
+        "uptime",
+        "uptime -p (human-readable on Linux)"
+      ],
+      "examples": [
+        {
+          "scenario": "Quick sanity check that a server rebooted (or didn't)",
+          "commandLine": "uptime",
+          "expectedOutputOrEffect": "14:32:01 up 3 days, 4:12, 2 users, load average: 0.42, 0.38, 0.31",
+          "notes": "Load avg > number of CPU cores means the system is under pressure."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-p",
+          "meaning": "Print uptime in a pretty human-readable format (Linux only)"
+        }
+      ],
+      "relatedCommands": [
+        "top_htop",
+        "free",
+        "df"
+      ]
+    },
+    {
+      "id": "whoami_hostname",
+      "command": {
+        "windows": "whoami / hostname",
+        "mac": "whoami / hostname",
+        "linux": "whoami / hostname"
+      },
+      "title": "Show current user and machine name",
+      "descriptionShort": "Print the user you're running as and the name of the current host.",
+      "descriptionLong": "`whoami` prints the effective username of the current session — useful to confirm you're root or a specific service account before running dangerous commands. `hostname` prints the machine's network name.",
+      "searchKeywords": [
+        "whoami",
+        "hostname",
+        "current user",
+        "who am i",
+        "machine name",
+        "server name"
+      ],
+      "intentKeywords": [
+        "check which user i am logged in as",
+        "find the hostname of this machine"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System information",
+      "variants": [
+        "whoami",
+        "hostname",
+        "hostname -I (show all IPs on Linux)"
+      ],
+      "examples": [
+        {
+          "scenario": "Confirm you are NOT running as root before a destructive command",
+          "commandLine": "whoami",
+          "expectedOutputOrEffect": "ramesh",
+          "notes": "If output is 'root', be extra careful."
+        },
+        {
+          "scenario": "Find the IP addresses assigned to this server",
+          "commandLine": "hostname -I",
+          "expectedOutputOrEffect": "10.0.1.5 172.17.0.1",
+          "notes": "Useful when you've just SSH'd into a new machine."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-I",
+          "meaning": "(hostname, Linux) Print all assigned IP addresses"
+        }
+      ],
+      "relatedCommands": [
+        "id_groups",
+        "uname",
+        "ip_addr"
       ]
     }
   ]

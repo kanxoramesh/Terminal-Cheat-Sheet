@@ -2,8 +2,8 @@
   "meta": {
     "category": "Networking",
     "slug": "networking",
-    "count": 15,
-    "generatedAt": "2026-07-22T05:30:56.219Z"
+    "count": 18,
+    "generatedAt": "2026-07-22T05:37:00.286Z"
   },
   "commands": [
     {
@@ -778,6 +778,164 @@
       "relatedCommands": [
         "ping",
         "dig"
+      ]
+    },
+    {
+      "id": "netstat",
+      "command": {
+        "windows": "netstat -ano",
+        "mac": "netstat -tulpn",
+        "linux": "ss -tulpn / netstat -tulpn"
+      },
+      "title": "Show active network connections and listening ports",
+      "descriptionShort": "List all open ports and established connections on the machine.",
+      "descriptionLong": "`netstat -tulpn` shows all TCP (-t) and UDP (-u) ports that are listening (-l), with the process name (-p) and numeric addresses (-n). On modern Linux systems `ss` (already covered) is preferred, but netstat is still widely available and works identically on Mac and older Linux.",
+      "searchKeywords": [
+        "netstat",
+        "open ports",
+        "listening ports",
+        "active connections",
+        "netstat -tulpn"
+      ],
+      "intentKeywords": [
+        "see all open ports on this machine",
+        "find what port a service is listening on"
+      ],
+      "category": "Networking",
+      "subcategory": "Networking",
+      "variants": [
+        "netstat -tulpn",
+        "netstat -ano (Windows)",
+        "netstat -an | grep LISTEN"
+      ],
+      "examples": [
+        {
+          "scenario": "Find all ports currently listening for incoming connections",
+          "commandLine": "netstat -tulpn",
+          "expectedOutputOrEffect": "Lists proto, local address:port, state, and process for each listening socket",
+          "notes": "On modern Linux, ss -tulpn is faster and more feature-rich but identical output."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-t",
+          "meaning": "Show TCP sockets"
+        },
+        {
+          "flag": "-u",
+          "meaning": "Show UDP sockets"
+        },
+        {
+          "flag": "-l",
+          "meaning": "Show only listening sockets"
+        },
+        {
+          "flag": "-p",
+          "meaning": "Show the process name/PID owning each socket"
+        },
+        {
+          "flag": "-n",
+          "meaning": "Show numeric addresses instead of resolving hostnames"
+        }
+      ],
+      "relatedCommands": [
+        "ss",
+        "lsof",
+        "nc"
+      ]
+    },
+    {
+      "id": "nslookup",
+      "command": {
+        "windows": "nslookup",
+        "mac": "nslookup",
+        "linux": "nslookup"
+      },
+      "title": "Query DNS interactively",
+      "descriptionShort": "Look up DNS records for a hostname or IP address.",
+      "descriptionLong": "`nslookup` is available on all platforms (Linux, Mac, Windows) and is the most portable DNS lookup tool. It can query a specific DNS server by passing its address as a second argument. For more detailed output on Linux/Mac, prefer `dig`.",
+      "searchKeywords": [
+        "nslookup",
+        "dns lookup",
+        "resolve hostname",
+        "reverse dns",
+        "dns query"
+      ],
+      "intentKeywords": [
+        "look up what ip a domain resolves to",
+        "cross platform dns lookup"
+      ],
+      "category": "Networking",
+      "subcategory": "Networking",
+      "variants": [
+        "nslookup <domain>",
+        "nslookup <domain> 8.8.8.8"
+      ],
+      "examples": [
+        {
+          "scenario": "Check DNS resolution from a Windows machine",
+          "commandLine": "nslookup api.example.com",
+          "expectedOutputOrEffect": "Server: <your DNS>\nAddress: 10.0.0.1\nName: api.example.com\nAddress: 52.20.1.4",
+          "notes": "Works identically on Windows, Mac, and Linux — use when dig is unavailable."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "dig",
+        "ping",
+        "curl"
+      ]
+    },
+    {
+      "id": "ssh_add",
+      "command": {
+        "windows": "ssh-add",
+        "mac": "ssh-add",
+        "linux": "ssh-add"
+      },
+      "title": "Add a private key to the SSH agent",
+      "descriptionShort": "Load a private key into the running ssh-agent so you don't re-enter its passphrase.",
+      "descriptionLong": "`ssh-add` registers a private key with the in-memory `ssh-agent`. Once added, SSH connections and git operations use the cached key automatically without prompting for the passphrase again. On macOS, add `-K` (older) or `--apple-use-keychain` (Ventura+) to persist across reboots.",
+      "searchKeywords": [
+        "ssh-add",
+        "ssh agent",
+        "add key to agent",
+        "passphrase once",
+        "ssh-add ~/.ssh/id_rsa"
+      ],
+      "intentKeywords": [
+        "add my ssh key so i stop being asked for a passphrase",
+        "load key into ssh agent"
+      ],
+      "category": "Networking",
+      "subcategory": "SSH and remote access",
+      "variants": [
+        "ssh-add ~/.ssh/id_rsa",
+        "ssh-add ~/.ssh/id_ed25519",
+        "ssh-add -l (list loaded keys)"
+      ],
+      "examples": [
+        {
+          "scenario": "Add your key once at the start of a session",
+          "commandLine": "ssh-add ~/.ssh/id_ed25519",
+          "expectedOutputOrEffect": "Identity added: /home/ramesh/.ssh/id_ed25519",
+          "notes": "Run ssh-add -l to confirm which keys are loaded. Keys are cleared when the agent or session ends."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-l",
+          "meaning": "List all identities currently held by the agent"
+        },
+        {
+          "flag": "-D",
+          "meaning": "Delete all identities from the agent"
+        }
+      ],
+      "relatedCommands": [
+        "ssh_keygen",
+        "ssh",
+        "ssh_copy_id"
       ]
     }
   ]
