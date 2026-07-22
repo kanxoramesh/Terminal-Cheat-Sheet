@@ -1,0 +1,265 @@
+[
+  {
+    "id": "grep_context_after",
+    "command": {
+      "windows": "Select-String -Path <file> -Pattern \"RestartPolicy\" -Context 0,5",
+      "mac": "grep -A 5 RestartPolicy <file>",
+      "linux": "grep -A 5 RestartPolicy <file>"
+    },
+    "title": "Show matching line and following context",
+    "descriptionShort": "Print matching lines plus N lines after each match.",
+    "descriptionLong": "Useful when you need surrounding context after a match, such as checking Docker inspect output blocks. `-A 5` means print 5 lines after each matching line.",
+    "searchKeywords": [
+      "grep -A",
+      "grep context",
+      "grep after",
+      "RestartPolicy",
+      "show lines after match"
+    ],
+    "intentKeywords": [
+      "show 5 lines after match",
+      "view RestartPolicy block",
+      "get context after grep"
+    ],
+    "category": "Files & Directories",
+    "subcategory": "Searching and finding",
+    "variants": [
+      "grep -A <N> <pattern> <file>",
+      "grep -A 5 RestartPolicy <file>",
+      "grep -A 10 ERROR app.log"
+    ],
+    "examples": [
+      {
+        "scenario": "Show RestartPolicy details from docker inspect output file",
+        "commandLine": "grep -A 5 RestartPolicy inspect-output.json",
+        "expectedOutputOrEffect": "Prints the RestartPolicy line and next 5 lines.",
+        "notes": "Your requested example: `grep -A 5 RestartPolicy`."
+      }
+    ],
+    "flags": [
+      {
+        "flag": "-A <N>",
+        "meaning": "Print N lines After each match"
+      }
+    ],
+    "relatedCommands": [
+      "grep",
+      "grep_context_before_after",
+      "docker_inspect"
+    ]
+  },
+  {
+    "id": "grep_context_before_after",
+    "command": {
+      "windows": "Select-String -Path <file> -Pattern <pattern> -Context 3,3",
+      "mac": "grep -C 3 <pattern> <file>",
+      "linux": "grep -C 3 <pattern> <file>"
+    },
+    "title": "Show context before and after matches",
+    "descriptionShort": "Print lines around each match (before and after).",
+    "descriptionLong": "`-C N` shows N lines before and after each match. Great for debugging logs where one line alone is not enough.",
+    "searchKeywords": [
+      "grep -C",
+      "grep context before after",
+      "surrounding lines",
+      "log debugging"
+    ],
+    "intentKeywords": [
+      "show surrounding lines",
+      "view context around error"
+    ],
+    "category": "Files & Directories",
+    "subcategory": "Searching and finding",
+    "variants": [
+      "grep -C <N> <pattern> <file>",
+      "grep -B <N> <pattern> <file>",
+      "grep -A <N> <pattern> <file>"
+    ],
+    "examples": [
+      {
+        "scenario": "Inspect error with nearby log lines",
+        "commandLine": "grep -C 3 ERROR app.log",
+        "expectedOutputOrEffect": "Shows each ERROR line with 3 lines before and after.",
+        "notes": "Use `-B` for only before, `-A` for only after."
+      }
+    ],
+    "flags": [
+      {
+        "flag": "-C <N>",
+        "meaning": "Print N lines of Context before and after"
+      },
+      {
+        "flag": "-B <N>",
+        "meaning": "Print N lines Before each match"
+      },
+      {
+        "flag": "-A <N>",
+        "meaning": "Print N lines After each match"
+      }
+    ],
+    "relatedCommands": [
+      "grep",
+      "less",
+      "tail"
+    ]
+  },
+  {
+    "id": "grep_recursive_include",
+    "command": {
+      "windows": "Get-ChildItem -Recurse -Include *.log | Select-String -Pattern \"timeout\"",
+      "mac": "grep -R --include='*.log' 'timeout' .",
+      "linux": "grep -R --include='*.log' 'timeout' ."
+    },
+    "title": "Recursive grep with file filters",
+    "descriptionShort": "Search recursively but only in selected file types.",
+    "descriptionLong": "Combines recursive search with include/exclude patterns so grep scans only relevant files (for example, only `.log` or `.conf` files).",
+    "searchKeywords": [
+      "grep -R",
+      "grep --include",
+      "grep --exclude",
+      "recursive file search",
+      "search only log files"
+    ],
+    "intentKeywords": [
+      "grep only in specific file types",
+      "recursive grep with include",
+      "search logs recursively"
+    ],
+    "category": "Files & Directories",
+    "subcategory": "Searching and finding",
+    "variants": [
+      "grep -R --include='*.log' 'pattern' .",
+      "grep -R --exclude-dir=node_modules 'pattern' .",
+      "grep -R --include='*.{js,ts}' 'pattern' src/"
+    ],
+    "examples": [
+      {
+        "scenario": "Search timeout errors in log files only",
+        "commandLine": "grep -R --include='*.log' 'timeout' /var/log/myapp",
+        "expectedOutputOrEffect": "Finds matches only in .log files under the path.",
+        "notes": "Reduces noise compared to scanning all file types."
+      }
+    ],
+    "flags": [
+      {
+        "flag": "-R",
+        "meaning": "Recursive search through directories"
+      },
+      {
+        "flag": "--include=<glob>",
+        "meaning": "Search only files matching a glob"
+      },
+      {
+        "flag": "--exclude-dir=<name>",
+        "meaning": "Skip matching directories"
+      }
+    ],
+    "relatedCommands": [
+      "grep",
+      "find",
+      "awk"
+    ]
+  },
+  {
+    "id": "grep_exact_word",
+    "command": {
+      "windows": "findstr /R /C:\"\\<ERROR\\>\" <file>",
+      "mac": "grep -w ERROR <file>",
+      "linux": "grep -w ERROR <file>"
+    },
+    "title": "Match exact words with grep -w",
+    "descriptionShort": "Match whole words only (avoid partial matches).",
+    "descriptionLong": "`-w` ensures grep matches whole words. For example, searching `ERROR` won't also match `ERROR_CODE` unless the exact word exists.",
+    "searchKeywords": [
+      "grep -w",
+      "exact word grep",
+      "whole word search",
+      "avoid partial match"
+    ],
+    "intentKeywords": [
+      "match whole word only",
+      "avoid partial grep matches"
+    ],
+    "category": "Files & Directories",
+    "subcategory": "Searching and finding",
+    "variants": [
+      "grep -w <word> <file>",
+      "grep -wi <word> <file>",
+      "grep -Rw <word> <dir>"
+    ],
+    "examples": [
+      {
+        "scenario": "Find exact token ERROR in a log",
+        "commandLine": "grep -w ERROR app.log",
+        "expectedOutputOrEffect": "Returns lines containing ERROR as a full word.",
+        "notes": "Add `-i` for case-insensitive exact-word matches."
+      }
+    ],
+    "flags": [
+      {
+        "flag": "-w",
+        "meaning": "Match whole words only"
+      },
+      {
+        "flag": "-i",
+        "meaning": "Case-insensitive matching"
+      }
+    ],
+    "relatedCommands": [
+      "grep",
+      "grep_extended_regex"
+    ]
+  },
+  {
+    "id": "grep_extended_regex",
+    "command": {
+      "windows": "findstr /R \"error|warn|fatal\" <file>",
+      "mac": "grep -E 'error|warn|fatal' <file>",
+      "linux": "grep -E 'error|warn|fatal' <file>"
+    },
+    "title": "Use extended regex with grep -E",
+    "descriptionShort": "Search with alternation and richer regex patterns.",
+    "descriptionLong": "`-E` enables extended regular expressions, making patterns like `a|b|c`, `+`, and `?` easier to write.",
+    "searchKeywords": [
+      "grep -E",
+      "extended regex",
+      "grep alternation",
+      "grep multiple patterns"
+    ],
+    "intentKeywords": [
+      "match one of several patterns",
+      "grep regex alternation",
+      "search error or warning"
+    ],
+    "category": "Files & Directories",
+    "subcategory": "Searching and finding",
+    "variants": [
+      "grep -E 'a|b|c' <file>",
+      "grep -E 'warn(ing)?' <file>",
+      "grep -E '^[0-9]{4}-' <file>"
+    ],
+    "examples": [
+      {
+        "scenario": "Find error, warning, or fatal lines in one command",
+        "commandLine": "grep -Ei 'error|warn|fatal' app.log",
+        "expectedOutputOrEffect": "Returns matching lines for any of the patterns.",
+        "notes": "`-i` makes pattern matching case-insensitive."
+      }
+    ],
+    "flags": [
+      {
+        "flag": "-E",
+        "meaning": "Use extended regex syntax"
+      },
+      {
+        "flag": "-i",
+        "meaning": "Case-insensitive matching"
+      }
+    ],
+    "relatedCommands": [
+      "grep",
+      "awk",
+      "sed"
+    ]
+  }
+]
