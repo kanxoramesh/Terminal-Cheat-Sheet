@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>commands@reference</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --bg:#14171a;
+    --bg-elevated:#1b1f23;
+    --bg-input:#0f1214;
+    --border:#2a2f35;
+    --border-soft:#22262b;
+    --text:#d4d7db;
+    --text-dim:#767c85;
+    --text-faint:#4a5058;
+    --amber:#e0a458;
+    --amber-dim:#8a6a41;
+    --cyan:#6cc9d1;
+    --green:#8fbc74;
+    --red:#d47a7a;
+    --mono: 'JetBrains Mono','IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+    --ui: 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; padding:0; height:100%;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--mono);
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--amber-dim); color:#fff; }
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-track{ background:var(--bg); }
+  ::-webkit-scrollbar-thumb{ background:var(--border); border-radius:6px; }
+  ::-webkit-scrollbar-thumb:hover{ background:#3a4046; }
+
+  .window{
+    max-width:1180px;
+    margin:28px auto;
+    background:var(--bg-elevated);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);
+    min-height:calc(100vh - 56px);
+    display:flex;
+    flex-direction:column;
+  }
+  .chrome{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 16px;
+    background:linear-gradient(to bottom, #20242a, #1b1f23);
+    border-bottom:1px solid var(--border);
+    flex-shrink:0;
+  }
+  .dot{ width:11px; height:11px; border-radius:50%; }
+  .dot.r{ background:#e0645a; }
+  .dot.y{ background:#e0b95a; }
+  .dot.g{ background:#5ac97a; }
+  .chrome-title{
+    flex:1;
+    text-align:center;
+    font-size:12.5px;
+    color:var(--text-dim);
+    letter-spacing:.02em;
+    font-family:var(--ui);
+  }
+  .chrome-title b{ color:var(--text); font-weight:600; }
+  .chrome-meta{
+    font-size:11px;
+    color:var(--text-faint);
+    font-family:var(--ui);
+    width:120px;
+    text-align:right;
+  }
+  .chrome-meta .source{
+    display:block;
+    margin-top:2px;
+    color:var(--cyan);
+    font-size:10px;
+  }
+
+  .body{
+    display:flex;
+    flex:1;
+    min-height:0;
+  }
+
+  /* sidebar: tmux-style window list */
+  .sidebar{
+    width:230px;
+    flex-shrink:0;
+    border-right:1px solid var(--border);
+    background:#171a1e;
+    padding:16px 0;
+    overflow-y:auto;
+  }
+  .sidebar-label{
+    font-family:var(--ui);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    color:var(--text-faint);
+    padding:0 18px 10px;
+  }
+  .win-item{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    padding:8px 18px;
+    cursor:pointer;
+    font-size:13.5px;
+    color:var(--text-dim);
+    border-left:2px solid transparent;
+    transition:background .1s ease;
+  }
+  .win-item:hover{ background:#1e2227; color:var(--text); }
+  .win-item.active{
+    background:#1e2227;
+    color:var(--amber);
+    border-left:2px solid var(--amber);
+  }
+  .win-num{ color:var(--text-faint); font-size:12px; min-width:14px; }
+  .win-item.active .win-num{ color:var(--amber-dim); }
+  .win-count{
+    margin-left:auto;
+    font-size:11px;
+    color:var(--text-faint);
+  }
+
+  .sidebar-foot{
+    margin-top:18px;
+    padding:12px 18px 0;
+    border-top:1px solid var(--border-soft);
+    font-family:var(--ui);
+    font-size:11px;
+    color:var(--text-faint);
+    line-height:1.6;
+  }
+  .sidebar-foot a{ color:var(--cyan); text-decoration:none; }
+  .sidebar-foot a:hover{ text-decoration:underline; }
+
+  /* main pane */
+  .main{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .promptbar{
+    padding:16px 24px;
+    border-bottom:1px solid var(--border);
+    flex-shrink:0;
+    background:var(--bg-elevated);
+  }
+  .prompt-line{
+    display:flex;
+    align-items:center;
+    background:var(--bg-input);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:9px 14px;
+    gap:8px;
+  }
+  .prompt-line:focus-within{ border-color:var(--amber-dim); }
+  .prompt-sigil{ color:var(--green); font-size:14px; user-select:none; }
+  .prompt-line input{
+    flex:1;
+    background:none;
+    border:none;
+    outline:none;
+    color:var(--text);
+    font-family:var(--mono);
+    font-size:14px;
+    caret-color:var(--amber);
+  }
+  .prompt-line input::placeholder{ color:var(--text-faint); }
+  .prompt-cursor{
+    width:8px; height:16px;
+    background:var(--amber);
+    opacity:.85;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .result-count{
+    margin-top:8px;
+    font-size:12px;
+    color:var(--text-faint);
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .result-count .n{ color:var(--cyan); }
+  .source-status{ color:var(--text-faint); }
+  .source-status b{ color:var(--cyan); font-weight:600; }
+
+  .listing{
+    flex:1;
+    overflow-y:auto;
+    padding:6px 24px 40px;
+  }
+  .cat-heading{
+    font-family:var(--ui);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    color:var(--text-faint);
+    padding:22px 0 8px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .cat-heading::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--border-soft);
+  }
+  .cat-heading:first-child{ padding-top:8px; }
+
+  .entry{
+    border-bottom:1px solid var(--border-soft);
+  }
+  .entry-row{
+    display:flex;
+    gap:10px;
+    padding:9px 4px;
+    cursor:pointer;
+    align-items:baseline;
+    flex-wrap:wrap;
+  }
+  .entry-row:hover .entry-cmd{ color:#f0bd7a; }
+  .entry-sigil{ color:var(--green); font-size:13px; flex-shrink:0; }
+  .entry-cmd{
+    color:var(--amber);
+    font-size:13.5px;
+    font-weight:600;
+    white-space:pre;
+    flex-shrink:0;
+  }
+  .entry-desc{
+    color:var(--text-dim);
+    font-size:13px;
+    flex:1;
+    min-width:200px;
+  }
+  .entry-desc::before{ content:'# '; color:var(--text-faint); }
+  .entry-caret{
+    color:var(--text-faint);
+    font-size:11px;
+    margin-left:auto;
+    flex-shrink:0;
+    transition:transform .12s ease;
+  }
+  .entry.open .entry-caret{ transform:rotate(90deg); }
+  .entry-example{
+    display:none;
+    margin:0 4px 12px 21px;
+    padding:10px 14px;
+    background:var(--bg-input);
+    border:1px solid var(--border-soft);
+    border-left:2px solid var(--cyan);
+    border-radius:4px;
+    font-size:12.5px;
+    color:var(--text);
+  }
+  .entry.open .entry-example{ display:block; }
+  .entry-example .ex-label{
+    color:var(--cyan);
+    font-family:var(--ui);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    display:block;
+    margin-bottom:6px;
+  }
+  .entry-example code{
+    color:var(--green);
+    white-space:pre-wrap;
+    word-break:break-word;
+  }
+
+  .empty-state{
+    padding:60px 20px;
+    text-align:center;
+    color:var(--text-faint);
+    font-size:13px;
+  }
+  .empty-state .big{ color:var(--text-dim); font-size:14px; display:block; margin-bottom:6px; }
+
+  mark{
+    background:var(--amber-dim);
+    color:#fff;
+    border-radius:2px;
+    padding:0 1px;
+  }
+
+  @media (max-width:760px){
+    .window{ margin:0; border-radius:0; min-height:100vh; }
+    .body{ flex-direction:column; }
+    .sidebar{
+      width:auto;
+      border-right:none;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      overflow-x:auto;
+      padding:10px 8px;
+      white-space:nowrap;
+    }
+    .sidebar-label, .sidebar-foot{ display:none; }
+    .win-item{ padding:6px 12px; border-left:none; border-bottom:2px solid transparent; }
+    .win-item.active{ border-left:none; border-bottom:2px solid var(--amber); }
+    .win-count{ margin-left:6px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .prompt-cursor{ animation:none; }
+    .entry-caret{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="window">
+  <div class="chrome">
+    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+    <div class="chrome-title" id="chromeTitle"><b>commands</b>@reference</div>
+    <div class="chrome-meta">
+      <span id="clock"></span>
+      <span class="source" id="headerSource">local data</span>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="sidebar">
+      <div class="sidebar-label">Windows</div>
+      <div id="winlist"></div>
+      <div class="sidebar-foot">
+        Built from your uploaded sheets.<br>
+        Further reading:<br>
+        <a href="https://terminalcheatsheet.com/" target="_blank" rel="noopener">terminalcheatsheet.com</a><br>
+        <a href="https://coddy.tech/cheat-sheets/terminal" target="_blank" rel="noopener">coddy.tech/terminal</a>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="promptbar">
+        <div class="prompt-line">
+          <span class="prompt-sigil">$</span>
+          <input id="search" type="text" placeholder="grep -i &lt;command, flag, or keyword&gt;" autocomplete="off" spellcheck="false">
+          <span class="prompt-cursor"></span>
+        </div>
+        <div class="result-count" id="resultCount"></div>
+      </div>
+      <div class="listing" id="listing"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+const LOCAL_DATA = [
+{c:"Files & Directories", items:[
+  {cmd:"pwd", desc:"Print the current working directory.", ex:"pwd\n# /home/ramesh/projects/etl-migration"},
+  {cmd:"ls / ls -la", desc:"List directory contents; -la adds hidden files and detail.", ex:"ls -la ~/projects\n# shows permissions, owner, size, mtime for every entry including dotfiles"},
+  {cmd:"cd <dir>", desc:"Change directory. cd .. goes up one level, cd - returns to the previous directory, cd ~ goes home.", ex:"cd ../..   # up two levels\ncd -       # back to wherever you just were"},
+  {cmd:"mkdir <name>", desc:"Create a new directory.", ex:"mkdir -p synapse/pipelines/staging\n# -p creates parent directories as needed"},
+  {cmd:"touch <file>", desc:"Create an empty file, or bump its modified time if it exists.", ex:"touch notes.md"},
+  {cmd:"cp <src> <dest>", desc:"Copy a file or, with -r, a directory tree.", ex:"cp -r ./config ./config.bak"},
+  {cmd:"mv <src> <dest>", desc:"Move or rename a file or directory.", ex:"mv sp_create_safe_parquet_incremental.sql sql/procs/"},
+  {cmd:"rm <file> / rm -rf <dir>", desc:"Delete a file, or force-delete a directory recursively. No undo, no trash.", ex:"rm -rf ./tmp_export\n# double-check the path before running this one"},
+  {cmd:"cat <file>", desc:"Print the entire contents of a file to the terminal.", ex:"cat changelog.info"},
+  {cmd:"less <file>", desc:"Page through a file's contents interactively (q to quit, / to search).", ex:"less /var/log/clickhouse-server/clickhouse-server.log"},
+  {cmd:"head / tail <file>", desc:"Show the first or last lines of a file; tail -f follows new lines live.", ex:"tail -f -n 100 clickhouse-server.err.log"},
+  {cmd:"nano <file>", desc:"Open a file in the Nano terminal text editor.", ex:"sudo nano /etc/clickhouse-server/config.xml"},
+  {cmd:"chmod [who][+/-][perm] <file>", desc:"Change file permissions; chmod u+x makes it executable by the owner.", ex:"chmod u+x deploy.sh\nchmod 644 config.yaml"},
+  {cmd:"chown [user]:[group] <file>", desc:"Change the owning user and group of a file.", ex:"sudo chown clickhouse:clickhouse /var/lib/clickhouse -R"},
+  {cmd:"find [dir] -name <pattern>", desc:"Search a directory tree for files or folders matching a pattern.", ex:"find /var/log -name '*.log' -mtime -1\n# log files modified in the last day"},
+  {cmd:"grep <pattern> <file>", desc:"Search for a text pattern inside files; -r recurses, -i ignores case.", ex:"grep -ri 'auth failed' /var/log/clickhouse-server/*.log"},
+  {cmd:"awk '{print}' <file>", desc:"Process text line-by-line; the default action prints every line.", ex:"awk -F',' '{print $2}' export.csv\n# print just the second column"},
+  {cmd:"tar -czvf <name.tar.gz> [files]", desc:"Compress files or directories into a gzip archive.", ex:"tar -czvf backup-2026-07-21.tar.gz /etc/clickhouse-server"},
+  {cmd:"tar -xvf <archive> [dest]", desc:"Extract a tar archive (works with .gz, .bz2, .xz automatically).", ex:"tar -xvf backup.tar.gz -C /restore/"},
+  {cmd:"tree", desc:"Print a directory's contents as a visual tree.", ex:"tree -L 2 ./adf-pipelines"},
+  {cmd:"code <dir>", desc:"Open a folder in VS Code; code . opens the current directory.", ex:"code ."}
+]},
+{c:"System & Processes", items:[
+  {cmd:"uname -a", desc:"Print all kernel and system information at once.", ex:"uname -a\n# Linux azvm01 6.8.0-azure #1 SMP ... x86_64 GNU/Linux"},
+  {cmd:"hostnamectl", desc:"Show the current hostname plus OS and kernel details.", ex:"hostnamectl"},
+  {cmd:"lscpu", desc:"List CPU architecture information.", ex:"lscpu | grep 'Model name'"},
+  {cmd:"timedatectl status", desc:"Show the current system time, timezone, and NTP sync status.", ex:"timedatectl status"},
+  {cmd:"top / htop", desc:"Show live, updating process activity; htop is the friendlier interactive viewer (may need installing).", ex:"htop"},
+  {cmd:"df -h", desc:"Show disk usage per filesystem in human-readable units.", ex:"df -h\n# check before ClickHouse merges fill the disk"},
+  {cmd:"free -m", desc:"Show free and used RAM in megabytes.", ex:"free -m"},
+  {cmd:"ps / ps aux", desc:"List running processes; aux shows every process for every user.", ex:"ps aux | grep clickhouse\n# confirm it's actually managed by systemd, not a stray process"},
+  {cmd:"kill <pid>", desc:"Terminate a process by PID; kill -9 forces it if it won't stop.", ex:"kill -9 48213"},
+  {cmd:"<command> &", desc:"Run a command in the background so the shell stays free.", ex:"long_export.sh &"},
+  {cmd:"jobs / fg <n>", desc:"List background jobs, or bring one back to the foreground.", ex:"jobs\nfg %1"},
+  {cmd:"man / help / -h / --help", desc:"Read a command's manual page, or its quick built-in help.", ex:"man systemctl\nsystemctl --help"},
+  {cmd:"open <target>", desc:"Open a file with its default app, a directory in Finder, or a URL in the browser (macOS).", ex:"open ."}
+]},
+{c:"Services & Scheduling", items:[
+  {cmd:"sudo systemctl start/stop/restart <svc>", desc:"Start, stop, or restart a systemd-managed service.", ex:"sudo systemctl restart clickhouse-server"},
+  {cmd:"sudo systemctl status <svc>", desc:"Check whether a service is active, and see its recent log lines.", ex:"sudo systemctl status clickhouse-server"},
+  {cmd:"sudo systemctl reload <svc>", desc:"Reload a service's config without interrupting it.", ex:"sudo systemctl reload nginx"},
+  {cmd:"journalctl -f", desc:"Follow the systemd journal live, like tail -f for the whole system.", ex:"journalctl -f"},
+  {cmd:"journalctl -u <unit>", desc:"Show logs for one specific systemd unit.", ex:"journalctl -u clickhouse-server -n 200 --no-pager"},
+  {cmd:"crontab -e / -l", desc:"Edit or list the current user's scheduled cron jobs.", ex:"crontab -e\n0 2 * * * /home/ramesh/scripts/nightly_export.sh"}
+]},
+{c:"Packages", items:[
+  {cmd:"sudo apt update / upgrade", desc:"Refresh the package index, or upgrade every installed package.", ex:"sudo apt update && sudo apt upgrade -y"},
+  {cmd:"sudo apt install <pkg>", desc:"Install a package via APT.", ex:"sudo apt install clickhouse-client"},
+  {cmd:"sudo apt install -f --reinstall <pkg>", desc:"Reinstall a broken package and fix dependency errors.", ex:"sudo apt install -f --reinstall clickhouse-server"},
+  {cmd:"apt search / apt-cache policy <pkg>", desc:"Search for a package, or list the versions available to install.", ex:"apt-cache policy clickhouse-server"},
+  {cmd:"sudo apt remove / purge <pkg>", desc:"Remove a package; purge also deletes its config files.", ex:"sudo apt purge old-agent"},
+  {cmd:"snap find / install / remove <pkg>", desc:"Search for, install, or remove a Snap package.", ex:"sudo snap install btop"},
+  {cmd:"snap list / snap info <pkg>", desc:"List installed Snaps, or show details about one.", ex:"snap list"}
+]},
+{c:"Users & Groups", items:[
+  {cmd:"w", desc:"Show which users are currently logged in and what they're running.", ex:"w"},
+  {cmd:"sudo adduser / deluser <user>", desc:"Create or remove a user account.", ex:"sudo adduser deploy"},
+  {cmd:"sudo passwd <user>", desc:"Set or change a user's password; -l locks the account, -u unlocks it.", ex:"sudo passwd -l old_svc_account"},
+  {cmd:"su <user>", desc:"Switch to another user in the current shell.", ex:"su - clickhouse"},
+  {cmd:"sudo chage <user>", desc:"View or set a user's password expiry policy.", ex:"sudo chage -l deploy"},
+  {cmd:"id / groups [user]", desc:"Show a user's UID/GID, or which groups they belong to.", ex:"id ramesh"},
+  {cmd:"sudo addgroup / delgroup <name>", desc:"Create or delete a group.", ex:"sudo addgroup data-eng"}
+]},
+{c:"Networking", items:[
+  {cmd:"ip addr show", desc:"Show network interfaces and their IP addresses.", ex:"ip addr show"},
+  {cmd:"ip -s link", desc:"Show network interface statistics (packets, errors, drops).", ex:"ip -s link"},
+  {cmd:"ss -l", desc:"List listening sockets — useful for confirming a service is actually bound to a port.", ex:"ss -ltnp | grep 8123\n# check ClickHouse is listening where you expect"},
+  {cmd:"ping <host>", desc:"Send ICMP echo requests to test reachability.", ex:"ping -c 4 8.8.8.8"},
+  {cmd:"cat /etc/netplan/*.yaml", desc:"View the current Netplan network configuration.", ex:"cat /etc/netplan/50-cloud-init.yaml"},
+  {cmd:"sudo netplan try / apply", desc:"Test a new network config safely, or apply it for real.", ex:"sudo netplan try\nsudo netplan apply"},
+  {cmd:"sudo ufw status / enable / disable", desc:"Check, turn on, or turn off the firewall.", ex:"sudo ufw status verbose"},
+  {cmd:"sudo ufw allow/deny <port>", desc:"Allow or deny traffic on a port or service; delete removes an existing rule.", ex:"sudo ufw allow 8123/tcp\nsudo ufw delete allow 8123/tcp"},
+  {cmd:"ssh <user@host>", desc:"Connect to a remote host over SSH.", ex:"ssh ramesh@azvm01.internal"},
+  {cmd:"scp <src> <user@host>:<dest>", desc:"Securely copy files between hosts.", ex:"scp ./config.xml ramesh@azvm01:/tmp/"}
+]},
+{c:"Git", items:[
+  {cmd:"git clone <url>", desc:"Clone a remote repository locally.", ex:"git clone git@github.com:lf-tech/etl-migration.git"},
+  {cmd:"git init / add / commit", desc:"Start a repo, stage files, and record a commit.", ex:"git init\ngit add .\ngit commit -m 'initial discovery doc'"},
+  {cmd:"git checkout -b <branch>", desc:"Create and switch to a new branch.", ex:"git checkout -b synapse-cetas-fix"},
+  {cmd:"git push -u origin <branch>", desc:"Push a new local branch and set it to track the remote.", ex:"git push -u origin synapse-cetas-fix"},
+  {cmd:"git branch", desc:"List branches; -d deletes a local one, -m renames one.", ex:"git branch -d old-experiment"},
+  {cmd:"git push origin :<branch>", desc:"Delete a branch on the remote.", ex:"git push origin :old-experiment"},
+  {cmd:"git checkout <branch> / merge <branch>", desc:"Switch branches, or merge another branch's changes into the current one.", ex:"git checkout master\ngit merge synapse-cetas-fix"},
+  {cmd:"git remote -v / add / fetch", desc:"Inspect remotes, add an upstream, and fetch it for a sync.", ex:"git remote add upstream https://github.com/original/repo.git\ngit fetch upstream"},
+  {cmd:"git log / git log -p", desc:"View commit history; -p also shows the patch for each commit.", ex:"git log --oneline -10"},
+  {cmd:"git show <ref>", desc:"Show a commit's info, diffstat, and patch. HEAD, a branch name, or a hash all work.", ex:"git show HEAD\ngit show master~2"},
+  {cmd:"git diff <a>..<b>", desc:"Diff two branches or revisions.", ex:"git diff origin..master > review.patch"},
+  {cmd:"git tag <name>", desc:"Tag the current or a specific revision.", ex:"git tag v1.2.0"},
+  {cmd:"git format-patch / git apply", desc:"Export commits as patch files, or apply a patch someone sent you.", ex:"git format-patch HEAD^\ngit apply < 0001-fix-cetas.patch"},
+  {cmd:"git rm --cached <file>", desc:"Untrack a file without deleting it locally — the fix for a forgotten .gitignore.", ex:"git rm --cached .env"},
+  {cmd:"git subtree push --prefix <dir> origin <branch>", desc:"Push a subdirectory of the repo to its own branch (e.g. docs to gh-pages).", ex:"git subtree push --prefix docs origin gh-pages"}
+]},
+{c:"Docker", items:[
+  {cmd:"docker volume create <name>", desc:"Create a named, Docker-managed volume.", ex:"docker volume create mydata"},
+  {cmd:"docker run -v <vol>:<path>", desc:"Mount a volume, or a host directory, into a container.", ex:"docker run -v mydata:/app/data my-image\ndocker run -v /host/path:/container/path my-image"},
+  {cmd:"docker run -p <host>:<container>", desc:"Publish a container port to the host. Bridge networking needs this; host networking doesn't.", ex:"docker run -p 8080:80 my-image"},
+  {cmd:"docker build -t <name> <path>", desc:"Build an image from a Dockerfile.", ex:"docker build . -t myrepo/k8-demo-node:1.0.1"},
+  {cmd:"docker images / pull / push / rmi", desc:"List local images, pull or push from a registry, or delete a local image.", ex:"docker pull node:20\ndocker push myrepo/app:1.0.0\ndocker rmi myrepo/app:0.9.0"},
+  {cmd:"docker ps / ps -a", desc:"List running containers, or all containers including stopped ones.", ex:"docker ps -a"},
+  {cmd:"docker exec -it <container> <cmd>", desc:"Run a command inside a running container, e.g. open a shell.", ex:"docker exec -it my_container bash"},
+  {cmd:"docker start/stop/restart/rm <container>", desc:"Start, gracefully stop, restart, or delete a container.", ex:"docker restart my_container"},
+  {cmd:"docker logs -f <container>", desc:"Follow a container's logs live.", ex:"docker logs -f my_container"},
+  {cmd:"docker inspect <object>", desc:"Get full JSON details on a container, image, or network.", ex:"docker inspect my_container"},
+  {cmd:"docker top / stats <container>", desc:"Show a container's running processes, or live resource usage.", ex:"docker stats my_container"},
+  {cmd:"docker network ls / create / inspect / connect", desc:"List, create, inspect, or attach a container to a Docker network.", ex:"docker network create my_network\ndocker network connect my_network my_container"},
+  {cmd:"docker-compose up / down", desc:"Start (up) or stop and remove (down) everything defined in docker-compose.yml.", ex:"docker-compose up -d\ndocker-compose down"},
+  {cmd:"docker-compose ps / logs", desc:"List, or view logs for, services managed by Compose.", ex:"docker-compose logs -f backend"}
+]},
+{c:"Kubernetes", items:[
+  {cmd:"minikube start --driver docker", desc:"Start a local single-node Kubernetes cluster.", ex:"minikube start --driver docker\nminikube status"},
+  {cmd:"kubectl get nodes/pods/all", desc:"List cluster resources; get all covers deployments, pods, and services at once.", ex:"kubectl get pods --namespace=data-eng"},
+  {cmd:"kubectl describe pod <name>", desc:"Show full details and recent events for one pod.", ex:"kubectl describe pod k8-node-deployment-abc123"},
+  {cmd:"kubectl create deployment <name> --image=<img>", desc:"Create a deployment from a container image.", ex:"kubectl create deployment k8-node --image=myrepo/k8-demo-node:1.0.0"},
+  {cmd:"kubectl expose deployment <name> --port --target-port", desc:"Create a Service that exposes a deployment on a given port.", ex:"kubectl expose deployment k8-node --port=8080 --target-port=80 --type=NodePort"},
+  {cmd:"kubectl set image deployment <name> <c>=<img>", desc:"Roll a deployment onto a new image tag.", ex:"kubectl set image deployment k8-node k8-node=myrepo/k8-demo-node:1.0.1\nkubectl rollout status deploy k8-node"},
+  {cmd:"kubectl delete deployment <name>", desc:"Remove a deployment and its managed pods.", ex:"kubectl delete deployment k8-node"},
+  {cmd:"kubectl logs <deployment> -f", desc:"Follow logs from a deployment's pod.", ex:"kubectl logs k8-node -f"},
+  {cmd:"kubectl apply -f <file.yaml>", desc:"Create or update resources from a YAML manifest.", ex:"kubectl apply -f pg-config.yaml\nkubectl apply -f pg-deployment.yaml"},
+  {cmd:"kubectl get svc / minikube ip", desc:"Get a service's cluster IP, and the minikube node's own IP for reaching NodePort services.", ex:"kubectl get svc\nminikube ip"}
+]},
+{c:"LXD", items:[
+  {cmd:"lxd init", desc:"Initialize LXD before first use.", ex:"lxd init"},
+  {cmd:"lxc launch ubuntu:24.04 <name>", desc:"Create and start a system container; add --vm for a full virtual machine.", ex:"lxc launch ubuntu:24.04 web01\nlxc launch ubuntu:24.04 build-vm --vm"},
+  {cmd:"lxc list / info <instance>", desc:"List instances, or show detailed status for one.", ex:"lxc info web01"},
+  {cmd:"lxc start/stop/delete <instance>", desc:"Start, stop, or permanently delete an instance.", ex:"lxc stop web01 --force\nlxc delete web01"},
+  {cmd:"lxc exec <instance> -- <cmd>", desc:"Run a command inside an instance; add -- bash for a full shell.", ex:"lxc exec web01 -- bash"},
+  {cmd:"lxc file pull/push", desc:"Copy a file out of, or into, an instance.", ex:"lxc file push ./config.xml web01/etc/app/config.xml"},
+  {cmd:"lxc project create/set/switch", desc:"Create, configure, or switch between LXD projects for isolating resources.", ex:"lxc project create staging\nlxc project switch staging"}
+]},
+{c:"Ubuntu Pro", items:[
+  {cmd:"sudo pro attach <token>", desc:"Attach this machine to an Ubuntu Pro subscription.", ex:"sudo pro attach C1abcDEF..."},
+  {cmd:"sudo pro status", desc:"Show the status of all Ubuntu Pro services.", ex:"sudo pro status"},
+  {cmd:"sudo pro enable/disable <service>", desc:"Turn a specific Pro service on or off, e.g. esm-infra, livepatch, fips.", ex:"sudo pro enable esm-infra\nsudo pro enable livepatch"},
+  {cmd:"sudo pro refresh / detach", desc:"Refresh Pro's configuration, or fully detach the machine from Pro.", ex:"sudo pro refresh"}
+]},
+{c:"Compiling & Running", items:[
+  {cmd:"g++ -o <out> -std=c++17 -I<dir> <src>", desc:"Compile a C++17 program; add -g for debug symbols.", ex:"g++ -o app -std=c++17 -Iinclude src/*.cpp -g"},
+  {cmd:"cmake -B <dir> / --build <dir>", desc:"Configure a CMake project into a build folder, then build it.", ex:"cmake -B build\ncmake --build build"},
+  {cmd:"./<executable> [args]", desc:"Run a compiled executable, passing any arguments after it.", ex:"./my_exe 5 10"},
+  {cmd:"gdb <exe>", desc:"Run an executable under the command-line debugger.", ex:"gdb ./my_exe"},
+  {cmd:"valgrind ./<exe>", desc:"Run an executable under Valgrind to catch memory errors and leaks.", ex:"valgrind ./my_exe"},
+  {cmd:"g++ ... -fopenmp", desc:"Compile with OpenMP enabled for shared-memory parallelism.", ex:"g++ -o app -fopenmp src/*.cpp"},
+  {cmd:"OMP_NUM_THREADS=<n> ./<exe>", desc:"Run an OpenMP program with a specific thread count.", ex:"OMP_NUM_THREADS=8 ./my_exe"},
+  {cmd:"mpic++ -o <out> <src>", desc:"Compile a C++ MPI program.", ex:"mpic++ -o app -std=c++17 -Iinclude src/*.cpp"},
+  {cmd:"mpirun -np <n> <exe>", desc:"Run an MPI program across a given number of processes.", ex:"mpirun -np 4 ./app"}
+]}
+];
+
+const FIREBASE_CONFIG = window.FIREBASE_CONFIG || null;
+const FIRESTORE_COLLECTION = 'command_views';
+
+let DATA = [...LOCAL_DATA];
+let dataSourceLabel = 'local data';
+
+let activeCategory = 'all';
+
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function highlight(text, q){
+  if(!q) return esc(text);
+  const idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if(idx === -1) return esc(text);
+  return esc(text.slice(0,idx)) + '<mark>' + esc(text.slice(idx, idx+q.length)) + '</mark>' + esc(text.slice(idx+q.length));
+}
+
+function buildSidebar(){
+  const wl = document.getElementById('winlist');
+  const all = DATA.reduce((n,c)=>n+c.items.length,0);
+  let html = `<div class="win-item ${activeCategory==='all'?'active':''}" data-cat="all">
+    <span class="win-num">0</span><span>all</span><span class="win-count">${all}</span></div>`;
+  DATA.forEach((c,i)=>{
+    const slug = c.c;
+    html += `<div class="win-item ${activeCategory===slug?'active':''}" data-cat="${esc(slug)}">
+      <span class="win-num">${i+1}</span><span>${esc(c.c.toLowerCase())}</span><span class="win-count">${c.items.length}</span></div>`;
+  });
+  wl.innerHTML = html;
+  wl.querySelectorAll('.win-item').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      activeCategory = el.dataset.cat;
+      buildSidebar();
+      render();
+    });
+  });
+}
+
+function updateHeaderStats(){
+  const windows = DATA.length;
+  const commands = DATA.reduce((n,c)=>n+c.items.length,0);
+  const title = document.getElementById('chromeTitle');
+  const headerSource = document.getElementById('headerSource');
+  if(title){
+    title.innerHTML = `<b>commands</b>@reference &mdash; ${windows} windows / ${commands} commands`;
+  }
+  if(headerSource){
+    headerSource.textContent = dataSourceLabel;
+  }
+}
+
+function render(){
+  const q = document.getElementById('search').value.trim();
+  const listing = document.getElementById('listing');
+  const countEl = document.getElementById('resultCount');
+  let total = 0;
+  let html = '';
+
+  DATA.forEach(cat=>{
+    if(activeCategory !== 'all' && activeCategory !== cat.c) return;
+    const matches = cat.items.filter(it=>{
+      if(!q) return true;
+      const hay = (it.cmd + ' ' + it.desc + ' ' + it.ex).toLowerCase();
+      return hay.includes(q.toLowerCase());
+    });
+    if(matches.length === 0) return;
+    total += matches.length;
+    html += `<div class="cat-heading">${esc(cat.c)}</div>`;
+    matches.forEach((it, idx)=>{
+      const id = cat.c.replace(/\W+/g,'') + idx;
+      html += `<div class="entry" id="entry-${id}">
+        <div class="entry-row" onclick="toggleEntry('${id}')">
+          <span class="entry-sigil">$</span>
+          <span class="entry-cmd">${highlight(it.cmd, q)}</span>
+          <span class="entry-desc">${highlight(it.desc, q)}</span>
+          <span class="entry-caret">&#9656;</span>
+        </div>
+        <div class="entry-example"><span class="ex-label">example</span><code>${esc(it.ex)}</code></div>
+      </div>`;
+    });
+  });
+
+  if(total === 0){
+    listing.innerHTML = `<div class="empty-state"><span class="big">grep: no matches found</span>try a different keyword, or clear the search and browse by window</div>`;
+  } else {
+    listing.innerHTML = html;
+  }
+  const leftText = q
+    ? `# <span class="n">${total}</span> match${total===1?'':'es'} for "${esc(q)}"`
+    : `# <span class="n">${total}</span> command${total===1?'':'s'}`;
+  countEl.innerHTML = `${leftText}<span class="source-status">source: <b>${esc(dataSourceLabel)}</b></span>`;
+}
+
+function toggleEntry(id){
+  document.getElementById('entry-'+id).classList.toggle('open');
+}
+
+document.getElementById('search').addEventListener('input', render);
+
+function normalizeFromMaterializedView(docs){
+  const byCategory = new Map();
+  docs.forEach(item=>{
+    const category = item.category || 'Uncategorized';
+    if(!byCategory.has(category)) byCategory.set(category, []);
+    byCategory.get(category).push({
+      cmd: item.cmd || item.command || '',
+      desc: item.desc || item.description || '',
+      ex: item.ex || item.example || ''
+    });
+  });
+
+  return [...byCategory.entries()]
+    .sort((a,b)=>a[0].localeCompare(b[0]))
+    .map(([c, items])=>({c, items}));
+}
+
+async function loadMaterializedViewFromFirestore(){
+  if(!FIREBASE_CONFIG || !window.firebase) return null;
+
+  if (!firebase.apps.length) {
+    firebase.initializeApp(FIREBASE_CONFIG);
+  }
+
+  const db = firebase.firestore();
+  const snap = await db.collection(FIRESTORE_COLLECTION)
+    .orderBy('categoryOrder', 'asc')
+    .orderBy('commandOrder', 'asc')
+    .get();
+
+  if (snap.empty) return null;
+  const docs = snap.docs.map(d => d.data());
+  return normalizeFromMaterializedView(docs);
+}
+
+async function bootstrapData(){
+  try {
+    const grouped = await loadMaterializedViewFromFirestore();
+    if(grouped && grouped.length){
+      DATA = grouped;
+      dataSourceLabel = 'firebase materialized view';
+    } else {
+      DATA = [...LOCAL_DATA];
+      dataSourceLabel = 'local data (fallback)';
+    }
+  } catch (err) {
+    console.warn('Firestore materialized view load failed:', err);
+    DATA = [...LOCAL_DATA];
+    dataSourceLabel = 'local data (fallback)';
+  }
+
+  updateHeaderStats();
+  buildSidebar();
+  render();
+}
+
+function tickClock(){
+  const el = document.getElementById('clock');
+  if(el) el.textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+tickClock();
+setInterval(tickClock, 1000*30);
+
+bootstrapData();
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "category": "Users & Groups",
+    "slug": "users-and-groups",
+    "count": 4,
+    "generatedAt": "2026-07-22T05:05:12.626Z"
+  },
+  "commands": [
+    {
+      "id": "adduser",
+      "command": {
+        "windows": "net user /add",
+        "mac": "sysadminctl -addUser",
+        "linux": "sudo adduser"
+      },
+      "title": "Create a new user account",
+      "descriptionShort": "Add a new user to the system.",
+      "descriptionLong": "Creates a new user account, including a home directory and default shell on most Linux distros. On Ubuntu/Debian, `adduser` is the friendlier interactive wrapper around the lower-level `useradd`.",
+      "searchKeywords": [
+        "adduser",
+        "useradd",
+        "create user",
+        "new account",
+        "add account"
+      ],
+      "intentKeywords": [
+        "create a new user on this server"
+      ],
+      "category": "Users & Groups",
+      "subcategory": "User management",
+      "variants": [
+        "sudo adduser <username>",
+        "sudo useradd <username> (lower-level)",
+        "net user /add (Windows cmd)"
+      ],
+      "examples": [
+        {
+          "scenario": "Create a service account for automated deploys",
+          "commandLine": "sudo adduser deploy",
+          "expectedOutputOrEffect": "Prompts for a password and creates the deploy user with a home directory",
+          "notes": "Interactive by default; useradd is the non-interactive, scriptable version."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "deluser",
+        "passwd",
+        "usermod"
+      ]
+    },
+    {
+      "id": "passwd",
+      "command": {
+        "windows": "net user",
+        "mac": "passwd",
+        "linux": "sudo passwd"
+      },
+      "title": "Set or change a user's password",
+      "descriptionShort": "Update a user's login password, or lock/unlock their account.",
+      "descriptionLong": "Without arguments, changes the current user's own password. With sudo and a username, sets or resets another user's password. -l locks an account (disables login) and -u unlocks it again, without deleting anything.",
+      "searchKeywords": [
+        "passwd",
+        "change password",
+        "reset password",
+        "lock account",
+        "unlock account"
+      ],
+      "intentKeywords": [
+        "change my password",
+        "lock a user account",
+        "reset another user's password"
+      ],
+      "category": "Users & Groups",
+      "subcategory": "User management",
+      "variants": [
+        "passwd",
+        "sudo passwd <user>",
+        "sudo passwd -l/-u <user>",
+        "net user (Windows cmd)"
+      ],
+      "examples": [
+        {
+          "scenario": "Disable a decommissioned service account without deleting it",
+          "commandLine": "sudo passwd -l old_svc_account",
+          "expectedOutputOrEffect": "The account can no longer log in via password, but the user and its files remain",
+          "notes": "Reversible with passwd -u if you need it back."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-l",
+          "meaning": "Lock the account (disable password login)"
+        },
+        {
+          "flag": "-u",
+          "meaning": "Unlock a previously locked account"
+        }
+      ],
+      "relatedCommands": [
+        "adduser",
+        "chage"
+      ]
+    },
+    {
+      "id": "sudo",
+      "command": {
+        "windows": "Run as administrator",
+        "mac": "sudo",
+        "linux": "sudo"
+      },
+      "title": "Run a command with elevated privileges",
+      "descriptionShort": "Execute a single command as the root/superuser.",
+      "descriptionLong": "Temporarily elevates privileges for one command, prompting for your own password (not root's). This is the standard, auditable way to perform admin actions on Linux/Mac instead of logging in as root directly.",
+      "searchKeywords": [
+        "sudo",
+        "run as root",
+        "admin privileges",
+        "superuser",
+        "elevated permissions"
+      ],
+      "intentKeywords": [
+        "run this command as admin",
+        "why do i need sudo"
+      ],
+      "category": "Users & Groups",
+      "subcategory": "User management",
+      "variants": [
+        "sudo <command>",
+        "sudo -i (root shell)",
+        "Run as administrator (Windows equivalent concept)"
+      ],
+      "examples": [
+        {
+          "scenario": "Edit a system config file that your user can't normally write to",
+          "commandLine": "sudo nano /etc/clickhouse-server/config.xml",
+          "expectedOutputOrEffect": "Prompts for your password, then opens the file with write permission",
+          "notes": "Only the single following command runs elevated, not your whole session."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-i",
+          "meaning": "Start an interactive root shell instead of running one command"
+        },
+        {
+          "flag": "-u <user>",
+          "meaning": "Run the command as a different user, not root"
+        }
+      ],
+      "relatedCommands": [
+        "su",
+        "chmod",
+        "chown"
+      ]
+    },
+    {
+      "id": "id_groups",
+      "command": {
+        "windows": "whoami /groups",
+        "mac": "id / groups",
+        "linux": "id / groups"
+      },
+      "title": "Show a user's ID and group memberships",
+      "descriptionShort": "Display which user and groups you (or another user) belong to.",
+      "descriptionLong": "`id` prints your UID, GID, and every group you belong to. `groups` prints just the group names. Useful for debugging permission issues — e.g. confirming a service account is actually in the group that owns a file.",
+      "searchKeywords": [
+        "id",
+        "groups",
+        "user id",
+        "group membership",
+        "uid",
+        "gid"
+      ],
+      "intentKeywords": [
+        "what groups am i in",
+        "check a user's permissions group"
+      ],
+      "category": "Users & Groups",
+      "subcategory": "Group management",
+      "variants": [
+        "id [username]",
+        "groups [username]",
+        "whoami /groups (Windows cmd)"
+      ],
+      "examples": [
+        {
+          "scenario": "Confirm a user has the group membership a file requires",
+          "commandLine": "id ramesh",
+          "expectedOutputOrEffect": "uid=1000(ramesh) gid=1000(ramesh) groups=1000(ramesh),27(sudo),999(docker)",
+          "notes": "If a needed group is missing here, that's often the permissions issue."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "chown",
+        "sudo"
+      ]
+    }
+  ]
+}

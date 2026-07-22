@@ -1,0 +1,411 @@
+{
+  "meta": {
+    "category": "Docker",
+    "slug": "docker",
+    "count": 8,
+    "generatedAt": "2026-07-22T05:05:12.626Z"
+  },
+  "commands": [
+    {
+      "id": "docker_run",
+      "command": {
+        "windows": "docker run",
+        "mac": "docker run",
+        "linux": "docker run"
+      },
+      "title": "Create and start a container",
+      "descriptionShort": "Launch a new container from an image.",
+      "descriptionLong": "The core Docker command — creates a container from an image and starts it. Combine with -d (detached/background), -p (port mapping), -v (volume mount), -e (environment variable), and --network as needed. Identical syntax across Windows, Mac, and Linux.",
+      "searchKeywords": [
+        "docker run",
+        "start container",
+        "launch container",
+        "create container"
+      ],
+      "intentKeywords": [
+        "run a container",
+        "start a docker container"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker run <image>",
+        "docker run -d -p <host>:<container> <image>",
+        "docker run -v <vol>:<path> <image>"
+      ],
+      "examples": [
+        {
+          "scenario": "Run an app container in the background with a port mapped and an env var set",
+          "commandLine": "docker run -d -p 3000:3000 my-app -e ENV_NAME=production --network app-net",
+          "expectedOutputOrEffect": "The container starts detached, reachable at localhost:3000, with ENV_NAME set inside it",
+          "notes": "-d frees your terminal immediately; drop it to see logs stream live instead."
+        },
+        {
+          "scenario": "Mount a named volume for persistent data",
+          "commandLine": "docker run -v mydata:/app/data my-image",
+          "expectedOutputOrEffect": "The container's /app/data is backed by the mydata volume and survives container removal",
+          "notes": "Use a host path instead of a volume name for a bind mount to a specific folder."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-d",
+          "meaning": "Detached, run in the background"
+        },
+        {
+          "flag": "-p <host>:<container>",
+          "meaning": "Map a host port to a container port"
+        },
+        {
+          "flag": "-v <vol>:<path>",
+          "meaning": "Mount a volume or host directory"
+        },
+        {
+          "flag": "-e <KEY=val>",
+          "meaning": "Set an environment variable inside the container"
+        },
+        {
+          "flag": "--network <name>",
+          "meaning": "Attach to a specific Docker network"
+        },
+        {
+          "flag": "--name <name>",
+          "meaning": "Give the container a specific name"
+        }
+      ],
+      "relatedCommands": [
+        "docker ps",
+        "docker build",
+        "docker exec"
+      ]
+    },
+    {
+      "id": "docker_ps",
+      "command": {
+        "windows": "docker ps",
+        "mac": "docker ps",
+        "linux": "docker ps"
+      },
+      "title": "List containers",
+      "descriptionShort": "Show running (or all) containers.",
+      "descriptionLong": "Lists containers with their ID, image, status, and ports. Plain `docker ps` shows only running containers; `docker ps -a` includes stopped ones too, which is essential when debugging why a container exited.",
+      "searchKeywords": [
+        "docker ps",
+        "list containers",
+        "running containers",
+        "show all containers"
+      ],
+      "intentKeywords": [
+        "what containers are running",
+        "see stopped containers too"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker ps",
+        "docker ps -a"
+      ],
+      "examples": [
+        {
+          "scenario": "Check every container including ones that crashed or exited",
+          "commandLine": "docker ps -a",
+          "expectedOutputOrEffect": "Lists all containers with a STATUS column showing 'Up', 'Exited (1)', etc.",
+          "notes": "An 'Exited' status with a non-zero code is the first clue something crashed."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-a",
+          "meaning": "Show all containers, including stopped ones"
+        }
+      ],
+      "relatedCommands": [
+        "docker logs",
+        "docker inspect",
+        "docker stop"
+      ]
+    },
+    {
+      "id": "docker_exec",
+      "command": {
+        "windows": "docker exec",
+        "mac": "docker exec",
+        "linux": "docker exec"
+      },
+      "title": "Run a command inside a running container",
+      "descriptionShort": "Execute a command, or open a shell, inside an already-running container.",
+      "descriptionLong": "Runs a one-off command inside a container that's already running (unlike `docker run`, which starts a new container). -it allocates an interactive terminal, which is what you need to get a usable shell prompt.",
+      "searchKeywords": [
+        "docker exec",
+        "shell into container",
+        "run command in container",
+        "docker bash"
+      ],
+      "intentKeywords": [
+        "get a shell inside a container",
+        "run a command inside a running container"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker exec -it <container> <command>",
+        "docker exec -it <container> bash",
+        "docker exec -it <container> sh"
+      ],
+      "examples": [
+        {
+          "scenario": "Get an interactive shell inside a running container",
+          "commandLine": "docker exec -it my_container bash",
+          "expectedOutputOrEffect": "Drops you into a bash prompt running inside the container's filesystem",
+          "notes": "Use sh instead of bash if the image is a minimal one (e.g. Alpine) without bash installed."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-i",
+          "meaning": "Interactive, keep stdin open"
+        },
+        {
+          "flag": "-t",
+          "meaning": "Allocate a pseudo-terminal (needed for a usable shell prompt)"
+        }
+      ],
+      "relatedCommands": [
+        "docker run",
+        "docker ps",
+        "docker logs"
+      ]
+    },
+    {
+      "id": "docker_build",
+      "command": {
+        "windows": "docker build",
+        "mac": "docker build",
+        "linux": "docker build"
+      },
+      "title": "Build an image from a Dockerfile",
+      "descriptionShort": "Package an application and its dependencies into a reusable image.",
+      "descriptionLong": "Reads a Dockerfile and executes its instructions to produce a tagged, reusable image. -t names and tags the resulting image (repo/name:version), which is what you'll reference in docker run or push to a registry.",
+      "searchKeywords": [
+        "docker build",
+        "build image",
+        "dockerfile",
+        "create image"
+      ],
+      "intentKeywords": [
+        "build a docker image",
+        "create an image from my dockerfile"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker build -t <name> <path>",
+        "docker build . -t <repo/name:tag>"
+      ],
+      "examples": [
+        {
+          "scenario": "Build and tag an image from the current directory's Dockerfile",
+          "commandLine": "docker build . -t myrepo/k8-demo-node:1.0.1",
+          "expectedOutputOrEffect": "Produces a locally cached image tagged myrepo/k8-demo-node:1.0.1, ready to run or push",
+          "notes": "The trailing . is the build context: the directory Docker can access while building."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-t",
+          "meaning": "Tag the resulting image with a name:version"
+        }
+      ],
+      "relatedCommands": [
+        "docker run",
+        "docker push",
+        "docker images"
+      ]
+    },
+    {
+      "id": "docker_logs",
+      "command": {
+        "windows": "docker logs",
+        "mac": "docker logs",
+        "linux": "docker logs"
+      },
+      "title": "View a container's logs",
+      "descriptionShort": "Read the stdout/stderr output a container has produced.",
+      "descriptionLong": "Shows everything a container has printed to standard output/error since it started. -f follows new log lines live, the same way tail -f does for a file.",
+      "searchKeywords": [
+        "docker logs",
+        "container logs",
+        "follow container logs",
+        "debug container"
+      ],
+      "intentKeywords": [
+        "see what a container printed",
+        "watch a container's logs live"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker logs <container>",
+        "docker logs -f <container>"
+      ],
+      "examples": [
+        {
+          "scenario": "Watch a container's output live while it starts up",
+          "commandLine": "docker logs -f my_container",
+          "expectedOutputOrEffect": "Streams new log lines from the container as they're produced",
+          "notes": "Ctrl+C stops following without stopping the container itself."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-f",
+          "meaning": "Follow logs live"
+        },
+        {
+          "flag": "--tail <N>",
+          "meaning": "Show only the last N lines"
+        }
+      ],
+      "relatedCommands": [
+        "docker ps",
+        "docker exec"
+      ]
+    },
+    {
+      "id": "docker_stop_rm",
+      "command": {
+        "windows": "docker stop / rm",
+        "mac": "docker stop / rm",
+        "linux": "docker stop / rm"
+      },
+      "title": "Stop or delete a container",
+      "descriptionShort": "Gracefully stop a running container, or permanently delete a stopped one.",
+      "descriptionLong": "`docker stop` sends a termination signal and gives the container time to shut down cleanly. `docker rm` deletes a container (it must be stopped first, or use `docker rm -f` to force it). Neither removes the underlying image.",
+      "searchKeywords": [
+        "docker stop",
+        "docker rm",
+        "stop container",
+        "delete container",
+        "remove container"
+      ],
+      "intentKeywords": [
+        "stop a running container",
+        "delete a stopped container"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker stop <container>",
+        "docker rm <container>",
+        "docker rm -f <container> (force)"
+      ],
+      "examples": [
+        {
+          "scenario": "Stop a container then clean it up",
+          "commandLine": "docker stop my_container\ndocker rm my_container",
+          "expectedOutputOrEffect": "The container shuts down gracefully, then is removed entirely from docker ps -a",
+          "notes": "docker rm -f combines both steps by force-stopping and removing in one call."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-f",
+          "meaning": "(rm) Force removal, even if still running"
+        }
+      ],
+      "relatedCommands": [
+        "docker ps",
+        "docker restart"
+      ]
+    },
+    {
+      "id": "docker_compose_up",
+      "command": {
+        "windows": "docker-compose up",
+        "mac": "docker-compose up",
+        "linux": "docker-compose up"
+      },
+      "title": "Start a multi-container app from a Compose file",
+      "descriptionShort": "Bring up every service defined in docker-compose.yml at once.",
+      "descriptionLong": "Reads a docker-compose.yml file describing multiple related services (e.g. frontend, backend, database) and starts them all together with their configured networks and volumes. -d runs everything detached in the background.",
+      "searchKeywords": [
+        "docker-compose up",
+        "docker compose",
+        "multi container",
+        "compose file",
+        "start all services"
+      ],
+      "intentKeywords": [
+        "start my whole app stack",
+        "bring up all my docker services"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker Compose",
+      "variants": [
+        "docker-compose up",
+        "docker-compose up -d",
+        "docker-compose down (stop and remove)"
+      ],
+      "examples": [
+        {
+          "scenario": "Start an entire app stack in the background",
+          "commandLine": "docker-compose up -d",
+          "expectedOutputOrEffect": "Builds/starts every service defined in docker-compose.yml, networked together, detached",
+          "notes": "docker-compose down later stops and removes everything it created."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-d",
+          "meaning": "Detached, run in the background"
+        }
+      ],
+      "relatedCommands": [
+        "docker-compose down",
+        "docker-compose logs",
+        "docker run"
+      ]
+    },
+    {
+      "id": "docker_network",
+      "command": {
+        "windows": "docker network",
+        "mac": "docker network",
+        "linux": "docker network"
+      },
+      "title": "Manage Docker networks",
+      "descriptionShort": "Create and inspect virtual networks for container-to-container communication.",
+      "descriptionLong": "Docker networks let containers discover and talk to each other by name instead of IP. `docker network create` makes a new one; `docker network connect` attaches an already-running container to it.",
+      "searchKeywords": [
+        "docker network",
+        "container networking",
+        "docker bridge network",
+        "connect containers"
+      ],
+      "intentKeywords": [
+        "let two containers talk to each other",
+        "create a docker network"
+      ],
+      "category": "Docker",
+      "subcategory": "Networks",
+      "variants": [
+        "docker network ls",
+        "docker network create <name>",
+        "docker network connect <network> <container>"
+      ],
+      "examples": [
+        {
+          "scenario": "Let two separately-started containers communicate by name",
+          "commandLine": "docker network create my_network\ndocker network connect my_network my_container",
+          "expectedOutputOrEffect": "my_container can now reach other containers on my_network using their container name as hostname",
+          "notes": "Containers started with --network my_network from the start don't need the separate connect step."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "docker run",
+        "docker-compose"
+      ]
+    }
+  ]
+}

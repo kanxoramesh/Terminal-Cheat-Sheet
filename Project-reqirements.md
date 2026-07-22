@@ -1,0 +1,11 @@
+I want details website that basically loads all the terminal commands  from conmmands.json and their explanations in one place. The website should be easy to navigate and should have a search functionality to quickly find specific commands. It should also categorize commands based on their usage, such as file management, git commands, compiling and running programs, etc. Additionally, it would be helpful if the website provides examples of how to use each command in real scenarios. 
+
+Here are a few websites that provide comprehensive terminal command references with explanations, categorization, and examples:
+1. **https://terminalcheatsheet.com/** - This website offers a comprehensive cheat sheet for terminal commands, categorized by usage. It includes explanations and examples for each command, making it easy to understand and apply them in real scenarios. The site is user-friendly and allows for quick navigation through its search functionality.
+2. **https://coddy.tech/cheat-sheets/terminal** - This site provides a detailed terminal command reference with explanations and examples. It categorizes commands based on their usage, such as file management, git commands, and compiling/running programs. The website is designed for easy navigation and includes a search feature to quickly find specific commands. 
+
+I also recommend checking out these websites for additional resources and cheat sheets related to terminal commands:
+- **https://www.cheatography.com/davechild/cheat-sheets/linux-commands/** - A comprehensive cheat sheet for Linux commands, including explanations and examples.
+- **https://www.tutorialspoint.com/unix_commands/index.htm** - A detailed reference for Unix commands, including explanations and examples for each command. The site is organized by command categories and provides a search functionality  
+I provided cheat sheets for terminal commands, git commands, and compiling/running programs  and other in /CheatSheet directory. You can refer to those cheat sheets for quick reference and examples of how to use each command in real scenarios.
+I need to know if you want me to provide more websites that provide comprehensive terminal command references with explanations, categorization, and examples.

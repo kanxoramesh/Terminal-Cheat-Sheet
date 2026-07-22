@@ -1,0 +1,549 @@
+{
+  "meta": {
+    "category": "Git",
+    "slug": "git",
+    "count": 11,
+    "generatedAt": "2026-07-22T05:05:12.626Z"
+  },
+  "commands": [
+    {
+      "id": "git_clone",
+      "command": {
+        "windows": "git clone",
+        "mac": "git clone",
+        "linux": "git clone"
+      },
+      "title": "Clone a remote repository",
+      "descriptionShort": "Download a full copy of a Git repository, including its history.",
+      "descriptionLong": "Creates a local copy of a remote repo (from GitHub, GitLab, Azure DevOps, etc.) with the complete commit history and sets the remote as 'origin' automatically.",
+      "searchKeywords": [
+        "git clone",
+        "clone repository",
+        "download repo",
+        "checkout repository"
+      ],
+      "intentKeywords": [
+        "get a copy of this repo",
+        "clone a project locally"
+      ],
+      "category": "Git",
+      "subcategory": "Quick Start",
+      "variants": [
+        "git clone <url>",
+        "git clone <url> <folder-name>"
+      ],
+      "examples": [
+        {
+          "scenario": "Clone a team repository over SSH",
+          "commandLine": "git clone git@github.com:lf-tech/etl-migration.git",
+          "expectedOutputOrEffect": "Creates an etl-migration/ folder locally containing the full repo and history",
+          "notes": "Origin remote is set automatically to the cloned URL."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "git init",
+        "git pull",
+        "git remote"
+      ]
+    },
+    {
+      "id": "git_add_commit",
+      "command": {
+        "windows": "git add / git commit",
+        "mac": "git add / git commit",
+        "linux": "git add / git commit"
+      },
+      "title": "Stage and commit changes",
+      "descriptionShort": "Record a snapshot of your changes into the repo's history.",
+      "descriptionLong": "`git add` stages changes (marks them to be included in the next commit); `git commit -m` finalizes that snapshot with a message. Staging and committing are separate steps so you can build a commit from only part of your changes.",
+      "searchKeywords": [
+        "git add",
+        "git commit",
+        "stage changes",
+        "commit changes",
+        "save changes to git"
+      ],
+      "intentKeywords": [
+        "save my changes",
+        "commit my work",
+        "stage files for commit"
+      ],
+      "category": "Git",
+      "subcategory": "Create Project",
+      "variants": [
+        "git add <file> / git add .",
+        "git commit -m '<message>'",
+        "git commit -a (stage+commit tracked files)"
+      ],
+      "examples": [
+        {
+          "scenario": "Stage everything and commit with a message",
+          "commandLine": "git add .\ngit commit -m 'initial discovery doc'",
+          "expectedOutputOrEffect": "All current changes are staged, then recorded as a new commit in the history",
+          "notes": "git commit -a skips the separate add step for files git already tracks."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-m",
+          "meaning": "Provide the commit message inline"
+        },
+        {
+          "flag": "-a",
+          "meaning": "Automatically stage all tracked, modified files before committing"
+        }
+      ],
+      "relatedCommands": [
+        "git status",
+        "git log",
+        "git push"
+      ]
+    },
+    {
+      "id": "git_branch",
+      "command": {
+        "windows": "git branch",
+        "mac": "git branch",
+        "linux": "git branch"
+      },
+      "title": "List, create, or delete branches",
+      "descriptionShort": "Manage parallel lines of development.",
+      "descriptionLong": "With no arguments, lists all local branches (current one marked with *). `git checkout -b <name>` creates and switches to a new branch in one step. `-d` deletes a branch once it's merged.",
+      "searchKeywords": [
+        "git branch",
+        "create branch",
+        "list branches",
+        "delete branch",
+        "checkout -b"
+      ],
+      "intentKeywords": [
+        "create a new branch",
+        "switch branches",
+        "see all my branches"
+      ],
+      "category": "Git",
+      "subcategory": "Branching and Merging",
+      "variants": [
+        "git branch",
+        "git checkout -b <name>",
+        "git branch -d <name>",
+        "git branch -m <old> <new> (rename)"
+      ],
+      "examples": [
+        {
+          "scenario": "Start a new feature branch off the current one",
+          "commandLine": "git checkout -b synapse-cetas-fix",
+          "expectedOutputOrEffect": "Creates synapse-cetas-fix and switches to it immediately",
+          "notes": "Combines git branch + git checkout into one command."
+        },
+        {
+          "scenario": "Clean up a branch after it's merged",
+          "commandLine": "git branch -d old-experiment",
+          "expectedOutputOrEffect": "Deletes the local branch, but only if it's already merged (safety check)",
+          "notes": "Use -D (capital) to force-delete an unmerged branch."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-b",
+          "meaning": "Create the branch before checking it out"
+        },
+        {
+          "flag": "-d",
+          "meaning": "Delete a (merged) branch"
+        },
+        {
+          "flag": "-D",
+          "meaning": "Force-delete a branch even if unmerged"
+        },
+        {
+          "flag": "-m",
+          "meaning": "Rename a branch"
+        }
+      ],
+      "relatedCommands": [
+        "git checkout",
+        "git merge",
+        "git push"
+      ]
+    },
+    {
+      "id": "git_checkout_merge",
+      "command": {
+        "windows": "git checkout / git merge",
+        "mac": "git checkout / git merge",
+        "linux": "git checkout / git merge"
+      },
+      "title": "Switch branches or merge changes in",
+      "descriptionShort": "Move between branches, or combine another branch's changes into the current one.",
+      "descriptionLong": "`git checkout <branch>` switches your working directory to that branch. `git merge <branch>` brings the changes from another branch into whichever branch you currently have checked out, creating a merge commit if histories have diverged.",
+      "searchKeywords": [
+        "git checkout",
+        "git merge",
+        "switch branch",
+        "merge branch",
+        "combine changes"
+      ],
+      "intentKeywords": [
+        "switch to another branch",
+        "merge my feature branch into main"
+      ],
+      "category": "Git",
+      "subcategory": "Branching and Merging",
+      "variants": [
+        "git checkout <branch>",
+        "git merge <branch>",
+        "git switch <branch> (newer alternative to checkout)"
+      ],
+      "examples": [
+        {
+          "scenario": "Merge a finished feature branch into master",
+          "commandLine": "git checkout master\ngit merge synapse-cetas-fix",
+          "expectedOutputOrEffect": "master now includes every commit from synapse-cetas-fix",
+          "notes": "Resolve any conflicts Git reports before the merge can complete."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "git branch",
+        "git pull",
+        "git rebase"
+      ]
+    },
+    {
+      "id": "git_push",
+      "command": {
+        "windows": "git push",
+        "mac": "git push",
+        "linux": "git push"
+      },
+      "title": "Upload local commits to a remote",
+      "descriptionShort": "Send your local commits to the remote repository.",
+      "descriptionLong": "Pushes commits on your current branch to the corresponding branch on the remote (usually 'origin'). -u sets up tracking so future plain `git push` calls know where to send new branches without specifying it again.",
+      "searchKeywords": [
+        "git push",
+        "push commits",
+        "upload changes",
+        "sync branch",
+        "push branch"
+      ],
+      "intentKeywords": [
+        "push my changes",
+        "push a new branch to github"
+      ],
+      "category": "Git",
+      "subcategory": "Quick Start",
+      "variants": [
+        "git push",
+        "git push -u origin <branch>",
+        "git push origin :<branch> (delete remote branch)"
+      ],
+      "examples": [
+        {
+          "scenario": "Push a brand-new local branch and start tracking it",
+          "commandLine": "git push -u origin synapse-cetas-fix",
+          "expectedOutputOrEffect": "Creates the branch on the remote and links your local branch to it",
+          "notes": "After -u, plain `git push` on this branch works without extra arguments."
+        },
+        {
+          "scenario": "Delete a branch on the remote only",
+          "commandLine": "git push origin :old-experiment",
+          "expectedOutputOrEffect": "Removes old-experiment from the remote without touching any local branch",
+          "notes": "The empty space before the colon means 'push nothing' to that branch, i.e. delete it."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-u",
+          "meaning": "Set upstream tracking for the branch"
+        }
+      ],
+      "relatedCommands": [
+        "git pull",
+        "git branch",
+        "git remote"
+      ]
+    },
+    {
+      "id": "git_pull_fetch",
+      "command": {
+        "windows": "git pull / git fetch",
+        "mac": "git pull / git fetch",
+        "linux": "git pull / git fetch"
+      },
+      "title": "Download and integrate remote changes",
+      "descriptionShort": "Get the latest commits from a remote repository.",
+      "descriptionLong": "`git fetch` downloads new commits from the remote but doesn't touch your working files. `git pull` does a fetch followed immediately by a merge (or rebase) into your current branch. Fetch first if you want to review changes before merging them in.",
+      "searchKeywords": [
+        "git pull",
+        "git fetch",
+        "sync with remote",
+        "update repo",
+        "get latest changes"
+      ],
+      "intentKeywords": [
+        "get the latest changes from the remote",
+        "sync my branch with origin"
+      ],
+      "category": "Git",
+      "subcategory": "Merging Upstream",
+      "variants": [
+        "git pull",
+        "git fetch <remote>",
+        "git remote add upstream <url>"
+      ],
+      "examples": [
+        {
+          "scenario": "Sync a fork with its original upstream repo",
+          "commandLine": "git remote add upstream https://github.com/original/repo.git\ngit fetch upstream\ngit checkout development\ngit merge upstream/development",
+          "expectedOutputOrEffect": "Your local development branch now includes upstream's latest commits",
+          "notes": "fetch downloads without merging; you control exactly when the merge happens."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "git push",
+        "git remote",
+        "git merge"
+      ]
+    },
+    {
+      "id": "git_log_show",
+      "command": {
+        "windows": "git log / git show",
+        "mac": "git log / git show",
+        "linux": "git log / git show"
+      },
+      "title": "View commit history and details",
+      "descriptionShort": "Browse past commits, or inspect one commit in detail.",
+      "descriptionLong": "`git log` lists commits on the current branch, newest first (--oneline compresses each to a single line). `git show <ref>` displays full details — message, diffstat, and patch — for one specific commit, referenced by hash, branch name, or a relative pointer like HEAD~2.",
+      "searchKeywords": [
+        "git log",
+        "git show",
+        "commit history",
+        "view commits",
+        "commit details"
+      ],
+      "intentKeywords": [
+        "see recent commits",
+        "view what changed in a commit"
+      ],
+      "category": "Git",
+      "subcategory": "Inspecting Revisions",
+      "variants": [
+        "git log",
+        "git log --oneline",
+        "git log -p",
+        "git show <ref>"
+      ],
+      "examples": [
+        {
+          "scenario": "Get a quick scan of the last 10 commits",
+          "commandLine": "git log --oneline -10",
+          "expectedOutputOrEffect": "Prints 10 lines, each a short hash plus commit message",
+          "notes": "Good for a fast overview before digging into details with git show."
+        },
+        {
+          "scenario": "Inspect exactly what a specific commit changed",
+          "commandLine": "git show HEAD~2",
+          "expectedOutputOrEffect": "Prints the commit message, changed-file summary, and full diff for the commit two before HEAD",
+          "notes": "Works with a hash, tag, branch name, or relative reference like HEAD^ or master~3."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--oneline",
+          "meaning": "Condense each commit to a single summary line"
+        },
+        {
+          "flag": "-p",
+          "meaning": "Include the full patch/diff for each commit"
+        }
+      ],
+      "relatedCommands": [
+        "git diff",
+        "git blame"
+      ]
+    },
+    {
+      "id": "git_diff",
+      "command": {
+        "windows": "git diff",
+        "mac": "git diff",
+        "linux": "git diff"
+      },
+      "title": "Compare changes",
+      "descriptionShort": "Show the differences between commits, branches, or your working directory.",
+      "descriptionLong": "Displays line-by-line differences. With no arguments, shows unstaged changes in your working directory. `git diff branchA..branchB` compares two branches. `git diff --stat` shows just a summary of which files changed and by how much, without the full diff text.",
+      "searchKeywords": [
+        "git diff",
+        "compare changes",
+        "diff branches",
+        "see uncommitted changes"
+      ],
+      "intentKeywords": [
+        "what did i change",
+        "compare two branches"
+      ],
+      "category": "Git",
+      "subcategory": "Comparing Revisions",
+      "variants": [
+        "git diff",
+        "git diff <a>..<b>",
+        "git diff --stat HEAD"
+      ],
+      "examples": [
+        {
+          "scenario": "Review everything different between two branches before merging",
+          "commandLine": "git diff origin..master > review.patch",
+          "expectedOutputOrEffect": "Writes the full diff between origin and master into review.patch for review",
+          "notes": "Redirecting to a file is handy for sharing a diff or reviewing it outside the terminal."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--stat",
+          "meaning": "Show a summary of changed files instead of the full diff"
+        }
+      ],
+      "relatedCommands": [
+        "git log",
+        "git status"
+      ]
+    },
+    {
+      "id": "git_status",
+      "command": {
+        "windows": "git status",
+        "mac": "git status",
+        "linux": "git status"
+      },
+      "title": "Check the working directory state",
+      "descriptionShort": "See what's staged, unstaged, or untracked in your repo right now.",
+      "descriptionLong": "The most frequently run Git command — shows your current branch, which files are staged for commit, which are modified but unstaged, and which are untracked entirely. Always safe to run; makes no changes.",
+      "searchKeywords": [
+        "git status",
+        "check changes",
+        "working directory state",
+        "untracked files",
+        "staged files"
+      ],
+      "intentKeywords": [
+        "what have i changed",
+        "what's staged for commit"
+      ],
+      "category": "Git",
+      "subcategory": "Create Project",
+      "variants": [
+        "git status",
+        "git status -s (short format)"
+      ],
+      "examples": [
+        {
+          "scenario": "Check what's about to be committed before running git commit",
+          "commandLine": "git status",
+          "expectedOutputOrEffect": "Lists modified files in red (unstaged) and green (staged), plus any untracked files",
+          "notes": "Run this before every commit as a sanity check."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-s",
+          "meaning": "Compact, short-format output"
+        }
+      ],
+      "relatedCommands": [
+        "git diff",
+        "git add",
+        "git commit"
+      ]
+    },
+    {
+      "id": "git_stash",
+      "command": {
+        "windows": "git stash",
+        "mac": "git stash",
+        "linux": "git stash"
+      },
+      "title": "Temporarily shelve uncommitted changes",
+      "descriptionShort": "Set aside your current changes without committing them, so you can switch branches cleanly.",
+      "descriptionLong": "Saves your uncommitted working-directory changes onto a stack and reverts the working directory to match the last commit. `git stash pop` reapplies (and removes) the most recent stash later, so you can quickly switch context and come back.",
+      "searchKeywords": [
+        "git stash",
+        "shelve changes",
+        "save changes temporarily",
+        "stash pop"
+      ],
+      "intentKeywords": [
+        "switch branches without committing wip changes",
+        "temporarily save my changes"
+      ],
+      "category": "Git",
+      "subcategory": "Branching and Merging",
+      "variants": [
+        "git stash",
+        "git stash pop",
+        "git stash list"
+      ],
+      "examples": [
+        {
+          "scenario": "Switch branches to fix an urgent bug without committing half-finished work",
+          "commandLine": "git stash",
+          "expectedOutputOrEffect": "Working directory reverts to the last commit; changes are saved on the stash stack",
+          "notes": "git stash pop later restores exactly what you saved."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "git checkout",
+        "git diff"
+      ]
+    },
+    {
+      "id": "git_rm_cached",
+      "command": {
+        "windows": "git rm --cached",
+        "mac": "git rm --cached",
+        "linux": "git rm --cached"
+      },
+      "title": "Untrack a file without deleting it",
+      "descriptionShort": "Stop Git from tracking a file, while keeping it on disk.",
+      "descriptionLong": "Removes a file from Git's tracking/staging without touching the actual file on your filesystem. The standard fix for accidentally committing a file (like .env or a build artifact) before adding it to .gitignore.",
+      "searchKeywords": [
+        "git rm --cached",
+        "untrack file",
+        "gitignore fix",
+        "remove from git tracking"
+      ],
+      "intentKeywords": [
+        "stop tracking a file i forgot to gitignore",
+        "remove a secret file from git"
+      ],
+      "category": "Git",
+      "subcategory": "Create Project",
+      "variants": [
+        "git rm --cached <file>",
+        "git rm -r --cached <dir> (for a directory)"
+      ],
+      "examples": [
+        {
+          "scenario": "Untrack a secrets file that was committed before .gitignore was set up",
+          "commandLine": "git rm --cached .env",
+          "expectedOutputOrEffect": "Git stops tracking .env, but the file itself remains untouched on disk",
+          "notes": "Add .env to .gitignore afterward so it doesn't get re-added."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-r",
+          "meaning": "Recursive, for untracking a whole directory"
+        }
+      ],
+      "relatedCommands": [
+        "git status",
+        "git commit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "category": "Networking",
+    "slug": "networking",
+    "count": 6,
+    "generatedAt": "2026-07-22T05:05:12.626Z"
+  },
+  "commands": [
+    {
+      "id": "ip_addr",
+      "command": {
+        "windows": "ipconfig",
+        "mac": "ifconfig / ip addr",
+        "linux": "ip addr show"
+      },
+      "title": "Show network interfaces and IP addresses",
+      "descriptionShort": "List the machine's network interfaces and their assigned IPs.",
+      "descriptionLong": "Displays every network interface (physical and virtual) along with its IP address, MAC address, and state. The modern Linux tool is `ip`; Mac still commonly uses the older `ifconfig`; Windows uses `ipconfig`.",
+      "searchKeywords": [
+        "ip addr",
+        "ifconfig",
+        "ipconfig",
+        "ip address",
+        "network interfaces",
+        "check ip"
+      ],
+      "intentKeywords": [
+        "what's my ip address",
+        "list network interfaces"
+      ],
+      "category": "Networking",
+      "subcategory": "Networking",
+      "variants": [
+        "ip addr show",
+        "ifconfig (Mac / older Linux)",
+        "ipconfig (Windows cmd)"
+      ],
+      "examples": [
+        {
+          "scenario": "Check what IP a VM actually has bound",
+          "commandLine": "ip addr show",
+          "expectedOutputOrEffect": "Lists each interface (lo, eth0, etc.) with its IPv4/IPv6 addresses and status",
+          "notes": "Look for 'state UP' to confirm the interface is active."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "ping",
+        "ss"
+      ]
+    },
+    {
+      "id": "ping",
+      "command": {
+        "windows": "ping",
+        "mac": "ping",
+        "linux": "ping"
+      },
+      "title": "Test network reachability",
+      "descriptionShort": "Send ICMP echo requests to check if a host is reachable.",
+      "descriptionLong": "Sends small packets to a target host and waits for replies, reporting round-trip time and packet loss. The most basic first step when diagnosing 'is the network even working' — behaves almost identically across all three platforms.",
+      "searchKeywords": [
+        "ping",
+        "network test",
+        "check connectivity",
+        "reachability",
+        "packet loss"
+      ],
+      "intentKeywords": [
+        "is this server up",
+        "test my internet connection",
+        "check if a host is reachable"
+      ],
+      "category": "Networking",
+      "subcategory": "Networking",
+      "variants": [
+        "ping <host>",
+        "ping -c 4 <host> (limit count on Mac/Linux)",
+        "ping <host> (Windows, defaults to 4 and stops)"
+      ],
+      "examples": [
+        {
+          "scenario": "Confirm basic internet connectivity",
+          "commandLine": "ping -c 4 8.8.8.8",
+          "expectedOutputOrEffect": "Sends 4 packets and reports round-trip times and 0% packet loss if healthy",
+          "notes": "-c limits the count on Mac/Linux; Windows already stops after 4 by default."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-c <N>",
+          "meaning": "(Mac/Linux) Number of packets to send before stopping"
+        }
+      ],
+      "relatedCommands": [
+        "ip addr",
+        "ss",
+        "curl"
+      ]
+    },
+    {
+      "id": "ss",
+      "command": {
+        "windows": "netstat",
+        "mac": "netstat / lsof -i",
+        "linux": "ss -ltnp"
+      },
+      "title": "List listening sockets and connections",
+      "descriptionShort": "Show which ports are open and what's listening on them.",
+      "descriptionLong": "Reports active network sockets — useful for confirming a service is actually bound to the port you expect, or spotting what's occupying a port you need. `ss` is the modern Linux replacement for the older `netstat`, which is still standard on Mac and Windows.",
+      "searchKeywords": [
+        "ss",
+        "netstat",
+        "listening ports",
+        "open ports",
+        "check port",
+        "socket"
+      ],
+      "intentKeywords": [
+        "what's using this port",
+        "is this service listening"
+      ],
+      "category": "Networking",
+      "subcategory": "Networking",
+      "variants": [
+        "ss -l",
+        "netstat (Mac/Windows)",
+        "lsof -i (Mac alternative)"
+      ],
+      "examples": [
+        {
+          "scenario": "Confirm ClickHouse is bound to the expected port",
+          "commandLine": "ss -ltnp | grep 8123",
+          "expectedOutputOrEffect": "Shows a LISTEN line for 0.0.0.0:8123 with the owning process name/PID",
+          "notes": "-l=listening, -t=TCP, -n=numeric ports, -p=show process."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-l",
+          "meaning": "Listening sockets only"
+        },
+        {
+          "flag": "-t",
+          "meaning": "TCP sockets"
+        },
+        {
+          "flag": "-n",
+          "meaning": "Numeric ports/addresses instead of resolving names"
+        },
+        {
+          "flag": "-p",
+          "meaning": "Show the owning process"
+        }
+      ],
+      "relatedCommands": [
+        "ping",
+        "ip addr",
+        "lsof"
+      ]
+    },
+    {
+      "id": "ssh",
+      "command": {
+        "windows": "ssh",
+        "mac": "ssh",
+        "linux": "ssh"
+      },
+      "title": "Connect to a remote machine",
+      "descriptionShort": "Open a secure shell session on another machine.",
+      "descriptionLong": "Opens an encrypted remote terminal session to another host. Standard for administering remote servers and cloud VMs. Modern Windows 10+, Mac, and Linux all ship a compatible OpenSSH client with identical syntax.",
+      "searchKeywords": [
+        "ssh",
+        "remote login",
+        "secure shell",
+        "connect to server",
+        "remote access"
+      ],
+      "intentKeywords": [
+        "connect to a remote server",
+        "log into a vm"
+      ],
+      "category": "Networking",
+      "subcategory": "SSH and remote access",
+      "variants": [
+        "ssh <user@host>",
+        "ssh -i <key.pem> <user@host>",
+        "ssh -p <port> <user@host>"
+      ],
+      "examples": [
+        {
+          "scenario": "Connect to an internal Azure VM by hostname",
+          "commandLine": "ssh ramesh@azvm01.internal",
+          "expectedOutputOrEffect": "Opens an interactive shell session on azvm01.internal after authentication",
+          "notes": "Add -i <keyfile> if using key-based auth instead of a password."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-i <keyfile>",
+          "meaning": "Use a specific private key for authentication"
+        },
+        {
+          "flag": "-p <port>",
+          "meaning": "Connect on a non-default SSH port"
+        }
+      ],
+      "relatedCommands": [
+        "scp",
+        "ping"
+      ]
+    },
+    {
+      "id": "scp",
+      "command": {
+        "windows": "scp",
+        "mac": "scp",
+        "linux": "scp"
+      },
+      "title": "Securely copy files between hosts",
+      "descriptionShort": "Copy files to or from a remote machine over SSH.",
+      "descriptionLong": "Uses the same authentication and encryption as SSH to transfer files between local and remote machines, or between two remote machines. Syntax mirrors cp, just with a user@host: prefix on remote paths.",
+      "searchKeywords": [
+        "scp",
+        "secure copy",
+        "transfer file",
+        "copy to remote server",
+        "upload file",
+        "download file"
+      ],
+      "intentKeywords": [
+        "copy a file to a remote server",
+        "download a file from a server"
+      ],
+      "category": "Networking",
+      "subcategory": "SSH and remote access",
+      "variants": [
+        "scp <src> <user@host>:<dest>",
+        "scp <user@host>:<src> <dest> (download)"
+      ],
+      "examples": [
+        {
+          "scenario": "Push a local config file to a remote VM",
+          "commandLine": "scp ./config.xml ramesh@azvm01:/tmp/",
+          "expectedOutputOrEffect": "Copies config.xml over SSH into /tmp/ on azvm01",
+          "notes": "Reverse source/destination order to download instead of upload."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-r",
+          "meaning": "Recursive, copy a whole directory"
+        },
+        {
+          "flag": "-i <keyfile>",
+          "meaning": "Use a specific private key"
+        }
+      ],
+      "relatedCommands": [
+        "ssh",
+        "cp",
+        "rsync"
+      ]
+    },
+    {
+      "id": "curl",
+      "command": {
+        "windows": "curl",
+        "mac": "curl",
+        "linux": "curl"
+      },
+      "title": "Transfer data from or to a URL",
+      "descriptionShort": "Make HTTP(S) requests, download files, or hit an API from the command line.",
+      "descriptionLong": "A versatile tool for talking to web servers and APIs directly from the terminal — GET a URL, POST data, set headers, download files, and inspect raw responses. Ships by default on modern Mac, Linux, and Windows 10+.",
+      "searchKeywords": [
+        "curl",
+        "http request",
+        "api call",
+        "download url",
+        "test endpoint",
+        "rest api"
+      ],
+      "intentKeywords": [
+        "test an api endpoint",
+        "download a file from a url",
+        "make an http request"
+      ],
+      "category": "Networking",
+      "subcategory": "Networking",
+      "variants": [
+        "curl <url>",
+        "curl -X POST <url> -d '<data>'",
+        "curl -O <url> (save to file)"
+      ],
+      "examples": [
+        {
+          "scenario": "Quickly check if a web service is responding",
+          "commandLine": "curl -I https://api.example.com/health",
+          "expectedOutputOrEffect": "Prints just the HTTP response headers, e.g. HTTP/1.1 200 OK",
+          "notes": "-I sends a HEAD request instead of downloading the full body."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-X <method>",
+          "meaning": "HTTP method (GET, POST, PUT, DELETE...)"
+        },
+        {
+          "flag": "-d <data>",
+          "meaning": "Send request body data"
+        },
+        {
+          "flag": "-H <header>",
+          "meaning": "Add a request header"
+        },
+        {
+          "flag": "-O",
+          "meaning": "Save output to a file named after the URL"
+        },
+        {
+          "flag": "-I",
+          "meaning": "Fetch headers only (HEAD request)"
+        }
+      ],
+      "relatedCommands": [
+        "wget",
+        "ssh"
+      ]
+    }
+  ]
+}

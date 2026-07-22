@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "category": "Packages",
+    "slug": "packages",
+    "count": 2,
+    "generatedAt": "2026-07-22T05:05:12.625Z"
+  },
+  "commands": [
+    {
+      "id": "apt",
+      "command": {
+        "windows": "winget",
+        "mac": "brew",
+        "linux": "sudo apt"
+      },
+      "title": "Install and manage packages (Debian/Ubuntu)",
+      "descriptionShort": "Install, update, or remove software packages on Debian-based Linux.",
+      "descriptionLong": "APT is the package manager on Debian/Ubuntu systems. `apt update` refreshes the list of available packages, `apt upgrade` updates everything installed, and `apt install <pkg>` installs new software. The closest equivalents are Homebrew on Mac and winget/choco on Windows.",
+      "searchKeywords": [
+        "apt",
+        "apt-get",
+        "install package",
+        "package manager",
+        "update packages",
+        "upgrade packages",
+        "ubuntu",
+        "debian"
+      ],
+      "intentKeywords": [
+        "install software on linux",
+        "update all packages"
+      ],
+      "category": "Packages",
+      "subcategory": "Package management (APT)",
+      "variants": [
+        "sudo apt install <pkg>",
+        "sudo apt update && sudo apt upgrade",
+        "sudo apt remove/purge <pkg>",
+        "brew install (Mac)",
+        "winget install (Windows)"
+      ],
+      "examples": [
+        {
+          "scenario": "Refresh package lists and upgrade everything installed",
+          "commandLine": "sudo apt update && sudo apt upgrade -y",
+          "expectedOutputOrEffect": "Downloads the latest package index, then upgrades every outdated package without prompting",
+          "notes": "Good habit to run update before install so you get current versions."
+        },
+        {
+          "scenario": "Install a specific tool",
+          "commandLine": "sudo apt install clickhouse-client",
+          "expectedOutputOrEffect": "Downloads and installs the clickhouse-client package and its dependencies",
+          "notes": "Use apt search <name> first if you're not sure of the exact package name."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "update",
+          "meaning": "Refresh the local package index"
+        },
+        {
+          "flag": "upgrade",
+          "meaning": "Upgrade all installed packages"
+        },
+        {
+          "flag": "install",
+          "meaning": "Install a new package"
+        },
+        {
+          "flag": "remove",
+          "meaning": "Uninstall a package, keep its config files"
+        },
+        {
+          "flag": "purge",
+          "meaning": "Uninstall a package and its config files"
+        },
+        {
+          "flag": "-y",
+          "meaning": "Auto-confirm prompts"
+        }
+      ],
+      "relatedCommands": [
+        "snap",
+        "dpkg"
+      ]
+    },
+    {
+      "id": "snap",
+      "command": {
+        "windows": "winget",
+        "mac": "N/A (use brew)",
+        "linux": "snap"
+      },
+      "title": "Install sandboxed Linux packages",
+      "descriptionShort": "Install self-contained, auto-updating packages via Snap.",
+      "descriptionLong": "Snap is a cross-distro Linux package format that bundles an app with its dependencies in a sandbox, so it works consistently regardless of the underlying distro's libraries. Snaps auto-update by default.",
+      "searchKeywords": [
+        "snap",
+        "snapd",
+        "sandboxed package",
+        "install snap"
+      ],
+      "intentKeywords": [
+        "install a snap package",
+        "list installed snaps"
+      ],
+      "category": "Packages",
+      "subcategory": "Package management (Snap)",
+      "variants": [
+        "sudo snap install <name>",
+        "snap list",
+        "snap find <name>"
+      ],
+      "examples": [
+        {
+          "scenario": "Install a system monitor as a Snap",
+          "commandLine": "sudo snap install btop",
+          "expectedOutputOrEffect": "Downloads and installs btop as a sandboxed, auto-updating package",
+          "notes": "Snap installs are isolated from the system's regular library versions."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "apt"
+      ]
+    }
+  ]
+}

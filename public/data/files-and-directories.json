@@ -1,0 +1,1141 @@
+{
+  "meta": {
+    "category": "Files & Directories",
+    "slug": "files-and-directories",
+    "count": 21,
+    "generatedAt": "2026-07-22T05:05:12.621Z"
+  },
+  "commands": [
+    {
+      "id": "pwd",
+      "command": {
+        "windows": "cd",
+        "mac": "pwd",
+        "linux": "pwd"
+      },
+      "title": "Print working directory",
+      "descriptionShort": "Show the full path of the directory you're currently in.",
+      "descriptionLong": "Prints the absolute path from the filesystem root to your current location, so you always know where you are before running a relative-path command.",
+      "searchKeywords": [
+        "pwd",
+        "print working directory",
+        "current directory",
+        "where am i",
+        "cwd",
+        "full path"
+      ],
+      "intentKeywords": [
+        "where am i",
+        "what folder am i in",
+        "get current path"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Navigation",
+      "variants": [
+        "cd (Windows, no args)"
+      ],
+      "examples": [
+        {
+          "scenario": "Confirm location before a destructive command",
+          "commandLine": "pwd",
+          "expectedOutputOrEffect": "/home/ramesh/projects/etl-migration",
+          "notes": "Good habit before rm -rf or similar."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "cd",
+        "ls"
+      ]
+    },
+    {
+      "id": "ls",
+      "command": {
+        "windows": "dir",
+        "mac": "ls -la",
+        "linux": "ls -la"
+      },
+      "title": "List directory contents",
+      "descriptionShort": "List files and folders in a directory.",
+      "descriptionLong": "Shows the contents of the current (or given) directory. Add -l for a detailed long-format listing (permissions, owner, size, date) and -a to include hidden dotfiles. On Windows, dir is the native equivalent; PowerShell's Get-ChildItem (alias ls) also works.",
+      "searchKeywords": [
+        "ls",
+        "list files",
+        "dir",
+        "list directory",
+        "show files",
+        "hidden files",
+        "long listing"
+      ],
+      "intentKeywords": [
+        "what's in this folder",
+        "show hidden files",
+        "list files with details"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Navigation",
+      "variants": [
+        "ls (basic)",
+        "ls -la (detailed + hidden)",
+        "dir (Windows)",
+        "Get-ChildItem (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "See every file including hidden ones with details",
+          "commandLine": "ls -la ~/projects",
+          "expectedOutputOrEffect": "drwxr-xr-x  5 ramesh staff  160 Jul 20 09:14 .\n-rw-r--r--  1 ramesh staff 2048 Jul 19 17:02 notes.md",
+          "notes": "Columns: permissions, links, owner, group, size, date, name."
+        },
+        {
+          "scenario": "List a specific directory without cd-ing into it",
+          "commandLine": "ls -la /var/log",
+          "expectedOutputOrEffect": "Lists /var/log's contents",
+          "notes": "Avoids an extra cd + cd back."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-l",
+          "meaning": "Long format: permissions, owner, size, modified date"
+        },
+        {
+          "flag": "-a",
+          "meaning": "Include hidden files (dotfiles)"
+        },
+        {
+          "flag": "-h",
+          "meaning": "Human-readable sizes (with -l)"
+        },
+        {
+          "flag": "-t",
+          "meaning": "Sort by modification time, newest first"
+        }
+      ],
+      "relatedCommands": [
+        "pwd",
+        "cd",
+        "find",
+        "tree"
+      ]
+    },
+    {
+      "id": "cd",
+      "command": {
+        "windows": "cd",
+        "mac": "cd",
+        "linux": "cd"
+      },
+      "title": "Change directory",
+      "descriptionShort": "Move into a different directory.",
+      "descriptionLong": "Changes your shell's current working directory. cd .. moves up one level, cd ../.. moves up two, cd ~ (or plain cd on Linux/Mac) goes to your home directory, and cd - jumps back to whichever directory you were just in.",
+      "searchKeywords": [
+        "cd",
+        "change directory",
+        "navigate",
+        "go to folder",
+        "move directory",
+        "home directory",
+        "previous directory"
+      ],
+      "intentKeywords": [
+        "go to a folder",
+        "go up a directory",
+        "go home",
+        "go back"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Navigation",
+      "variants": [
+        "cd <path> (absolute or relative)",
+        "cd .. (up one)",
+        "cd ~ (home)",
+        "cd - (previous)"
+      ],
+      "examples": [
+        {
+          "scenario": "Move up two levels then into a sibling folder",
+          "commandLine": "cd ../../sql-procs",
+          "expectedOutputOrEffect": "Shell prompt now shows the sql-procs directory",
+          "notes": "Relative paths are resolved from the current directory."
+        },
+        {
+          "scenario": "Jump back to the last directory you were in",
+          "commandLine": "cd -",
+          "expectedOutputOrEffect": "Returns to the previous working directory and prints its path",
+          "notes": "Handy when bouncing between two folders repeatedly."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "pwd",
+        "ls",
+        "mkdir"
+      ]
+    },
+    {
+      "id": "mkdir",
+      "command": {
+        "windows": "mkdir",
+        "mac": "mkdir -p",
+        "linux": "mkdir -p"
+      },
+      "title": "Create a new directory",
+      "descriptionShort": "Make a new, empty directory.",
+      "descriptionLong": "Creates a directory at the given path. The -p flag (Mac/Linux) creates any missing parent directories along the way instead of erroring out, and does nothing if the directory already exists. Windows' mkdir creates parent directories by default.",
+      "searchKeywords": [
+        "mkdir",
+        "make directory",
+        "create folder",
+        "new directory",
+        "create parent directories"
+      ],
+      "intentKeywords": [
+        "make a new folder",
+        "create nested folders"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Navigation",
+      "variants": [
+        "mkdir <name>",
+        "mkdir -p <nested/path>"
+      ],
+      "examples": [
+        {
+          "scenario": "Create a nested folder structure in one shot",
+          "commandLine": "mkdir -p synapse/pipelines/staging",
+          "expectedOutputOrEffect": "Creates synapse/, synapse/pipelines/, and synapse/pipelines/staging/ if they don't exist",
+          "notes": "Without -p, Mac/Linux mkdir would fail if the parent folders don't already exist."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-p",
+          "meaning": "Create parent directories as needed, no error if it already exists"
+        }
+      ],
+      "relatedCommands": [
+        "cd",
+        "rm",
+        "touch"
+      ]
+    },
+    {
+      "id": "touch",
+      "command": {
+        "windows": "type nul >",
+        "mac": "touch",
+        "linux": "touch"
+      },
+      "title": "Create an empty file or update its timestamp",
+      "descriptionShort": "Create a new empty file, or bump the modified time of an existing one.",
+      "descriptionLong": "If the file doesn't exist, touch creates it empty. If it does exist, touch updates its last-modified timestamp without changing its contents. Windows has no direct equivalent; `type nul > file` or `New-Item file` in PowerShell achieve the creation part.",
+      "searchKeywords": [
+        "touch",
+        "create file",
+        "empty file",
+        "new file",
+        "update timestamp"
+      ],
+      "intentKeywords": [
+        "make a blank file",
+        "create a placeholder file"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "File management",
+      "variants": [
+        "touch <file>",
+        "New-Item <file> (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "Create a placeholder file",
+          "commandLine": "touch notes.md",
+          "expectedOutputOrEffect": "An empty notes.md appears in the current directory",
+          "notes": "Common for quickly scaffolding files before editing."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "mkdir",
+        "rm",
+        "cat"
+      ]
+    },
+    {
+      "id": "cp",
+      "command": {
+        "windows": "copy",
+        "mac": "cp -r",
+        "linux": "cp -r"
+      },
+      "title": "Copy files or directories",
+      "descriptionShort": "Copy a file, or an entire directory tree, to a new location.",
+      "descriptionLong": "Copies the source to the destination. If the destination is a directory, the file is copied into it under the same name; if it's a filename, the copy takes that new name. The -r (recursive) flag is required to copy directories on Mac/Linux.",
+      "searchKeywords": [
+        "cp",
+        "copy",
+        "copy file",
+        "copy folder",
+        "duplicate",
+        "backup file"
+      ],
+      "intentKeywords": [
+        "make a copy of this file",
+        "back up this folder"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "File management",
+      "variants": [
+        "cp <src> <dest>",
+        "cp -r <src-dir> <dest-dir>",
+        "copy (Windows cmd)",
+        "Copy-Item (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "Back up a config directory before making changes",
+          "commandLine": "cp -r ./config ./config.bak",
+          "expectedOutputOrEffect": "config.bak/ now contains an identical copy of everything in config/",
+          "notes": "Always -r for directories on Mac/Linux or cp will error."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-r",
+          "meaning": "Recursive, required for copying directories"
+        },
+        {
+          "flag": "-v",
+          "meaning": "Verbose, print each file as it's copied"
+        },
+        {
+          "flag": "-i",
+          "meaning": "Prompt before overwriting an existing file"
+        }
+      ],
+      "relatedCommands": [
+        "mv",
+        "rm",
+        "rsync"
+      ]
+    },
+    {
+      "id": "mv",
+      "command": {
+        "windows": "move",
+        "mac": "mv",
+        "linux": "mv"
+      },
+      "title": "Move or rename a file or directory",
+      "descriptionShort": "Move a file/folder to a new location, or rename it in place.",
+      "descriptionLong": "mv relocates the source to the destination path. If the destination is just a new name in the same directory, this effectively renames the file. Works identically for files and directories, no -r needed.",
+      "searchKeywords": [
+        "mv",
+        "move",
+        "rename",
+        "move file",
+        "rename file",
+        "relocate"
+      ],
+      "intentKeywords": [
+        "rename this file",
+        "move this into another folder"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "File management",
+      "variants": [
+        "mv <src> <dest>",
+        "move (Windows cmd)",
+        "Move-Item / Rename-Item (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "Rename a file",
+          "commandLine": "mv draft.sql final.sql",
+          "expectedOutputOrEffect": "draft.sql no longer exists; final.sql contains its contents",
+          "notes": "Same command handles both renaming and moving."
+        },
+        {
+          "scenario": "Move a file into a subfolder",
+          "commandLine": "mv sp_incremental.sql sql/procs/",
+          "expectedOutputOrEffect": "The file now lives at sql/procs/sp_incremental.sql",
+          "notes": "No -r needed even for directories."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-i",
+          "meaning": "Prompt before overwriting an existing destination file"
+        },
+        {
+          "flag": "-v",
+          "meaning": "Verbose, print what was moved"
+        }
+      ],
+      "relatedCommands": [
+        "cp",
+        "rm"
+      ]
+    },
+    {
+      "id": "rm",
+      "command": {
+        "windows": "del",
+        "mac": "rm -rf",
+        "linux": "rm -rf"
+      },
+      "title": "Delete files or directories",
+      "descriptionShort": "Permanently delete a file, or a directory and everything in it.",
+      "descriptionLong": "Removes the target immediately and permanently — there is no trash/recycle bin involved on Mac/Linux. -r makes it recursive (required for directories), -f forces deletion without confirmation prompts. Double-check the path before running rm -rf.",
+      "searchKeywords": [
+        "rm",
+        "delete",
+        "remove file",
+        "delete folder",
+        "force delete",
+        "permanently delete"
+      ],
+      "intentKeywords": [
+        "delete this file",
+        "wipe this folder",
+        "clean up temp files"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "File management",
+      "variants": [
+        "rm <file>",
+        "rm -rf <dir>",
+        "del (Windows cmd)",
+        "Remove-Item -Recurse -Force (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "Remove a temporary export directory entirely",
+          "commandLine": "rm -rf ./tmp_export",
+          "expectedOutputOrEffect": "tmp_export/ and all its contents are gone with no confirmation and no undo",
+          "notes": "There's no recycle bin here — verify the path first, especially with wildcards."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-r",
+          "meaning": "Recursive, required to delete directories"
+        },
+        {
+          "flag": "-f",
+          "meaning": "Force, skip confirmation prompts and ignore nonexistent files"
+        },
+        {
+          "flag": "-i",
+          "meaning": "Prompt before every removal (safer, opposite of -f)"
+        }
+      ],
+      "relatedCommands": [
+        "mv",
+        "cp",
+        "rmdir"
+      ]
+    },
+    {
+      "id": "cat",
+      "command": {
+        "windows": "type",
+        "mac": "cat",
+        "linux": "cat"
+      },
+      "title": "Print a file's contents",
+      "descriptionShort": "Dump an entire file's contents straight to the terminal.",
+      "descriptionLong": "Reads a file and prints its full contents to standard output with no paging. Also commonly used to concatenate multiple files together (cat a.txt b.txt > combined.txt). For long files, less or head/tail are usually more useful.",
+      "searchKeywords": [
+        "cat",
+        "print file",
+        "show file contents",
+        "read file",
+        "concatenate files",
+        "view file"
+      ],
+      "intentKeywords": [
+        "show me what's in this file",
+        "print a file to the screen"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "cat <file>",
+        "type (Windows cmd)",
+        "Get-Content (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "View a small config file quickly",
+          "commandLine": "cat changelog.info",
+          "expectedOutputOrEffect": "Prints the file's full contents to the terminal",
+          "notes": "For large files, use less instead so it doesn't scroll past."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-n",
+          "meaning": "Number every output line"
+        }
+      ],
+      "relatedCommands": [
+        "less",
+        "head",
+        "tail",
+        "grep"
+      ]
+    },
+    {
+      "id": "less",
+      "command": {
+        "windows": "more",
+        "mac": "less",
+        "linux": "less"
+      },
+      "title": "Page through a file interactively",
+      "descriptionShort": "View a long file one screen at a time, with search.",
+      "descriptionLong": "Opens a file for interactive, scrollable reading without loading the whole thing into your terminal buffer at once. Press / to search forward, n for next match, q to quit. Much better than cat for large log files.",
+      "searchKeywords": [
+        "less",
+        "more",
+        "page through file",
+        "view log file",
+        "scroll file",
+        "search in file"
+      ],
+      "intentKeywords": [
+        "read a long log file",
+        "search inside a file interactively"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "less <file>",
+        "more (Windows/older Unix, less capable)"
+      ],
+      "examples": [
+        {
+          "scenario": "Read and search a large log without flooding the terminal",
+          "commandLine": "less /var/log/clickhouse-server/clickhouse-server.log",
+          "expectedOutputOrEffect": "Opens the log one page at a time; typing /error then Enter jumps to the next match",
+          "notes": "q quits, space/PageDown advances a page."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "+F",
+          "meaning": "Follow mode, like tail -f but still lets you scroll back"
+        }
+      ],
+      "relatedCommands": [
+        "cat",
+        "tail",
+        "grep"
+      ]
+    },
+    {
+      "id": "head_tail",
+      "command": {
+        "windows": "Get-Content -Head/-Tail",
+        "mac": "head / tail",
+        "linux": "head / tail"
+      },
+      "title": "Show the start or end of a file",
+      "descriptionShort": "Print just the first or last lines of a file.",
+      "descriptionLong": "head prints the beginning of a file (default 10 lines), tail prints the end. tail -f keeps the terminal open and prints new lines as they're appended, which is the standard way to watch a log file live.",
+      "searchKeywords": [
+        "head",
+        "tail",
+        "tail -f",
+        "follow log",
+        "first lines",
+        "last lines",
+        "watch log file"
+      ],
+      "intentKeywords": [
+        "show me the last few lines",
+        "watch a log file live",
+        "check the top of a file"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "head -n <N> <file>",
+        "tail -n <N> <file>",
+        "tail -f <file>",
+        "Get-Content -Tail (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "Watch a log file update live while debugging",
+          "commandLine": "tail -f -n 100 clickhouse-server.err.log",
+          "expectedOutputOrEffect": "Prints the last 100 lines, then keeps printing new lines as they're written",
+          "notes": "Ctrl+C to stop following."
+        },
+        {
+          "scenario": "Peek at just the first few rows of an export",
+          "commandLine": "head -n 5 export.csv",
+          "expectedOutputOrEffect": "Prints only the first 5 lines of the file",
+          "notes": "Quick way to check a CSV's header/shape without opening it fully."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-n <N>",
+          "meaning": "Number of lines to show"
+        },
+        {
+          "flag": "-f",
+          "meaning": "(tail only) Follow the file, printing new lines as they arrive"
+        }
+      ],
+      "relatedCommands": [
+        "cat",
+        "less",
+        "grep"
+      ]
+    },
+    {
+      "id": "nano",
+      "command": {
+        "windows": "notepad",
+        "mac": "nano",
+        "linux": "nano"
+      },
+      "title": "Edit a file in a simple terminal editor",
+      "descriptionShort": "Open a file in Nano, a beginner-friendly terminal text editor.",
+      "descriptionLong": "Nano is a lightweight terminal text editor with on-screen shortcut hints (Ctrl+O to save, Ctrl+X to exit). It's far less powerful than vim or emacs but has a much shorter learning curve, making it the default choice for quick config edits over SSH.",
+      "searchKeywords": [
+        "nano",
+        "text editor",
+        "edit file",
+        "terminal editor",
+        "edit config"
+      ],
+      "intentKeywords": [
+        "edit this file in the terminal",
+        "open a config file to edit"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "nano <file>",
+        "notepad (Windows GUI equivalent)",
+        "vim, emacs (alternative terminal editors)"
+      ],
+      "examples": [
+        {
+          "scenario": "Edit a service config directly on a remote server",
+          "commandLine": "sudo nano /etc/clickhouse-server/config.xml",
+          "expectedOutputOrEffect": "Opens the file for editing with shortcuts shown at the bottom of the screen",
+          "notes": "Ctrl+O then Enter saves; Ctrl+X exits."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "cat",
+        "vim"
+      ]
+    },
+    {
+      "id": "chmod",
+      "command": {
+        "windows": "icacls",
+        "mac": "chmod",
+        "linux": "chmod"
+      },
+      "title": "Change file permissions",
+      "descriptionShort": "Control who can read, write, or execute a file.",
+      "descriptionLong": "Sets Unix-style permissions for the owner, group, and everyone else, either symbolically (chmod u+x file) or numerically (chmod 644 file). Windows uses a fundamentally different ACL-based permission model via icacls or the Properties > Security dialog, so there's no exact equivalent.",
+      "searchKeywords": [
+        "chmod",
+        "permissions",
+        "file permissions",
+        "make executable",
+        "chmod 644",
+        "chmod 755"
+      ],
+      "intentKeywords": [
+        "make a script executable",
+        "fix file permissions",
+        "who can read this file"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "File permissions and ownership",
+      "variants": [
+        "chmod [who][+/-][perm] <file>",
+        "chmod <numeric> <file>",
+        "icacls (Windows, ACL-based, not equivalent)"
+      ],
+      "examples": [
+        {
+          "scenario": "Make a deploy script runnable",
+          "commandLine": "chmod u+x deploy.sh",
+          "expectedOutputOrEffect": "The file's owner can now execute deploy.sh directly (./deploy.sh)",
+          "notes": "u = owner, +x = add execute permission."
+        },
+        {
+          "scenario": "Set standard read/write-for-owner, read-only-for-others permissions",
+          "commandLine": "chmod 644 config.yaml",
+          "expectedOutputOrEffect": "Owner can read/write; group and others can only read",
+          "notes": "6=rw, 4=r, 4=r for owner/group/other respectively."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "u/g/o/a",
+          "meaning": "who: user, group, other, all"
+        },
+        {
+          "flag": "+/-",
+          "meaning": "add or remove the permission"
+        },
+        {
+          "flag": "r/w/x",
+          "meaning": "read, write, execute"
+        },
+        {
+          "flag": "-R",
+          "meaning": "Recursive, apply to a directory and everything inside it"
+        }
+      ],
+      "relatedCommands": [
+        "chown",
+        "ls -la"
+      ]
+    },
+    {
+      "id": "chown",
+      "command": {
+        "windows": "icacls /setowner",
+        "mac": "sudo chown",
+        "linux": "sudo chown"
+      },
+      "title": "Change file ownership",
+      "descriptionShort": "Change which user and group own a file.",
+      "descriptionLong": "Transfers ownership of a file or directory to a different user and/or group, typically needing sudo. Commonly used after copying files as root, or when a service (like a database) needs to own its own data directory to start correctly.",
+      "searchKeywords": [
+        "chown",
+        "change owner",
+        "file ownership",
+        "fix permissions error",
+        "own a file"
+      ],
+      "intentKeywords": [
+        "fix a permission denied error",
+        "give a service user ownership"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "File permissions and ownership",
+      "variants": [
+        "chown [user]:[group] <file>",
+        "chown -R (recursive)"
+      ],
+      "examples": [
+        {
+          "scenario": "Fix ownership after ClickHouse data was copied in as root",
+          "commandLine": "sudo chown clickhouse:clickhouse /var/lib/clickhouse -R",
+          "expectedOutputOrEffect": "Every file under /var/lib/clickhouse now belongs to the clickhouse user and group",
+          "notes": "Recursive -R is essential for directory trees, or the service still can't read its own files."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-R",
+          "meaning": "Recursive, apply to all files inside a directory"
+        }
+      ],
+      "relatedCommands": [
+        "chmod",
+        "sudo"
+      ]
+    },
+    {
+      "id": "find",
+      "command": {
+        "windows": "where /r",
+        "mac": "find",
+        "linux": "find"
+      },
+      "title": "Search for files and directories",
+      "descriptionShort": "Locate files by name, type, size, or modification time anywhere under a directory.",
+      "descriptionLong": "Walks a directory tree and reports every file/folder matching your criteria. Far more powerful than a simple name search — you can filter by modification time, size, permissions, or file type, and pipe results into other commands.",
+      "searchKeywords": [
+        "find",
+        "search for files",
+        "locate file",
+        "find by name",
+        "find recently modified"
+      ],
+      "intentKeywords": [
+        "where is this file",
+        "find files modified today",
+        "search for a file by name"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Searching and finding",
+      "variants": [
+        "find [dir] -name <pattern>",
+        "find [dir] -mtime <N>",
+        "where /r (Windows cmd, limited)",
+        "Get-ChildItem -Recurse (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "Find log files touched in the last day",
+          "commandLine": "find /var/log -name '*.log' -mtime -1",
+          "expectedOutputOrEffect": "Lists every .log file under /var/log modified within the last 24 hours",
+          "notes": "-mtime -1 means 'less than 1 day ago'."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-name",
+          "meaning": "Match by filename pattern (supports wildcards)"
+        },
+        {
+          "flag": "-type f/d",
+          "meaning": "Restrict to files (f) or directories (d)"
+        },
+        {
+          "flag": "-mtime -N",
+          "meaning": "Modified less than N days ago"
+        },
+        {
+          "flag": "-size +N",
+          "meaning": "Larger than N (e.g. +100M)"
+        }
+      ],
+      "relatedCommands": [
+        "grep",
+        "ls"
+      ]
+    },
+    {
+      "id": "grep",
+      "command": {
+        "windows": "findstr",
+        "mac": "grep",
+        "linux": "grep"
+      },
+      "title": "Search text inside files",
+      "descriptionShort": "Find lines matching a pattern inside one or more files.",
+      "descriptionLong": "Scans file contents (not filenames) for lines matching a text pattern or regular expression, and prints the matching lines. -r searches recursively through a directory, -i ignores case, -n shows line numbers. Frequently piped from other commands, e.g. `ps aux | grep myapp`.",
+      "searchKeywords": [
+        "grep",
+        "search text",
+        "search in files",
+        "find text in file",
+        "search logs",
+        "pattern match"
+      ],
+      "intentKeywords": [
+        "find this text in my files",
+        "search logs for an error",
+        "check if a process is running"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Searching and finding",
+      "variants": [
+        "grep <pattern> <file>",
+        "grep -r <pattern> <dir>",
+        "findstr (Windows cmd)",
+        "Select-String (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "Search all log files for authentication failures, case-insensitively",
+          "commandLine": "grep -ri 'auth failed' /var/log/clickhouse-server/*.log",
+          "expectedOutputOrEffect": "Prints every matching line, prefixed with the filename it came from",
+          "notes": "-r for recursive isn't needed here since the glob already expands the files; use -r when searching whole directories."
+        },
+        {
+          "scenario": "Check whether a process is running",
+          "commandLine": "ps aux | grep clickhouse",
+          "expectedOutputOrEffect": "Shows any process lines containing 'clickhouse'",
+          "notes": "A classic pipe: ps lists processes, grep filters the output."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-i",
+          "meaning": "Case-insensitive match"
+        },
+        {
+          "flag": "-r",
+          "meaning": "Recursive, search all files under a directory"
+        },
+        {
+          "flag": "-n",
+          "meaning": "Show line numbers of matches"
+        },
+        {
+          "flag": "-v",
+          "meaning": "Invert match, show lines that do NOT match"
+        },
+        {
+          "flag": "-c",
+          "meaning": "Count matching lines instead of printing them"
+        }
+      ],
+      "relatedCommands": [
+        "find",
+        "awk",
+        "less"
+      ]
+    },
+    {
+      "id": "awk",
+      "command": {
+        "windows": "N/A (use PowerShell)",
+        "mac": "awk",
+        "linux": "awk"
+      },
+      "title": "Process text by columns",
+      "descriptionShort": "Extract or transform specific columns/fields from structured text.",
+      "descriptionLong": "A text-processing language built around scanning lines and splitting them into fields. The most common use is printing specific columns from delimited data, e.g. CSVs or command output, using -F to set the field separator.",
+      "searchKeywords": [
+        "awk",
+        "print column",
+        "extract field",
+        "csv column",
+        "text processing"
+      ],
+      "intentKeywords": [
+        "get just one column from a file",
+        "extract a field from output"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "awk '{print}' <file>",
+        "awk -F'<delim>' '{print $N}' <file>"
+      ],
+      "examples": [
+        {
+          "scenario": "Pull just the second column out of a CSV export",
+          "commandLine": "awk -F',' '{print $2}' export.csv",
+          "expectedOutputOrEffect": "Prints only the second comma-separated field from every line",
+          "notes": "-F sets the delimiter; $1, $2, etc. reference columns by position."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-F",
+          "meaning": "Set the field separator (default is whitespace)"
+        }
+      ],
+      "relatedCommands": [
+        "grep",
+        "cat",
+        "cut"
+      ]
+    },
+    {
+      "id": "tar",
+      "command": {
+        "windows": "tar (Windows 10+ ships bsdtar)",
+        "mac": "tar",
+        "linux": "tar"
+      },
+      "title": "Archive and compress files",
+      "descriptionShort": "Bundle files into a single archive, optionally compressed.",
+      "descriptionLong": "Creates or extracts .tar, .tar.gz, .tar.bz2, or .tar.xz archives. c=create, x=extract, z=gzip compression, v=verbose, f=specify the archive filename. Modern Windows 10+ includes a compatible bsdtar.",
+      "searchKeywords": [
+        "tar",
+        "archive files",
+        "compress files",
+        "tar.gz",
+        "extract archive",
+        "zip files"
+      ],
+      "intentKeywords": [
+        "compress a folder",
+        "extract a tar.gz file",
+        "make a backup archive"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Archiving and compression",
+      "variants": [
+        "tar -czvf <name.tar.gz> [files]",
+        "tar -xvf <name.tar.[gz|bz|xz]> [dest]"
+      ],
+      "examples": [
+        {
+          "scenario": "Back up a config directory before an upgrade",
+          "commandLine": "tar -czvf backup-2026-07-21.tar.gz /etc/clickhouse-server",
+          "expectedOutputOrEffect": "Creates a compressed archive containing the whole directory",
+          "notes": "c=create, z=gzip, v=verbose, f=filename comes next."
+        },
+        {
+          "scenario": "Restore from a backup archive into a specific location",
+          "commandLine": "tar -xvf backup.tar.gz -C /restore/",
+          "expectedOutputOrEffect": "Extracts the archive's contents into /restore/",
+          "notes": "-C changes the extraction target directory."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-c",
+          "meaning": "Create a new archive"
+        },
+        {
+          "flag": "-x",
+          "meaning": "Extract an existing archive"
+        },
+        {
+          "flag": "-z",
+          "meaning": "Compress/decompress with gzip"
+        },
+        {
+          "flag": "-v",
+          "meaning": "Verbose, list files as they're processed"
+        },
+        {
+          "flag": "-f",
+          "meaning": "Specify the archive filename (usually the last flag)"
+        },
+        {
+          "flag": "-C <dir>",
+          "meaning": "Extract into a specific directory"
+        }
+      ],
+      "relatedCommands": [
+        "zip",
+        "gzip"
+      ]
+    },
+    {
+      "id": "tree",
+      "command": {
+        "windows": "tree",
+        "mac": "tree",
+        "linux": "tree"
+      },
+      "title": "Show a directory as a visual tree",
+      "descriptionShort": "Print a directory's structure as an indented tree diagram.",
+      "descriptionLong": "Displays nested folders and files as a tree, which is much easier to scan than a flat ls listing for understanding a project's layout. -L limits how many levels deep it prints.",
+      "searchKeywords": [
+        "tree",
+        "directory tree",
+        "folder structure",
+        "visualize directories"
+      ],
+      "intentKeywords": [
+        "show me the folder structure",
+        "visualize this project's layout"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Navigation",
+      "variants": [
+        "tree",
+        "tree -L <depth>",
+        "tree (Windows cmd, built in)"
+      ],
+      "examples": [
+        {
+          "scenario": "Get a quick two-level overview of a pipelines folder",
+          "commandLine": "tree -L 2 ./adf-pipelines",
+          "expectedOutputOrEffect": "Prints a tree of adf-pipelines/ and its immediate subfolders only",
+          "notes": "-L caps recursion depth so huge trees stay readable."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-L <N>",
+          "meaning": "Limit tree depth to N levels"
+        },
+        {
+          "flag": "-a",
+          "meaning": "Include hidden files"
+        }
+      ],
+      "relatedCommands": [
+        "ls",
+        "find"
+      ]
+    },
+    {
+      "id": "env_export",
+      "command": {
+        "windows": "set / $env:",
+        "mac": "export",
+        "linux": "export"
+      },
+      "title": "Set an environment variable",
+      "descriptionShort": "Define a variable that's visible to the current shell and any programs it launches.",
+      "descriptionLong": "`export VAR=value` sets an environment variable for the current shell session and everything spawned from it. Without export, a variable assignment stays local to the shell and isn't passed to child processes.",
+      "searchKeywords": [
+        "export",
+        "environment variable",
+        "set env var",
+        "env variable"
+      ],
+      "intentKeywords": [
+        "set an environment variable",
+        "make a variable available to a script"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "export VAR=value",
+        "set VAR=value (Windows cmd)",
+        "$env:VAR = 'value' (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "Make an API key available to a script you're about to run",
+          "commandLine": "export API_KEY=abc123\n./run_job.sh",
+          "expectedOutputOrEffect": "run_job.sh can read API_KEY from its environment",
+          "notes": "Without export, the variable would only exist in the current shell, not in the child script's process."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "env",
+        "alias"
+      ]
+    },
+    {
+      "id": "alias",
+      "command": {
+        "windows": "doskey",
+        "mac": "alias",
+        "linux": "alias"
+      },
+      "title": "Create a shortcut for a command",
+      "descriptionShort": "Define a shorter name for a longer command.",
+      "descriptionLong": "Creates a custom shorthand that expands to a longer command when typed. Only lasts for the current session unless added to a shell startup file like .bashrc or .zshrc.",
+      "searchKeywords": [
+        "alias",
+        "shell shortcut",
+        "command shortcut",
+        "custom command"
+      ],
+      "intentKeywords": [
+        "make a shortcut for a long command",
+        "create a custom command"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "alias <name>='<command>'",
+        "doskey (Windows cmd, different syntax)"
+      ],
+      "examples": [
+        {
+          "scenario": "Shorten kubectl to k for the session",
+          "commandLine": "alias k=\"kubectl\"",
+          "expectedOutputOrEffect": "Typing k get pods now runs kubectl get pods",
+          "notes": "Add this line to ~/.bashrc or ~/.zshrc to make it permanent."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "export"
+      ]
+    }
+  ]
+}

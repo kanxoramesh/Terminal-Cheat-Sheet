@@ -1,0 +1,434 @@
+{
+  "meta": {
+    "category": "System & Processes",
+    "slug": "system-and-processes",
+    "count": 9,
+    "generatedAt": "2026-07-22T05:05:12.625Z"
+  },
+  "commands": [
+    {
+      "id": "uname",
+      "command": {
+        "windows": "systeminfo",
+        "mac": "uname -a",
+        "linux": "uname -a"
+      },
+      "title": "Show system and kernel information",
+      "descriptionShort": "Print the OS, kernel version, and architecture in one line.",
+      "descriptionLong": "uname -a reports everything at once: kernel name, hostname, kernel release/version, and machine architecture. Useful for quickly confirming what OS/kernel you're actually running on, especially over SSH.",
+      "searchKeywords": [
+        "uname",
+        "system info",
+        "kernel version",
+        "os version",
+        "architecture"
+      ],
+      "intentKeywords": [
+        "what os/kernel am i running",
+        "check system architecture"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System information",
+      "variants": [
+        "uname -a",
+        "systeminfo (Windows cmd)"
+      ],
+      "examples": [
+        {
+          "scenario": "Confirm the kernel and architecture of a cloud VM",
+          "commandLine": "uname -a",
+          "expectedOutputOrEffect": "Linux azvm01 6.8.0-azure #1 SMP ... x86_64 GNU/Linux",
+          "notes": "Handy first check when something behaves differently across environments."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-a",
+          "meaning": "Print all available system information"
+        },
+        {
+          "flag": "-r",
+          "meaning": "Print only the kernel release version"
+        }
+      ],
+      "relatedCommands": [
+        "hostnamectl",
+        "lscpu"
+      ]
+    },
+    {
+      "id": "hostnamectl",
+      "command": {
+        "windows": "systeminfo",
+        "mac": "hostnamectl",
+        "linux": "hostnamectl"
+      },
+      "title": "Show hostname and OS details",
+      "descriptionShort": "Display the machine's hostname alongside OS and kernel details.",
+      "descriptionLong": "A systemd tool that prints a summary of the machine's identity: static hostname, OS name/version, kernel, and virtualization type. More structured and readable than uname -a.",
+      "searchKeywords": [
+        "hostnamectl",
+        "hostname",
+        "os details",
+        "system identity"
+      ],
+      "intentKeywords": [
+        "what's this machine's hostname",
+        "check os version"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System information",
+      "variants": [
+        "hostnamectl",
+        "hostnamectl status"
+      ],
+      "examples": [
+        {
+          "scenario": "Check what OS a new VM is running before provisioning",
+          "commandLine": "hostnamectl",
+          "expectedOutputOrEffect": "Prints hostname, OS name/version, kernel, and architecture in a labeled block",
+          "notes": "Only available on systemd-based Linux distros."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "uname -a",
+        "lscpu"
+      ]
+    },
+    {
+      "id": "ps",
+      "command": {
+        "windows": "Get-Process / tasklist",
+        "mac": "ps aux",
+        "linux": "ps aux"
+      },
+      "title": "List running processes",
+      "descriptionShort": "Show a snapshot of currently running processes.",
+      "descriptionLong": "Lists processes on the system. `ps aux` (Mac/Linux) shows every process for every user with CPU/memory usage, PID, and the command that started it. Commonly piped into grep to find a specific process.",
+      "searchKeywords": [
+        "ps",
+        "list processes",
+        "running processes",
+        "find process",
+        "process id",
+        "pid"
+      ],
+      "intentKeywords": [
+        "is this process running",
+        "find a process's pid",
+        "check what's using cpu"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System monitoring and management",
+      "variants": [
+        "ps aux (Mac/Linux)",
+        "ps -ef (alternate Unix syntax)",
+        "tasklist (Windows cmd)",
+        "Get-Process (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "Confirm a service is running under the expected process manager",
+          "commandLine": "ps aux | grep clickhouse",
+          "expectedOutputOrEffect": "Shows matching process lines with PID, CPU%, MEM%, and full command",
+          "notes": "Useful for catching an unmanaged process running outside systemd."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "aux",
+          "meaning": "All processes, for all users, with detailed columns"
+        },
+        {
+          "flag": "-ef",
+          "meaning": "Alternate full-format listing (System V style)"
+        }
+      ],
+      "relatedCommands": [
+        "top",
+        "kill",
+        "grep"
+      ]
+    },
+    {
+      "id": "top_htop",
+      "command": {
+        "windows": "Task Manager / Get-Process",
+        "mac": "top / htop",
+        "linux": "top / htop"
+      },
+      "title": "Monitor live process activity",
+      "descriptionShort": "Show real-time, continuously updating process and resource usage.",
+      "descriptionLong": "top displays a live, auto-refreshing table of processes sorted by resource usage (press q to quit). htop is a more user-friendly, colorized, interactive alternative that usually needs installing separately but is far easier to navigate.",
+      "searchKeywords": [
+        "top",
+        "htop",
+        "live processes",
+        "cpu usage",
+        "memory usage",
+        "monitor system"
+      ],
+      "intentKeywords": [
+        "what's using all the cpu right now",
+        "watch system resources live"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System monitoring and management",
+      "variants": [
+        "top",
+        "htop (needs install)",
+        "Task Manager (Windows GUI)"
+      ],
+      "examples": [
+        {
+          "scenario": "Watch resource usage while a heavy ETL job runs",
+          "commandLine": "htop",
+          "expectedOutputOrEffect": "Opens a live, color-coded view of every process, CPU core, and memory usage, updating continuously",
+          "notes": "q quits; F6 in htop lets you sort by a different column."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "ps",
+        "kill",
+        "free"
+      ]
+    },
+    {
+      "id": "df",
+      "command": {
+        "windows": "Get-PSDrive",
+        "mac": "df -h",
+        "linux": "df -h"
+      },
+      "title": "Show disk usage",
+      "descriptionShort": "Report free and used space for each mounted filesystem.",
+      "descriptionLong": "Lists every mounted filesystem with its total size, used space, available space, and use percentage. -h prints sizes in human-readable units (GB/MB) instead of raw blocks.",
+      "searchKeywords": [
+        "df",
+        "disk usage",
+        "disk space",
+        "free space",
+        "storage check"
+      ],
+      "intentKeywords": [
+        "how much disk space is left",
+        "check if the disk is full"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System monitoring and management",
+      "variants": [
+        "df -h",
+        "Get-PSDrive (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "Check disk space before a big export or before ClickHouse merges run",
+          "commandLine": "df -h",
+          "expectedOutputOrEffect": "/dev/sda1  100G  62G  38G  63% /",
+          "notes": "Worth checking proactively — a full disk will silently break writes."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-h",
+          "meaning": "Human-readable sizes (GB/MB instead of blocks)"
+        }
+      ],
+      "relatedCommands": [
+        "du",
+        "free"
+      ]
+    },
+    {
+      "id": "free",
+      "command": {
+        "windows": "Get-Counter / Task Manager",
+        "mac": "free -m",
+        "linux": "free -m"
+      },
+      "title": "Show memory usage",
+      "descriptionShort": "Report total, used, and free RAM.",
+      "descriptionLong": "Displays system memory statistics: total RAM, how much is used, free, shared, in buffers/cache, and available. -m shows values in megabytes; -h gives human-readable units automatically.",
+      "searchKeywords": [
+        "free",
+        "memory usage",
+        "ram usage",
+        "available memory"
+      ],
+      "intentKeywords": [
+        "how much ram is free",
+        "check memory usage"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System monitoring and management",
+      "variants": [
+        "free -m",
+        "free -h"
+      ],
+      "examples": [
+        {
+          "scenario": "Check available memory before starting a memory-heavy job",
+          "commandLine": "free -m",
+          "expectedOutputOrEffect": "total: 16000  used: 9200  free: 1100  available: 6300",
+          "notes": "'available' is usually the number that matters, not 'free'."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-m",
+          "meaning": "Show values in megabytes"
+        },
+        {
+          "flag": "-h",
+          "meaning": "Human-readable units"
+        }
+      ],
+      "relatedCommands": [
+        "top",
+        "df"
+      ]
+    },
+    {
+      "id": "kill",
+      "command": {
+        "windows": "taskkill",
+        "mac": "kill",
+        "linux": "kill"
+      },
+      "title": "Terminate a process",
+      "descriptionShort": "Stop a running process by its process ID.",
+      "descriptionLong": "Sends a signal to a process, most commonly to terminate it. Plain `kill <pid>` sends a polite termination request (SIGTERM) the process can catch and clean up after; `kill -9` sends SIGKILL, which forces an immediate, ungraceful stop.",
+      "searchKeywords": [
+        "kill",
+        "terminate process",
+        "kill process",
+        "force kill",
+        "stop process",
+        "sigterm",
+        "sigkill"
+      ],
+      "intentKeywords": [
+        "stop a stuck process",
+        "force quit a process"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System monitoring and management",
+      "variants": [
+        "kill <pid>",
+        "kill -9 <pid>",
+        "taskkill /PID <pid> /F (Windows cmd)",
+        "Stop-Process (PowerShell)"
+      ],
+      "examples": [
+        {
+          "scenario": "Force-stop a process that won't respond to a normal request",
+          "commandLine": "kill -9 48213",
+          "expectedOutputOrEffect": "The process is terminated immediately, with no chance to clean up open files or connections",
+          "notes": "Use plain kill first; reach for -9 only if that doesn't work."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-9",
+          "meaning": "Send SIGKILL, force immediate termination"
+        },
+        {
+          "flag": "-15",
+          "meaning": "Send SIGTERM (the default), a polite request to stop"
+        }
+      ],
+      "relatedCommands": [
+        "ps",
+        "top",
+        "pkill"
+      ]
+    },
+    {
+      "id": "jobs_fg",
+      "command": {
+        "windows": "N/A (no direct shell job control)",
+        "mac": "jobs / fg / bg",
+        "linux": "jobs / fg / bg"
+      },
+      "title": "Manage background jobs",
+      "descriptionShort": "Run, list, and switch commands between background and foreground.",
+      "descriptionLong": "Appending & to a command runs it in the background and returns your shell immediately. `jobs` lists all background jobs for the current shell session, and `fg %N` brings job N back to the foreground.",
+      "searchKeywords": [
+        "jobs",
+        "background job",
+        "foreground",
+        "fg",
+        "bg",
+        "run in background"
+      ],
+      "intentKeywords": [
+        "run this without blocking my terminal",
+        "bring a background task back"
+      ],
+      "category": "System & Processes",
+      "subcategory": "Running commands",
+      "variants": [
+        "<command> &",
+        "jobs",
+        "fg %<n>",
+        "bg %<n>"
+      ],
+      "examples": [
+        {
+          "scenario": "Kick off a long export without tying up the terminal",
+          "commandLine": "long_export.sh &",
+          "expectedOutputOrEffect": "The shell prints a job number and PID, then returns control immediately",
+          "notes": "Use jobs to see it listed, fg %1 to bring it back to the foreground later."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "kill",
+        "ps",
+        "nohup"
+      ]
+    },
+    {
+      "id": "history",
+      "command": {
+        "windows": "doskey /history",
+        "mac": "history",
+        "linux": "history"
+      },
+      "title": "View previously run commands",
+      "descriptionShort": "List the commands you've recently run in this shell.",
+      "descriptionLong": "Prints a numbered list of recent commands from your shell history. Combine with ! (e.g. !452) to re-run a specific numbered command, or Ctrl+R for interactive reverse search.",
+      "searchKeywords": [
+        "history",
+        "command history",
+        "previous commands",
+        "rerun command"
+      ],
+      "intentKeywords": [
+        "what commands did i just run",
+        "find a command i ran earlier"
+      ],
+      "category": "System & Processes",
+      "subcategory": "Running commands",
+      "variants": [
+        "history",
+        "!<n> (re-run command number n)",
+        "Ctrl+R (reverse search)"
+      ],
+      "examples": [
+        {
+          "scenario": "Find and re-run a command from earlier in the session",
+          "commandLine": "history | grep clickhouse",
+          "expectedOutputOrEffect": "Lists past commands containing 'clickhouse' along with their history numbers",
+          "notes": "Ctrl+R is usually faster for interactive searching than piping history to grep."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "grep"
+      ]
+    }
+  ]
+}

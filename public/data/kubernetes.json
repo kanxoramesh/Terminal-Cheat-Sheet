@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "category": "Kubernetes",
+    "slug": "kubernetes",
+    "count": 5,
+    "generatedAt": "2026-07-22T05:05:12.627Z"
+  },
+  "commands": [
+    {
+      "id": "kubectl_get",
+      "command": {
+        "windows": "kubectl get",
+        "mac": "kubectl get",
+        "linux": "kubectl get"
+      },
+      "title": "List Kubernetes resources",
+      "descriptionShort": "Show pods, deployments, services, or other resources in a cluster.",
+      "descriptionLong": "The primary way to inspect what's running in a Kubernetes cluster. `kubectl get pods` lists pods, `kubectl get all` lists deployments/pods/services together, and --namespace scopes the query to one namespace.",
+      "searchKeywords": [
+        "kubectl get",
+        "list pods",
+        "list deployments",
+        "kubernetes resources",
+        "get all"
+      ],
+      "intentKeywords": [
+        "what's running in my cluster",
+        "list pods in a namespace"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl get pods",
+        "kubectl get all",
+        "kubectl get pods --namespace=<ns>"
+      ],
+      "examples": [
+        {
+          "scenario": "Check what's running in a specific team namespace",
+          "commandLine": "kubectl get pods --namespace=data-eng",
+          "expectedOutputOrEffect": "Lists every pod in the data-eng namespace with its status and restart count",
+          "notes": "Omit --namespace to see only the default namespace."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--namespace / -n",
+          "meaning": "Scope the query to a specific namespace"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl describe",
+        "kubectl logs"
+      ]
+    },
+    {
+      "id": "kubectl_apply",
+      "command": {
+        "windows": "kubectl apply",
+        "mac": "kubectl apply",
+        "linux": "kubectl apply"
+      },
+      "title": "Create or update resources from a manifest",
+      "descriptionShort": "Apply a YAML file's desired state to the cluster.",
+      "descriptionLong": "Declaratively creates resources that don't exist yet, and updates ones that do, to match a YAML manifest file. This is the standard way to manage Kubernetes resources in a repeatable, version-controllable way, rather than issuing imperative create/expose commands.",
+      "searchKeywords": [
+        "kubectl apply",
+        "apply manifest",
+        "yaml deployment",
+        "declarative kubernetes"
+      ],
+      "intentKeywords": [
+        "deploy this yaml file",
+        "update a kubernetes resource from a file"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl apply -f <file.yaml>"
+      ],
+      "examples": [
+        {
+          "scenario": "Deploy a set of related resources defined as YAML",
+          "commandLine": "kubectl apply -f pg-config.yaml\nkubectl apply -f pg-deployment.yaml",
+          "expectedOutputOrEffect": "Creates the ConfigMap and Deployment described in each file, or updates them if they already exist",
+          "notes": "Applying the same file again is safe — it only changes what's different."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-f <file>",
+          "meaning": "Path to the manifest file to apply"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl get",
+        "kubectl describe"
+      ]
+    },
+    {
+      "id": "kubectl_describe",
+      "command": {
+        "windows": "kubectl describe",
+        "mac": "kubectl describe",
+        "linux": "kubectl describe"
+      },
+      "title": "Show detailed info and events for a resource",
+      "descriptionShort": "Get a full, human-readable dump of a resource's config, status, and recent events.",
+      "descriptionLong": "Far more detailed than `get` — shows a pod or deployment's full spec, current status, and a chronological event log (scheduling, image pulls, crashes), which is usually the fastest way to diagnose why something isn't working.",
+      "searchKeywords": [
+        "kubectl describe",
+        "pod details",
+        "debug pod",
+        "pod events",
+        "why is my pod not starting"
+      ],
+      "intentKeywords": [
+        "debug why a pod won't start",
+        "see full details of a resource"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl describe pod <name>",
+        "kubectl describe deployment <name>"
+      ],
+      "examples": [
+        {
+          "scenario": "Diagnose a pod that's stuck or crash-looping",
+          "commandLine": "kubectl describe pod k8-node-deployment-abc123",
+          "expectedOutputOrEffect": "Prints the pod's spec plus an Events section showing things like failed image pulls or OOM kills",
+          "notes": "The Events section at the bottom is usually where the actual problem shows up."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "kubectl get",
+        "kubectl logs"
+      ]
+    },
+    {
+      "id": "kubectl_logs",
+      "command": {
+        "windows": "kubectl logs",
+        "mac": "kubectl logs",
+        "linux": "kubectl logs"
+      },
+      "title": "View logs from a pod or deployment",
+      "descriptionShort": "Read the console output of a running container in the cluster.",
+      "descriptionLong": "Prints the stdout/stderr of a pod's container. -f follows live, similar to `docker logs -f` or `tail -f`. When pointed at a deployment name, Kubernetes resolves it to one of its running pods.",
+      "searchKeywords": [
+        "kubectl logs",
+        "pod logs",
+        "follow pod logs",
+        "debug kubernetes app"
+      ],
+      "intentKeywords": [
+        "see what a pod is printing",
+        "watch a deployment's logs live"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl logs <pod>",
+        "kubectl logs <deployment> -f"
+      ],
+      "examples": [
+        {
+          "scenario": "Follow a deployment's logs live while debugging a rollout",
+          "commandLine": "kubectl logs k8-node -f",
+          "expectedOutputOrEffect": "Streams new log output from the deployment's pod as it happens",
+          "notes": "Add -f (follow) the same way you would with docker logs or tail."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-f",
+          "meaning": "Follow logs live"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl get",
+        "kubectl describe"
+      ]
+    },
+    {
+      "id": "kubectl_expose_rollout",
+      "command": {
+        "windows": "kubectl expose / rollout",
+        "mac": "kubectl expose / rollout",
+        "linux": "kubectl expose / rollout"
+      },
+      "title": "Expose a deployment and manage rollouts",
+      "descriptionShort": "Create a Service for a deployment, and roll it onto a new image version.",
+      "descriptionLong": "`kubectl expose` creates a Service that gives a deployment a stable network endpoint. `kubectl set image` updates a deployment to a new container image, and `kubectl rollout status` watches that rollout complete.",
+      "searchKeywords": [
+        "kubectl expose",
+        "kubectl rollout",
+        "kubernetes service",
+        "rolling update",
+        "deploy new version"
+      ],
+      "intentKeywords": [
+        "expose my deployment as a service",
+        "roll out a new image version"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl expose deployment <name> --port=<p> --target-port=<tp>",
+        "kubectl set image deployment <name> <container>=<image>",
+        "kubectl rollout status deploy <name>"
+      ],
+      "examples": [
+        {
+          "scenario": "Expose a deployment externally via NodePort",
+          "commandLine": "kubectl expose deployment k8-node --port=8080 --target-port=80 --type=NodePort",
+          "expectedOutputOrEffect": "Creates a Service reachable on port 8080 that forwards to container port 80",
+          "notes": "type=NodePort makes it reachable from outside the cluster via the node's IP."
+        },
+        {
+          "scenario": "Roll a deployment onto a new image and watch it complete",
+          "commandLine": "kubectl set image deployment k8-node k8-node=myrepo/k8-demo-node:1.0.1\nkubectl rollout status deploy k8-node",
+          "expectedOutputOrEffect": "Kubernetes gradually replaces old pods with new ones running the updated image",
+          "notes": "rollout status blocks and prints progress until the rollout finishes or fails."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--port / --target-port",
+          "meaning": "Service port and the container port it forwards to"
+        },
+        {
+          "flag": "--type",
+          "meaning": "Service type: ClusterIP (internal), NodePort, or LoadBalancer"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl apply",
+        "kubectl get"
+      ]
+    }
+  ]
+}
