@@ -509,7 +509,7 @@ function hi(text, q){
 function cmdForPlatform(cmd){
   if(!cmd) return '';
   if(typeof cmd === 'string') return cmd;
-  return cmd.mac || cmd.linux || cmd.windows || '';
+  return cmd.linux || cmd.mac || cmd.windows || '';
 }
 
 function cmdForSpecificPlatform(cmd, platform){
@@ -627,7 +627,7 @@ function render(){
       const cmd = cmdForPlatform(item.command);
       const hasExamples = item.examples && item.examples.length;
       const hasDetails  = item.descriptionLong || (item.flags&&item.flags.length) || (item.variants&&item.variants.length);
-      const defaultPlatform = item.command?.mac ? 'mac' : (item.command?.linux ? 'linux' : 'windows');
+      const defaultPlatform = item.command?.linux ? 'linux' : (item.command?.mac ? 'mac' : 'windows');
 
       let exHtml='';
       if(hasExamples){
