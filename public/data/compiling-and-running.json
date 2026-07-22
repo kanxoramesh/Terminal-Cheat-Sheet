@@ -2,8 +2,8 @@
   "meta": {
     "category": "Compiling & Running",
     "slug": "compiling-and-running",
-    "count": 4,
-    "generatedAt": "2026-07-22T05:05:12.627Z"
+    "count": 6,
+    "generatedAt": "2026-07-22T05:30:56.221Z"
   },
   "commands": [
     {
@@ -192,6 +192,115 @@
       "flags": [],
       "relatedCommands": [
         "gdb",
+        "g++"
+      ]
+    },
+    {
+      "id": "make",
+      "command": {
+        "windows": "make (via MSYS2/MinGW/WSL)",
+        "mac": "make",
+        "linux": "make"
+      },
+      "title": "Build a project using a Makefile",
+      "descriptionShort": "Run build targets defined in a Makefile.",
+      "descriptionLong": "`make` reads a Makefile and executes the rules for the requested target (default: first target). Each target specifies commands to run and dependencies that must be built first. Widely used for C/C++ projects, but also common for scripting any multi-step build or dev workflow.",
+      "searchKeywords": [
+        "make",
+        "makefile",
+        "build project",
+        "make target",
+        "run make"
+      ],
+      "intentKeywords": [
+        "build a c or c++ project",
+        "run a makefile target"
+      ],
+      "category": "Compiling & Running",
+      "subcategory": "Build Tools",
+      "variants": [
+        "make",
+        "make <target>",
+        "make -C <dir> <target>"
+      ],
+      "examples": [
+        {
+          "scenario": "Build the default target",
+          "commandLine": "make",
+          "expectedOutputOrEffect": "Runs the first target in the Makefile, typically 'all', compiling the project",
+          "notes": "If nothing has changed since the last build, make skips up-to-date targets."
+        },
+        {
+          "scenario": "Run only the test target",
+          "commandLine": "make test",
+          "expectedOutputOrEffect": "Executes the commands under the 'test' target in the Makefile",
+          "notes": "make is not limited to compilation — teams use it for testing, linting, deploying, etc."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-j <N>",
+          "meaning": "Run N jobs in parallel for faster builds"
+        },
+        {
+          "flag": "-n",
+          "meaning": "Dry run — print commands without running them"
+        },
+        {
+          "flag": "-C <dir>",
+          "meaning": "Change to directory before reading the Makefile"
+        }
+      ],
+      "relatedCommands": [
+        "cmake",
+        "g++"
+      ]
+    },
+    {
+      "id": "make_clean_install",
+      "command": {
+        "windows": "make clean / make install (via MSYS2/WSL)",
+        "mac": "make clean / make install",
+        "linux": "make clean / make install"
+      },
+      "title": "Clean build artifacts or install",
+      "descriptionShort": "Remove compiled files with 'make clean', or install with 'make install'.",
+      "descriptionLong": "`make clean` removes previously compiled object files and binaries so the next `make` does a completely fresh build. `make install` copies the built binaries and libraries to system directories (often /usr/local). Both depend on the targets being defined in the Makefile.",
+      "searchKeywords": [
+        "make clean",
+        "make install",
+        "clean build",
+        "install from source",
+        "build from source"
+      ],
+      "intentKeywords": [
+        "clean build artifacts",
+        "install a program built from source"
+      ],
+      "category": "Compiling & Running",
+      "subcategory": "Build Tools",
+      "variants": [
+        "make clean",
+        "sudo make install"
+      ],
+      "examples": [
+        {
+          "scenario": "Force a clean rebuild after changing a header file",
+          "commandLine": "make clean && make",
+          "expectedOutputOrEffect": "Removes all .o and binary files, then rebuilds everything from scratch",
+          "notes": "Necessary when incremental builds give confusing results after major changes."
+        },
+        {
+          "scenario": "Install a tool built from source",
+          "commandLine": "sudo make install",
+          "expectedOutputOrEffect": "Copies the compiled binary to /usr/local/bin (or the prefix configured with ./configure)",
+          "notes": "sudo is usually required to write to /usr/local/."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "make",
+        "cmake",
         "g++"
       ]
     }

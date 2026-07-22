@@ -2,8 +2,8 @@
   "meta": {
     "category": "Git",
     "slug": "git",
-    "count": 11,
-    "generatedAt": "2026-07-22T05:05:12.626Z"
+    "count": 19,
+    "generatedAt": "2026-07-22T05:30:56.220Z"
   },
   "commands": [
     {
@@ -543,6 +543,403 @@
       "relatedCommands": [
         "git status",
         "git commit"
+      ]
+    },
+    {
+      "id": "git_rebase",
+      "command": {
+        "windows": "git rebase",
+        "mac": "git rebase",
+        "linux": "git rebase"
+      },
+      "title": "Rebase commits onto another branch",
+      "descriptionShort": "Replay your commits on top of another branch for a cleaner history.",
+      "descriptionLong": "Rebase moves your commits to start from the tip of another branch, rewriting their hashes. Unlike merge, it produces a linear history. Interactive rebase (`-i`) lets you reorder, squash, or edit individual commits.",
+      "searchKeywords": [
+        "git rebase",
+        "rebase branch",
+        "squash commits",
+        "interactive rebase",
+        "git -i rebase"
+      ],
+      "intentKeywords": [
+        "rebase onto main",
+        "squash my commits",
+        "clean up commit history"
+      ],
+      "category": "Git",
+      "subcategory": "Branching and Merging",
+      "variants": [
+        "git rebase main",
+        "git rebase -i HEAD~<N>"
+      ],
+      "examples": [
+        {
+          "scenario": "Squash the last 3 commits into one before opening a PR",
+          "commandLine": "git rebase -i HEAD~3",
+          "expectedOutputOrEffect": "Opens an editor listing the last 3 commits — change 'pick' to 'squash' on the ones to merge",
+          "notes": "Use 'fixup' instead of 'squash' to discard the commit message."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-i",
+          "meaning": "Interactive mode — edit, squash, or reorder commits"
+        }
+      ],
+      "relatedCommands": [
+        "git merge",
+        "git log",
+        "git push"
+      ]
+    },
+    {
+      "id": "git_reset",
+      "command": {
+        "windows": "git reset",
+        "mac": "git reset",
+        "linux": "git reset"
+      },
+      "title": "Undo commits or unstage changes",
+      "descriptionShort": "Move HEAD to a previous commit, optionally discarding or keeping changes.",
+      "descriptionLong": "`git reset` moves HEAD (and optionally the index/working tree) to a previous commit. --soft keeps your changes staged, --mixed (default) unstages them but keeps files, --hard discards everything.",
+      "searchKeywords": [
+        "git reset",
+        "undo commit",
+        "unstage file",
+        "reset HEAD",
+        "git reset --hard",
+        "git reset --soft"
+      ],
+      "intentKeywords": [
+        "undo my last commit",
+        "unstage files",
+        "discard local changes"
+      ],
+      "category": "Git",
+      "subcategory": "Create Project",
+      "variants": [
+        "git reset HEAD~1 (undo last commit, keep changes)",
+        "git reset --soft HEAD~1",
+        "git reset --hard HEAD~1"
+      ],
+      "examples": [
+        {
+          "scenario": "Undo the last commit but keep the changes to edit and recommit",
+          "commandLine": "git reset --soft HEAD~1",
+          "expectedOutputOrEffect": "The last commit is gone; all its changes are staged and ready to be re-committed",
+          "notes": "Use --hard to discard the changes entirely — there's no undo for that."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--soft",
+          "meaning": "Undo commit; keep changes staged"
+        },
+        {
+          "flag": "--mixed",
+          "meaning": "Undo commit; keep changes unstaged (default)"
+        },
+        {
+          "flag": "--hard",
+          "meaning": "Undo commit; discard all changes permanently"
+        }
+      ],
+      "relatedCommands": [
+        "git revert",
+        "git stash",
+        "git commit"
+      ]
+    },
+    {
+      "id": "git_revert",
+      "command": {
+        "windows": "git revert",
+        "mac": "git revert",
+        "linux": "git revert"
+      },
+      "title": "Safely undo a commit by adding a new one",
+      "descriptionShort": "Create a new commit that reverses the changes of an existing commit.",
+      "descriptionLong": "Unlike `git reset`, `git revert` doesn't rewrite history — it adds a new commit that undoes the effect of a previous one. The safe way to undo changes that have already been pushed to a shared remote branch.",
+      "searchKeywords": [
+        "git revert",
+        "undo pushed commit",
+        "safe undo",
+        "reverse commit"
+      ],
+      "intentKeywords": [
+        "undo a commit that's already been pushed",
+        "safely revert a change on main"
+      ],
+      "category": "Git",
+      "subcategory": "Inspecting Revisions",
+      "variants": [
+        "git revert <commit-hash>",
+        "git revert HEAD"
+      ],
+      "examples": [
+        {
+          "scenario": "Revert a bad hotfix that was already pushed to main",
+          "commandLine": "git revert abc1234\ngit push",
+          "expectedOutputOrEffect": "A new commit is added that reverses the changes from abc1234, then pushed",
+          "notes": "Anyone who has pulled the bad commit will get the fix on their next pull."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--no-commit",
+          "meaning": "Stage the revert changes without creating a commit immediately"
+        }
+      ],
+      "relatedCommands": [
+        "git reset",
+        "git log"
+      ]
+    },
+    {
+      "id": "git_cherry_pick",
+      "command": {
+        "windows": "git cherry-pick",
+        "mac": "git cherry-pick",
+        "linux": "git cherry-pick"
+      },
+      "title": "Apply a specific commit to the current branch",
+      "descriptionShort": "Copy an individual commit from any branch onto the branch you're on.",
+      "descriptionLong": "`git cherry-pick` applies the diff from a specific commit to the current HEAD without merging the entire branch. Useful for backporting a fix to an older release branch or grabbing a single feature commit.",
+      "searchKeywords": [
+        "git cherry-pick",
+        "copy commit",
+        "backport",
+        "apply single commit"
+      ],
+      "intentKeywords": [
+        "apply one commit from another branch",
+        "backport a fix to a release branch"
+      ],
+      "category": "Git",
+      "subcategory": "Branching and Merging",
+      "variants": [
+        "git cherry-pick <hash>",
+        "git cherry-pick <hash1>..<hash2>"
+      ],
+      "examples": [
+        {
+          "scenario": "Backport a security fix from main to a release/2.x branch",
+          "commandLine": "git checkout release/2.x\ngit cherry-pick a3b9c12",
+          "expectedOutputOrEffect": "The fix commit is replayed on release/2.x",
+          "notes": "If there are conflicts, resolve them then run git cherry-pick --continue."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "git rebase",
+        "git merge"
+      ]
+    },
+    {
+      "id": "git_tag",
+      "command": {
+        "windows": "git tag",
+        "mac": "git tag",
+        "linux": "git tag"
+      },
+      "title": "Tag a release commit",
+      "descriptionShort": "Mark a specific commit with a version label.",
+      "descriptionLong": "Tags mark important points in history — typically releases. Annotated tags (`-a`) include a message and are the recommended type for releases. Push tags explicitly with `git push --tags` since `git push` doesn't include them by default.",
+      "searchKeywords": [
+        "git tag",
+        "create tag",
+        "release tag",
+        "version tag",
+        "git annotated tag"
+      ],
+      "intentKeywords": [
+        "tag a release",
+        "create a version tag",
+        "push a tag to github"
+      ],
+      "category": "Git",
+      "subcategory": "Inspecting Revisions",
+      "variants": [
+        "git tag v1.0.0",
+        "git tag -a v1.0.0 -m 'Release 1.0.0'",
+        "git push --tags"
+      ],
+      "examples": [
+        {
+          "scenario": "Create an annotated tag and push it to trigger a CI release pipeline",
+          "commandLine": "git tag -a v2.3.0 -m 'Release 2.3.0'\ngit push origin v2.3.0",
+          "expectedOutputOrEffect": "Tag v2.3.0 appears on GitHub and any tag-triggered CI pipeline runs",
+          "notes": "git push --tags pushes all tags; git push origin <tag> pushes a single one."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-a",
+          "meaning": "Create an annotated tag with a message"
+        },
+        {
+          "flag": "-m",
+          "meaning": "Tag message (used with -a)"
+        },
+        {
+          "flag": "-d",
+          "meaning": "Delete a local tag"
+        }
+      ],
+      "relatedCommands": [
+        "git log",
+        "git push"
+      ]
+    },
+    {
+      "id": "git_remote",
+      "command": {
+        "windows": "git remote",
+        "mac": "git remote",
+        "linux": "git remote"
+      },
+      "title": "Manage remote connections",
+      "descriptionShort": "Add, remove, rename, or list remote repositories.",
+      "descriptionLong": "Remotes are aliases for the URLs of remote repositories. `origin` is the conventional name for the remote you cloned from. `upstream` is commonly used for the original repo when working with forks.",
+      "searchKeywords": [
+        "git remote",
+        "add remote",
+        "list remotes",
+        "remote url",
+        "git origin",
+        "git upstream"
+      ],
+      "intentKeywords": [
+        "add a new remote to my repo",
+        "see what remotes are configured",
+        "change the remote url"
+      ],
+      "category": "Git",
+      "subcategory": "Merging Upstream",
+      "variants": [
+        "git remote -v",
+        "git remote add <name> <url>",
+        "git remote set-url origin <url>",
+        "git remote remove <name>"
+      ],
+      "examples": [
+        {
+          "scenario": "Check all configured remotes and their URLs",
+          "commandLine": "git remote -v",
+          "expectedOutputOrEffect": "origin  git@github.com:you/repo.git (fetch)\norigin  git@github.com:you/repo.git (push)",
+          "notes": "Use git remote set-url origin <url> to update the URL."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-v",
+          "meaning": "Show the URL for each remote (verbose)"
+        }
+      ],
+      "relatedCommands": [
+        "git push",
+        "git pull"
+      ]
+    },
+    {
+      "id": "git_config",
+      "command": {
+        "windows": "git config",
+        "mac": "git config",
+        "linux": "git config"
+      },
+      "title": "Configure Git settings",
+      "descriptionShort": "Set your name, email, editor, and other Git preferences.",
+      "descriptionLong": "git config sets options at global (~/.gitconfig) or repository level. At minimum, set user.name and user.email so commits are attributed correctly. --global applies to all repos for your user; without it, the setting applies only to the current repo.",
+      "searchKeywords": [
+        "git config",
+        "git username",
+        "git email",
+        "configure git",
+        "global git config"
+      ],
+      "intentKeywords": [
+        "set my git username and email",
+        "configure the default git editor"
+      ],
+      "category": "Git",
+      "subcategory": "Create Project",
+      "variants": [
+        "git config --global user.name '<name>'",
+        "git config --global user.email '<email>'",
+        "git config --global core.editor vim"
+      ],
+      "examples": [
+        {
+          "scenario": "Set up global name and email for the first time",
+          "commandLine": "git config --global user.name 'Ramesh Pokhrel'\ngit config --global user.email 'ramesh@example.com'",
+          "expectedOutputOrEffect": "All future commits from this machine are attributed to this name/email",
+          "notes": "git config --list to verify current settings."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--global",
+          "meaning": "Apply to all repositories for the current user (~/.gitconfig)"
+        }
+      ],
+      "relatedCommands": [
+        "git commit",
+        "git log"
+      ]
+    },
+    {
+      "id": "git_clean",
+      "command": {
+        "windows": "git clean",
+        "mac": "git clean",
+        "linux": "git clean"
+      },
+      "title": "Remove untracked files",
+      "descriptionShort": "Delete files that are not tracked by Git from the working directory.",
+      "descriptionLong": "`git clean` removes untracked files (files not in .gitignore and not staged/committed). -n does a dry run first. -f actually deletes. -d also removes untracked directories. Always run with -n first.",
+      "searchKeywords": [
+        "git clean",
+        "remove untracked files",
+        "clean working directory",
+        "delete untracked"
+      ],
+      "intentKeywords": [
+        "remove all untracked files",
+        "clean up generated build artifacts"
+      ],
+      "category": "Git",
+      "subcategory": "Create Project",
+      "variants": [
+        "git clean -n (dry run)",
+        "git clean -fd"
+      ],
+      "examples": [
+        {
+          "scenario": "Preview then delete all untracked files and directories",
+          "commandLine": "git clean -n -fd\ngit clean -fd",
+          "expectedOutputOrEffect": "First command lists what would be deleted; second command actually removes them",
+          "notes": "Always do -n first — this operation cannot be undone."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-n",
+          "meaning": "Dry run — show what would be deleted without deleting"
+        },
+        {
+          "flag": "-f",
+          "meaning": "Force deletion (required by default unless clean.requireForce is false)"
+        },
+        {
+          "flag": "-d",
+          "meaning": "Also remove untracked directories"
+        }
+      ],
+      "relatedCommands": [
+        "git status",
+        "git reset"
       ]
     }
   ]

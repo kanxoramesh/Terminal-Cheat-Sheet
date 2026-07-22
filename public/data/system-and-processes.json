@@ -2,8 +2,8 @@
   "meta": {
     "category": "System & Processes",
     "slug": "system-and-processes",
-    "count": 9,
-    "generatedAt": "2026-07-22T05:05:12.625Z"
+    "count": 16,
+    "generatedAt": "2026-07-22T05:30:56.218Z"
   },
   "commands": [
     {
@@ -428,6 +428,343 @@
       "flags": [],
       "relatedCommands": [
         "grep"
+      ]
+    },
+    {
+      "id": "lsof",
+      "command": {
+        "windows": "netstat -ano / Get-NetTCPConnection",
+        "mac": "lsof",
+        "linux": "lsof"
+      },
+      "title": "List open files and ports",
+      "descriptionShort": "See which processes have a file open, or which process is using a port.",
+      "descriptionLong": "`lsof` (list open files) lists every file descriptor open by every process. Most commonly used to find which process owns a port (`lsof -i :<port>`) or what files a specific process has open (`lsof -p <pid>`).",
+      "searchKeywords": [
+        "lsof",
+        "list open files",
+        "find port owner",
+        "who is using this port",
+        "open file handles"
+      ],
+      "intentKeywords": [
+        "find what's using port 8080",
+        "list open files for a process"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System monitoring and management",
+      "variants": [
+        "lsof -i :<port>",
+        "lsof -p <pid>",
+        "lsof +D <directory>"
+      ],
+      "examples": [
+        {
+          "scenario": "Find which process is listening on port 8080",
+          "commandLine": "lsof -i :8080",
+          "expectedOutputOrEffect": "Shows the process name, PID, and connection info for everything using port 8080",
+          "notes": "Equivalent to ss -ltnp | grep 8080 but works on Mac too."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-i :<port>",
+          "meaning": "Show processes using a specific port"
+        },
+        {
+          "flag": "-p <pid>",
+          "meaning": "Show files opened by a specific process"
+        }
+      ],
+      "relatedCommands": [
+        "ss",
+        "ps",
+        "kill"
+      ]
+    },
+    {
+      "id": "du",
+      "command": {
+        "windows": "Get-ChildItem | Measure-Object",
+        "mac": "du -sh",
+        "linux": "du -sh"
+      },
+      "title": "Show disk usage of directories",
+      "descriptionShort": "See how much disk space directories and their contents consume.",
+      "descriptionLong": "`du` (disk usage) recursively calculates the size of directories. `-s` shows only the total for each argument (no subdirectory breakdown). `-h` makes sizes human-readable. Combine with `sort` to find the largest directories.",
+      "searchKeywords": [
+        "du",
+        "directory size",
+        "folder size",
+        "disk usage",
+        "du -sh",
+        "find large directories"
+      ],
+      "intentKeywords": [
+        "how big is this directory",
+        "find what's using disk space"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System monitoring and management",
+      "variants": [
+        "du -sh <dir>",
+        "du -h --max-depth=1 <dir>"
+      ],
+      "examples": [
+        {
+          "scenario": "Find the largest first-level subdirectories under /var",
+          "commandLine": "du -h --max-depth=1 /var | sort -rh | head -10",
+          "expectedOutputOrEffect": "Lists the 10 largest directories under /var sorted by size",
+          "notes": "--max-depth avoids recursing too deep; sort -rh sorts human-readable sizes in reverse."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-s",
+          "meaning": "Summary — show total size only, not per-subdirectory breakdown"
+        },
+        {
+          "flag": "-h",
+          "meaning": "Human-readable sizes"
+        },
+        {
+          "flag": "--max-depth=<N>",
+          "meaning": "Limit recursion depth"
+        }
+      ],
+      "relatedCommands": [
+        "df",
+        "ls"
+      ]
+    },
+    {
+      "id": "nohup",
+      "command": {
+        "windows": "Start-Process -NoNewWindow (PowerShell)",
+        "mac": "nohup",
+        "linux": "nohup"
+      },
+      "title": "Keep a process running after logout",
+      "descriptionShort": "Run a command that survives closing the SSH session or terminal.",
+      "descriptionLong": "`nohup` (no hangup) makes a process ignore the SIGHUP signal that is sent when your terminal closes. Output goes to nohup.out by default. Combine with & to immediately background it.",
+      "searchKeywords": [
+        "nohup",
+        "background process",
+        "persistent process",
+        "run after logout",
+        "detach process"
+      ],
+      "intentKeywords": [
+        "keep a process running after i close ssh",
+        "run a long job in the background"
+      ],
+      "category": "System & Processes",
+      "subcategory": "Running commands",
+      "variants": [
+        "nohup <command> &",
+        "nohup <command> > output.log 2>&1 &"
+      ],
+      "examples": [
+        {
+          "scenario": "Start a long data migration script that outlives the SSH session",
+          "commandLine": "nohup python migrate.py > migrate.log 2>&1 &",
+          "expectedOutputOrEffect": "The script runs in the background; its output goes to migrate.log even after you log out",
+          "notes": "Redirect to a file explicitly — nohup.out can accumulate a lot of data if you forget."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "jobs_fg",
+        "screen",
+        "tmux"
+      ]
+    },
+    {
+      "id": "screen",
+      "command": {
+        "windows": "N/A (use WSL or PowerShell background jobs)",
+        "mac": "screen",
+        "linux": "screen"
+      },
+      "title": "Persistent terminal sessions with Screen",
+      "descriptionShort": "Create a terminal session that you can detach from and resume later.",
+      "descriptionLong": "GNU Screen lets you create named terminal sessions that persist independently of your SSH connection. Start a session, detach (Ctrl+A, D), log out, then reattach later to find everything still running. Older alternative to tmux.",
+      "searchKeywords": [
+        "screen",
+        "terminal multiplexer",
+        "detach session",
+        "persistent session",
+        "gnu screen"
+      ],
+      "intentKeywords": [
+        "keep my terminal session running after disconnecting",
+        "run a long job and come back later"
+      ],
+      "category": "System & Processes",
+      "subcategory": "Running commands",
+      "variants": [
+        "screen",
+        "screen -S <name>",
+        "screen -r <name>",
+        "screen -ls"
+      ],
+      "examples": [
+        {
+          "scenario": "Start a named session, start a job, detach, and come back later",
+          "commandLine": "screen -S etl-job\npython run_etl.py\n# Ctrl+A, D to detach\nscreen -r etl-job",
+          "expectedOutputOrEffect": "The ETL job keeps running while detached; reattaching shows the live output again",
+          "notes": "Ctrl+A then D detaches. Ctrl+A then K (then y) kills the session."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-S <name>",
+          "meaning": "Give the session a name"
+        },
+        {
+          "flag": "-r <name>",
+          "meaning": "Reattach to an existing session"
+        },
+        {
+          "flag": "-ls",
+          "meaning": "List all available sessions"
+        }
+      ],
+      "relatedCommands": [
+        "tmux",
+        "nohup"
+      ]
+    },
+    {
+      "id": "tmux",
+      "command": {
+        "windows": "N/A (use WSL)",
+        "mac": "tmux",
+        "linux": "tmux"
+      },
+      "title": "Persistent terminal sessions with tmux",
+      "descriptionShort": "Modern terminal multiplexer: split panes, multiple windows, detach and reattach.",
+      "descriptionLong": "tmux is the modern replacement for screen. It supports multiple windows and split panes in a single session, and sessions persist after disconnect. Prefix key is Ctrl+B by default. Most teams prefer tmux over screen for new setups.",
+      "searchKeywords": [
+        "tmux",
+        "terminal multiplexer",
+        "split pane",
+        "multiple windows",
+        "persistent terminal",
+        "detach tmux"
+      ],
+      "intentKeywords": [
+        "split terminal panes",
+        "keep session alive after ssh disconnect",
+        "run multiple things in one terminal"
+      ],
+      "category": "System & Processes",
+      "subcategory": "Running commands",
+      "variants": [
+        "tmux new -s <name>",
+        "tmux attach -t <name>",
+        "tmux ls"
+      ],
+      "examples": [
+        {
+          "scenario": "Start a named session, split the window, and detach",
+          "commandLine": "tmux new -s dev\n# Ctrl+B, % to split vertically\n# Ctrl+B, D to detach\ntmux attach -t dev",
+          "expectedOutputOrEffect": "Reattaching shows both panes with their outputs still running",
+          "notes": "Ctrl+B then ? shows all keybindings."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "screen",
+        "nohup"
+      ]
+    },
+    {
+      "id": "watch",
+      "command": {
+        "windows": "while ($true) { <command>; Start-Sleep 2 } (PowerShell)",
+        "mac": "watch",
+        "linux": "watch"
+      },
+      "title": "Repeat a command at intervals",
+      "descriptionShort": "Run a command every N seconds and show its output, updating in place.",
+      "descriptionLong": "`watch` repeatedly executes a command (default every 2 seconds) and displays its output fullscreen, refreshing in place. Useful for monitoring something that changes over time without having to keep re-running the command manually.",
+      "searchKeywords": [
+        "watch",
+        "repeat command",
+        "monitor output",
+        "refresh command",
+        "watch command"
+      ],
+      "intentKeywords": [
+        "run a command every few seconds",
+        "monitor a changing file or process list"
+      ],
+      "category": "System & Processes",
+      "subcategory": "Running commands",
+      "variants": [
+        "watch <command>",
+        "watch -n 5 <command>"
+      ],
+      "examples": [
+        {
+          "scenario": "Watch the number of running Docker containers update every 3 seconds",
+          "commandLine": "watch -n 3 'docker ps --format \"table {{.Names}}\\t{{.Status}}\"'",
+          "expectedOutputOrEffect": "Terminal refreshes every 3 seconds with the current container list",
+          "notes": "Press Ctrl+C to stop."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-n <N>",
+          "meaning": "Interval in seconds between runs (default 2)"
+        }
+      ],
+      "relatedCommands": [
+        "top",
+        "ps"
+      ]
+    },
+    {
+      "id": "env",
+      "command": {
+        "windows": "Get-ChildItem Env:",
+        "mac": "env",
+        "linux": "env"
+      },
+      "title": "Print all environment variables",
+      "descriptionShort": "List every environment variable visible to the current shell.",
+      "descriptionLong": "`env` prints all current environment variables as KEY=VALUE pairs. Pipe to grep to find a specific one. Also used to run a command with a temporary environment change: `env KEY=value command`.",
+      "searchKeywords": [
+        "env",
+        "environment variables",
+        "list env vars",
+        "printenv",
+        "print environment"
+      ],
+      "intentKeywords": [
+        "see all environment variables",
+        "check what env vars are set"
+      ],
+      "category": "System & Processes",
+      "subcategory": "System information",
+      "variants": [
+        "env",
+        "env | grep <KEY>",
+        "printenv <KEY>"
+      ],
+      "examples": [
+        {
+          "scenario": "Check if a specific environment variable is set",
+          "commandLine": "env | grep API_KEY",
+          "expectedOutputOrEffect": "API_KEY=abc123",
+          "notes": "If nothing prints, the variable is not set in this shell session."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "export",
+        "alias"
       ]
     }
   ]

@@ -2,8 +2,8 @@
   "meta": {
     "category": "Files & Directories",
     "slug": "files-and-directories",
-    "count": 21,
-    "generatedAt": "2026-07-22T05:05:12.621Z"
+    "count": 33,
+    "generatedAt": "2026-07-22T05:30:56.213Z"
   },
   "commands": [
     {
@@ -1135,6 +1135,626 @@
       "flags": [],
       "relatedCommands": [
         "export"
+      ]
+    },
+    {
+      "id": "sed",
+      "command": {
+        "windows": "N/A (use PowerShell -replace)",
+        "mac": "sed",
+        "linux": "sed"
+      },
+      "title": "Stream edit — find and replace in files",
+      "descriptionShort": "Replace text patterns in files or piped input without opening an editor.",
+      "descriptionLong": "`sed` (stream editor) processes text line by line. The most common use is `sed 's/old/new/g'` to replace all occurrences of a string. Use -i to edit a file in-place instead of just printing the result. macOS requires `sed -i ''`.",
+      "searchKeywords": [
+        "sed",
+        "find replace",
+        "stream edit",
+        "replace text in file",
+        "sed substitute"
+      ],
+      "intentKeywords": [
+        "replace a string in a file",
+        "find and replace without opening an editor"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "sed 's/old/new/g' <file>",
+        "sed -i 's/old/new/g' <file> (in-place)"
+      ],
+      "examples": [
+        {
+          "scenario": "Replace localhost with a production hostname in a config file",
+          "commandLine": "sed -i 's/localhost/prod.example.com/g' config.yaml",
+          "expectedOutputOrEffect": "All occurrences of 'localhost' in config.yaml are replaced in place",
+          "notes": "macOS requires sed -i '' (empty string after -i) — Linux does not."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-i",
+          "meaning": "Edit the file in-place (Linux: -i, macOS: -i '')"
+        },
+        {
+          "flag": "s/old/new/g",
+          "meaning": "Substitute expression: replace all matches of 'old' with 'new'"
+        }
+      ],
+      "relatedCommands": [
+        "awk",
+        "grep",
+        "nano"
+      ]
+    },
+    {
+      "id": "rsync",
+      "command": {
+        "windows": "robocopy",
+        "mac": "rsync",
+        "linux": "rsync"
+      },
+      "title": "Sync files efficiently between locations",
+      "descriptionShort": "Copy only changed files between directories, locally or over SSH.",
+      "descriptionLong": "rsync transfers only the differences between source and destination, making it much faster than a full cp for repeated syncs. Works locally or over SSH. `-avz` is the most common combination: archive mode, verbose, compressed.",
+      "searchKeywords": [
+        "rsync",
+        "sync files",
+        "copy changed files",
+        "backup files",
+        "remote sync"
+      ],
+      "intentKeywords": [
+        "copy only changed files",
+        "sync a folder to a remote server"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "File management",
+      "variants": [
+        "rsync -avz <src> <dest>",
+        "rsync -avz <src> user@host:<dest>"
+      ],
+      "examples": [
+        {
+          "scenario": "Sync a local project folder to a remote server, skipping unchanged files",
+          "commandLine": "rsync -avz ./dist/ ramesh@azvm01:/var/www/app/",
+          "expectedOutputOrEffect": "Transfers only new or modified files in dist/ to the remote server",
+          "notes": "The trailing / on the source is significant: it means 'contents of', not 'the folder itself'."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-a",
+          "meaning": "Archive mode: recursive + preserve permissions, timestamps, symlinks"
+        },
+        {
+          "flag": "-v",
+          "meaning": "Verbose, print each file transferred"
+        },
+        {
+          "flag": "-z",
+          "meaning": "Compress data during transfer"
+        },
+        {
+          "flag": "--delete",
+          "meaning": "Remove files at the destination that no longer exist at the source"
+        }
+      ],
+      "relatedCommands": [
+        "scp",
+        "cp"
+      ]
+    },
+    {
+      "id": "wc",
+      "command": {
+        "windows": "Measure-Object (PowerShell)",
+        "mac": "wc",
+        "linux": "wc"
+      },
+      "title": "Count lines, words, or bytes in a file",
+      "descriptionShort": "Quickly count lines in a file or the output of a command.",
+      "descriptionLong": "`wc` (word count) counts lines (-l), words (-w), or bytes/characters (-c). Most commonly used as `wc -l` to count lines — e.g. how many records in a CSV or how many matching grep results.",
+      "searchKeywords": [
+        "wc",
+        "count lines",
+        "line count",
+        "word count",
+        "byte count",
+        "wc -l"
+      ],
+      "intentKeywords": [
+        "count how many lines are in a file",
+        "count search results"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "wc -l <file>",
+        "command | wc -l"
+      ],
+      "examples": [
+        {
+          "scenario": "Count how many records a CSV export has",
+          "commandLine": "wc -l export.csv",
+          "expectedOutputOrEffect": "42001 export.csv",
+          "notes": "The count includes the header line; subtract 1 for pure data rows."
+        },
+        {
+          "scenario": "Count how many processes are running",
+          "commandLine": "ps aux | wc -l",
+          "expectedOutputOrEffect": "147",
+          "notes": "Subtract 1 for the header line from ps."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-l",
+          "meaning": "Count lines"
+        },
+        {
+          "flag": "-w",
+          "meaning": "Count words"
+        },
+        {
+          "flag": "-c",
+          "meaning": "Count bytes"
+        }
+      ],
+      "relatedCommands": [
+        "grep",
+        "awk"
+      ]
+    },
+    {
+      "id": "sort_uniq",
+      "command": {
+        "windows": "Sort-Object | Get-Unique (PowerShell)",
+        "mac": "sort | uniq",
+        "linux": "sort | uniq"
+      },
+      "title": "Sort lines and remove duplicates",
+      "descriptionShort": "Sort file or piped output alphabetically, and optionally deduplicate.",
+      "descriptionLong": "`sort` orders lines alphabetically (or numerically with -n). `uniq` removes adjacent duplicate lines — so it's almost always paired with sort first. `sort -u` is a shorthand for sort + uniq.",
+      "searchKeywords": [
+        "sort",
+        "uniq",
+        "deduplicate",
+        "sort unique",
+        "sort lines"
+      ],
+      "intentKeywords": [
+        "sort a list of values",
+        "remove duplicate lines from output"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "sort <file>",
+        "sort <file> | uniq",
+        "sort -u <file>"
+      ],
+      "examples": [
+        {
+          "scenario": "Get a sorted unique list of categories from a CSV column",
+          "commandLine": "awk -F',' '{print $2}' data.csv | sort -u",
+          "expectedOutputOrEffect": "Prints each unique value from column 2, sorted alphabetically",
+          "notes": "sort -u is equivalent to sort | uniq but faster."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-n",
+          "meaning": "Sort numerically instead of alphabetically"
+        },
+        {
+          "flag": "-r",
+          "meaning": "Reverse order"
+        },
+        {
+          "flag": "-u",
+          "meaning": "Output only unique lines (sort + uniq in one step)"
+        }
+      ],
+      "relatedCommands": [
+        "awk",
+        "grep",
+        "cut"
+      ]
+    },
+    {
+      "id": "diff",
+      "command": {
+        "windows": "fc",
+        "mac": "diff",
+        "linux": "diff"
+      },
+      "title": "Show differences between two files",
+      "descriptionShort": "Compare two files line by line and show what's changed.",
+      "descriptionLong": "diff reports lines that are added, removed, or changed between two files. Use -u for unified format (the same format used in git patches). Works identically on Mac and Linux; Windows uses `fc`.",
+      "searchKeywords": [
+        "diff",
+        "compare files",
+        "file differences",
+        "file comparison",
+        "patch"
+      ],
+      "intentKeywords": [
+        "see what changed between two config files",
+        "compare two versions of a file"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Searching and finding",
+      "variants": [
+        "diff <file1> <file2>",
+        "diff -u <file1> <file2>",
+        "diff -r <dir1> <dir2>"
+      ],
+      "examples": [
+        {
+          "scenario": "Compare two config files in unified (patch) format",
+          "commandLine": "diff -u config.old.yaml config.new.yaml",
+          "expectedOutputOrEffect": "Shows removed lines prefixed with - and added lines with +, with context lines around them",
+          "notes": "This is the same format as git diff output."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-u",
+          "meaning": "Unified format with context lines (same as git diff)"
+        },
+        {
+          "flag": "-r",
+          "meaning": "Recursive comparison of two directories"
+        }
+      ],
+      "relatedCommands": [
+        "git diff",
+        "patch"
+      ]
+    },
+    {
+      "id": "ln",
+      "command": {
+        "windows": "mklink",
+        "mac": "ln -s",
+        "linux": "ln -s"
+      },
+      "title": "Create symbolic or hard links",
+      "descriptionShort": "Create a symlink that points one path at another file or directory.",
+      "descriptionLong": "A symbolic link (symlink) is a pointer to another file or directory. Editing the symlink's contents modifies the original. Useful for making a long path accessible under a short alias, or for version management (e.g. pointing 'current' to a versioned release).",
+      "searchKeywords": [
+        "ln",
+        "symlink",
+        "symbolic link",
+        "hard link",
+        "link file"
+      ],
+      "intentKeywords": [
+        "create a shortcut to a file",
+        "make a symlink"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "File management",
+      "variants": [
+        "ln -s <target> <link-name>",
+        "mklink <link> <target> (Windows cmd)"
+      ],
+      "examples": [
+        {
+          "scenario": "Create a symlink so the app can access config via a predictable short path",
+          "commandLine": "ln -s /etc/myapp/production.conf /etc/myapp/config.conf",
+          "expectedOutputOrEffect": "/etc/myapp/config.conf now points to production.conf — reading one reads the other",
+          "notes": "-s is required for a symlink; without it you get a hard link (less common)."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-s",
+          "meaning": "Create a symbolic (soft) link instead of a hard link"
+        }
+      ],
+      "relatedCommands": [
+        "ls",
+        "rm"
+      ]
+    },
+    {
+      "id": "cut",
+      "command": {
+        "windows": "N/A (use PowerShell split)",
+        "mac": "cut",
+        "linux": "cut"
+      },
+      "title": "Extract specific columns from delimited text",
+      "descriptionShort": "Cut out specific columns or byte ranges from each line of input.",
+      "descriptionLong": "`cut` is a simple alternative to awk for extracting columns from consistently-delimited text. Use -d to set the delimiter and -f to choose which fields to keep.",
+      "searchKeywords": [
+        "cut",
+        "extract column",
+        "cut delimiter",
+        "field extraction",
+        "csv column"
+      ],
+      "intentKeywords": [
+        "get the third column from csv output",
+        "extract a field from structured output"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "cut -d'<delim>' -f<N> <file>",
+        "command | cut -d':' -f1"
+      ],
+      "examples": [
+        {
+          "scenario": "Extract just the usernames from /etc/passwd",
+          "commandLine": "cut -d':' -f1 /etc/passwd",
+          "expectedOutputOrEffect": "Prints only the first colon-delimited field (username) from each line",
+          "notes": "Use -f1,3 to extract multiple fields."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-d <delim>",
+          "meaning": "Field delimiter character"
+        },
+        {
+          "flag": "-f <N>",
+          "meaning": "Field number(s) to extract (1-based)"
+        }
+      ],
+      "relatedCommands": [
+        "awk",
+        "grep"
+      ]
+    },
+    {
+      "id": "xargs",
+      "command": {
+        "windows": "ForEach-Object (PowerShell)",
+        "mac": "xargs",
+        "linux": "xargs"
+      },
+      "title": "Build and run commands from piped input",
+      "descriptionShort": "Pass lines from stdin as arguments to another command.",
+      "descriptionLong": "xargs reads items from stdin and passes them as arguments to a command. Commonly used to pipe find or grep results into commands that don't read from stdin, like rm or cp.",
+      "searchKeywords": [
+        "xargs",
+        "pipe arguments",
+        "build command from stdin",
+        "find xargs",
+        "delete matching files"
+      ],
+      "intentKeywords": [
+        "delete all files matching a find result",
+        "run a command on each line of output"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Searching and finding",
+      "variants": [
+        "find . -name '*.log' | xargs rm",
+        "cat list.txt | xargs -I{} command {}"
+      ],
+      "examples": [
+        {
+          "scenario": "Delete all .log files found anywhere under /var/log",
+          "commandLine": "find /var/log -name '*.log' -mtime +7 | xargs rm -f",
+          "expectedOutputOrEffect": "All .log files older than 7 days under /var/log are deleted",
+          "notes": "Use find ... -print0 | xargs -0 for filenames containing spaces."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-I{}",
+          "meaning": "Replace {} in the command with each input item"
+        },
+        {
+          "flag": "-0",
+          "meaning": "Input items are null-separated (safe for filenames with spaces)"
+        },
+        {
+          "flag": "-n <N>",
+          "meaning": "Pass at most N arguments per command invocation"
+        }
+      ],
+      "relatedCommands": [
+        "find",
+        "grep"
+      ]
+    },
+    {
+      "id": "tee",
+      "command": {
+        "windows": "Tee-Object (PowerShell)",
+        "mac": "tee",
+        "linux": "tee"
+      },
+      "title": "Write output to file and stdout simultaneously",
+      "descriptionShort": "See output on screen while also saving it to a file.",
+      "descriptionLong": "`tee` reads from stdin and writes to both stdout and one or more files at the same time. Useful when you want to see a command's output live and save a log file simultaneously.",
+      "searchKeywords": [
+        "tee",
+        "save output to file",
+        "log and print",
+        "stdout and file"
+      ],
+      "intentKeywords": [
+        "save command output to a file while still seeing it",
+        "log a command's output"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "command | tee <file>",
+        "command | tee -a <file> (append)"
+      ],
+      "examples": [
+        {
+          "scenario": "Run a deploy script and save its output as a log file",
+          "commandLine": "bash deploy.sh | tee deploy-$(date +%Y%m%d).log",
+          "expectedOutputOrEffect": "Output appears on screen in real time and is also written to a timestamped log file",
+          "notes": "-a appends to the file instead of overwriting it."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-a",
+          "meaning": "Append to the file instead of overwriting"
+        }
+      ],
+      "relatedCommands": [
+        "grep",
+        "tail"
+      ]
+    },
+    {
+      "id": "which",
+      "command": {
+        "windows": "where",
+        "mac": "which",
+        "linux": "which"
+      },
+      "title": "Locate a command's executable",
+      "descriptionShort": "Show the full path of the binary that runs when you type a command name.",
+      "descriptionLong": "`which` searches your PATH and prints the absolute path of the first matching executable. Useful to confirm which version of a tool will run, especially when multiple versions are installed.",
+      "searchKeywords": [
+        "which",
+        "command location",
+        "find executable",
+        "which python",
+        "which node"
+      ],
+      "intentKeywords": [
+        "find where a command is installed",
+        "check which version of a tool will run"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Searching and finding",
+      "variants": [
+        "which <command>",
+        "where <command> (Windows cmd)"
+      ],
+      "examples": [
+        {
+          "scenario": "Confirm which Python interpreter is active",
+          "commandLine": "which python3",
+          "expectedOutputOrEffect": "/usr/local/bin/python3",
+          "notes": "If you get a virtualenv path here, the virtualenv is active."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "ls",
+        "find"
+      ]
+    },
+    {
+      "id": "zip_unzip",
+      "command": {
+        "windows": "Compress-Archive / Expand-Archive (PowerShell)",
+        "mac": "zip / unzip",
+        "linux": "zip / unzip"
+      },
+      "title": "Create or extract ZIP archives",
+      "descriptionShort": "Compress files into a .zip archive or extract from one.",
+      "descriptionLong": "`zip` creates archives compatible with Windows, Mac, and Linux. `unzip` extracts them. Unlike tar, ZIP compresses each file individually rather than as a stream, making it easy to extract single files. Use `unzip -l` to list archive contents without extracting.",
+      "searchKeywords": [
+        "zip",
+        "unzip",
+        "zip file",
+        "compress",
+        "extract zip",
+        "zip archive"
+      ],
+      "intentKeywords": [
+        "create a zip file",
+        "extract a zip archive",
+        "list zip contents"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Archiving and compression",
+      "variants": [
+        "zip -r <name.zip> <dir>",
+        "unzip <name.zip>",
+        "unzip -l <name.zip>"
+      ],
+      "examples": [
+        {
+          "scenario": "Zip an entire project directory",
+          "commandLine": "zip -r project.zip ./project/",
+          "expectedOutputOrEffect": "Creates project.zip containing all files in project/",
+          "notes": "-r is required to recursively include directory contents."
+        },
+        {
+          "scenario": "Preview what's inside a zip without extracting",
+          "commandLine": "unzip -l archive.zip",
+          "expectedOutputOrEffect": "Lists all files and their sizes inside the archive",
+          "notes": "Safe — nothing is extracted."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-r",
+          "meaning": "(zip) Recursive, include directory contents"
+        },
+        {
+          "flag": "-l",
+          "meaning": "(unzip) List archive contents without extracting"
+        },
+        {
+          "flag": "-d <dir>",
+          "meaning": "(unzip) Extract into a specific directory"
+        }
+      ],
+      "relatedCommands": [
+        "tar",
+        "gzip"
+      ]
+    },
+    {
+      "id": "vim",
+      "command": {
+        "windows": "vim (via Git Bash/WSL)",
+        "mac": "vim",
+        "linux": "vim"
+      },
+      "title": "Edit files in Vim",
+      "descriptionShort": "Open a file in Vim, a powerful terminal text editor.",
+      "descriptionLong": "Vim is a highly configurable modal editor. It has two main modes: Normal (for navigation and commands) and Insert (for typing). Press i to enter Insert mode; Esc to return to Normal; :w to save; :q to quit; :wq to save and quit; :q! to quit without saving.",
+      "searchKeywords": [
+        "vim",
+        "vi",
+        "text editor",
+        "edit file",
+        "vim commands",
+        "vim modes"
+      ],
+      "intentKeywords": [
+        "edit a file in vim",
+        "open vim",
+        "learn vim basics"
+      ],
+      "category": "Files & Directories",
+      "subcategory": "Text editing and processing",
+      "variants": [
+        "vim <file>",
+        "vi <file> (older, less featureful)"
+      ],
+      "examples": [
+        {
+          "scenario": "Open a file, make a change, save, and exit",
+          "commandLine": "vim server.conf",
+          "expectedOutputOrEffect": "Opens server.conf in vim — press i to type, Esc then :wq to save and exit",
+          "notes": "If you get stuck in vim, press Esc then type :q! and press Enter to quit without saving."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "nano",
+        "cat",
+        "sed"
       ]
     }
   ]

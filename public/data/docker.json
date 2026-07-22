@@ -2,8 +2,8 @@
   "meta": {
     "category": "Docker",
     "slug": "docker",
-    "count": 8,
-    "generatedAt": "2026-07-22T05:05:12.626Z"
+    "count": 23,
+    "generatedAt": "2026-07-22T05:30:56.220Z"
   },
   "commands": [
     {
@@ -405,6 +405,696 @@
       "relatedCommands": [
         "docker run",
         "docker-compose"
+      ]
+    },
+    {
+      "id": "docker_compose_down",
+      "command": {
+        "windows": "docker-compose down",
+        "mac": "docker-compose down",
+        "linux": "docker-compose down"
+      },
+      "title": "Stop and remove Compose stack",
+      "descriptionShort": "Stop all services and remove their containers, networks, and volumes.",
+      "descriptionLong": "`docker-compose down` stops every running service from the compose file, removes the containers and the default network it created. Add -v to also delete named volumes (careful: data will be lost).",
+      "searchKeywords": [
+        "docker-compose down",
+        "stop all containers",
+        "remove compose stack",
+        "docker compose teardown"
+      ],
+      "intentKeywords": [
+        "stop my whole app stack",
+        "tear down docker compose"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker Compose",
+      "variants": [
+        "docker-compose down",
+        "docker-compose down -v (also remove volumes)"
+      ],
+      "examples": [
+        {
+          "scenario": "Stop and clean up a local dev stack completely",
+          "commandLine": "docker-compose down -v",
+          "expectedOutputOrEffect": "All services stopped, containers removed, named volumes deleted",
+          "notes": "-v permanently deletes volumes — data is gone."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-v",
+          "meaning": "Remove named volumes declared in the compose file"
+        }
+      ],
+      "relatedCommands": [
+        "docker-compose up",
+        "docker-compose logs"
+      ]
+    },
+    {
+      "id": "docker_compose_logs",
+      "command": {
+        "windows": "docker-compose logs",
+        "mac": "docker-compose logs",
+        "linux": "docker-compose logs"
+      },
+      "title": "View logs for Compose services",
+      "descriptionShort": "Tail or follow the combined logs of all (or a specific) service.",
+      "descriptionLong": "Aggregates stdout/stderr from all containers in the compose stack, optionally filtered to one service. -f follows live; --tail limits how many historic lines are shown first.",
+      "searchKeywords": [
+        "docker-compose logs",
+        "compose service logs",
+        "follow compose logs",
+        "view all container logs"
+      ],
+      "intentKeywords": [
+        "see logs for my whole stack",
+        "follow logs of a compose service"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker Compose",
+      "variants": [
+        "docker-compose logs",
+        "docker-compose logs -f <service>",
+        "docker-compose logs --tail=100"
+      ],
+      "examples": [
+        {
+          "scenario": "Follow the live logs of just the api service",
+          "commandLine": "docker-compose logs -f api",
+          "expectedOutputOrEffect": "Streams new log output from the api container only",
+          "notes": "Omit the service name to see all services interleaved."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-f",
+          "meaning": "Follow logs live"
+        },
+        {
+          "flag": "--tail <N>",
+          "meaning": "Show last N lines before following"
+        }
+      ],
+      "relatedCommands": [
+        "docker-compose up",
+        "docker logs"
+      ]
+    },
+    {
+      "id": "docker_compose_build",
+      "command": {
+        "windows": "docker-compose build",
+        "mac": "docker-compose build",
+        "linux": "docker-compose build"
+      },
+      "title": "Build or rebuild Compose service images",
+      "descriptionShort": "Build the images for services that have a build context in the compose file.",
+      "descriptionLong": "Runs `docker build` for every service whose compose definition includes a `build:` key. Use --no-cache to force a completely fresh build, ignoring Docker's layer cache.",
+      "searchKeywords": [
+        "docker-compose build",
+        "rebuild compose image",
+        "build service image",
+        "no cache build"
+      ],
+      "intentKeywords": [
+        "rebuild a compose service image",
+        "force rebuild without cache"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker Compose",
+      "variants": [
+        "docker-compose build",
+        "docker-compose build --no-cache",
+        "docker-compose build <service>"
+      ],
+      "examples": [
+        {
+          "scenario": "Rebuild a single service after a code change",
+          "commandLine": "docker-compose build --no-cache api",
+          "expectedOutputOrEffect": "Rebuilds the api service image from scratch, ignoring cached layers",
+          "notes": "After building, docker-compose up to start the updated image."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--no-cache",
+          "meaning": "Do not use cache when building the image"
+        }
+      ],
+      "relatedCommands": [
+        "docker-compose up",
+        "docker build"
+      ]
+    },
+    {
+      "id": "docker_compose_exec",
+      "command": {
+        "windows": "docker-compose exec",
+        "mac": "docker-compose exec",
+        "linux": "docker-compose exec"
+      },
+      "title": "Run a command in a running Compose service",
+      "descriptionShort": "Open a shell or run a one-off command inside a service's container.",
+      "descriptionLong": "Identical to `docker exec` but uses the service name from docker-compose.yml instead of the container ID/name. The service must already be running (use `docker-compose up -d` first).",
+      "searchKeywords": [
+        "docker-compose exec",
+        "shell into compose service",
+        "exec into compose",
+        "run command in compose"
+      ],
+      "intentKeywords": [
+        "get a shell inside a compose service",
+        "run a command in a running compose container"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker Compose",
+      "variants": [
+        "docker-compose exec <service> bash",
+        "docker-compose exec <service> sh"
+      ],
+      "examples": [
+        {
+          "scenario": "Open a psql shell inside a running postgres service",
+          "commandLine": "docker-compose exec db psql -U postgres",
+          "expectedOutputOrEffect": "Opens an interactive psql prompt inside the db container",
+          "notes": "The service must be running (Up) for exec to work."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "docker exec",
+        "docker-compose up"
+      ]
+    },
+    {
+      "id": "docker_compose_ps",
+      "command": {
+        "windows": "docker-compose ps",
+        "mac": "docker-compose ps",
+        "linux": "docker-compose ps"
+      },
+      "title": "List Compose service status",
+      "descriptionShort": "Show which services are running, stopped, or errored in the current stack.",
+      "descriptionLong": "Scoped version of `docker ps` that only shows containers belonging to the current compose project (based on docker-compose.yml in the current directory). Shows port bindings and status per service.",
+      "searchKeywords": [
+        "docker-compose ps",
+        "compose service status",
+        "list compose containers"
+      ],
+      "intentKeywords": [
+        "check which compose services are running"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker Compose",
+      "variants": [
+        "docker-compose ps"
+      ],
+      "examples": [
+        {
+          "scenario": "Check the status of a local dev stack at a glance",
+          "commandLine": "docker-compose ps",
+          "expectedOutputOrEffect": "Lists each service with its container name, ports, and Up/Exit status",
+          "notes": "Much cleaner than docker ps -a when working with a compose project."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "docker-compose up",
+        "docker ps"
+      ]
+    },
+    {
+      "id": "docker_compose_restart",
+      "command": {
+        "windows": "docker-compose restart",
+        "mac": "docker-compose restart",
+        "linux": "docker-compose restart"
+      },
+      "title": "Restart Compose services",
+      "descriptionShort": "Stop and start one or all services without recreating containers.",
+      "descriptionLong": "Sends a stop then start to the named service (or all services if none specified). Unlike `docker-compose up --force-recreate`, it does not recreate the container — it reuses the same one.",
+      "searchKeywords": [
+        "docker-compose restart",
+        "restart compose service",
+        "reload service"
+      ],
+      "intentKeywords": [
+        "restart a single compose service"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker Compose",
+      "variants": [
+        "docker-compose restart",
+        "docker-compose restart <service>"
+      ],
+      "examples": [
+        {
+          "scenario": "Restart just the api service after a config change",
+          "commandLine": "docker-compose restart api",
+          "expectedOutputOrEffect": "The api container stops and starts again in place",
+          "notes": "Use docker-compose up --force-recreate to actually rebuild and recreate."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "docker-compose up",
+        "docker-compose stop"
+      ]
+    },
+    {
+      "id": "docker_inspect",
+      "command": {
+        "windows": "docker inspect",
+        "mac": "docker inspect",
+        "linux": "docker inspect"
+      },
+      "title": "Inspect container or image metadata",
+      "descriptionShort": "Get the full JSON config of a running container, image, volume, or network.",
+      "descriptionLong": "Returns all low-level metadata Docker stores about an object — IP address, mount points, environment variables, restart policy, etc. Pipe through `jq` to extract specific fields.",
+      "searchKeywords": [
+        "docker inspect",
+        "container metadata",
+        "get container ip",
+        "inspect image",
+        "docker json config"
+      ],
+      "intentKeywords": [
+        "see all details about a container",
+        "find a container's IP address"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker inspect <container>",
+        "docker inspect --format '{{.NetworkSettings.IPAddress}}' <container>"
+      ],
+      "examples": [
+        {
+          "scenario": "Get only the IP address of a running container",
+          "commandLine": "docker inspect --format '{{.NetworkSettings.IPAddress}}' my_container",
+          "expectedOutputOrEffect": "172.17.0.3",
+          "notes": "--format uses Go templates to pull just the field you need."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--format",
+          "meaning": "Go template to extract a specific field from the JSON output"
+        }
+      ],
+      "relatedCommands": [
+        "docker ps",
+        "docker network"
+      ]
+    },
+    {
+      "id": "docker_volumes",
+      "command": {
+        "windows": "docker volume",
+        "mac": "docker volume",
+        "linux": "docker volume"
+      },
+      "title": "Manage Docker volumes",
+      "descriptionShort": "Create, list, inspect, and remove persistent data volumes.",
+      "descriptionLong": "Volumes are Docker's recommended way to persist data independently of container lifecycle. `docker volume ls` lists all volumes, `docker volume rm` deletes one, and `docker volume prune` removes all unused volumes.",
+      "searchKeywords": [
+        "docker volume",
+        "list volumes",
+        "create volume",
+        "remove volume",
+        "persistent storage"
+      ],
+      "intentKeywords": [
+        "list docker volumes",
+        "delete a volume",
+        "create a named volume"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker volume ls",
+        "docker volume create <name>",
+        "docker volume rm <name>",
+        "docker volume prune"
+      ],
+      "examples": [
+        {
+          "scenario": "List all volumes to find one to clean up",
+          "commandLine": "docker volume ls",
+          "expectedOutputOrEffect": "Lists all named volumes with their driver type",
+          "notes": "Check DRIVER — 'local' is the default on-disk driver."
+        },
+        {
+          "scenario": "Remove all volumes not used by any container",
+          "commandLine": "docker volume prune",
+          "expectedOutputOrEffect": "Asks for confirmation then removes all dangling volumes, reclaiming disk space",
+          "notes": "Confirm you have no important data in these volumes first."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "docker run",
+        "docker-compose"
+      ]
+    },
+    {
+      "id": "docker_images",
+      "command": {
+        "windows": "docker images",
+        "mac": "docker images",
+        "linux": "docker images"
+      },
+      "title": "List local Docker images",
+      "descriptionShort": "Show all images cached on this machine.",
+      "descriptionLong": "Lists every image in the local Docker image cache with its repository, tag, ID, creation date, and size. `docker rmi` removes an image; `docker image prune` cleans up dangling (untagged) images.",
+      "searchKeywords": [
+        "docker images",
+        "list images",
+        "local images",
+        "docker image cache",
+        "rmi"
+      ],
+      "intentKeywords": [
+        "see all my docker images",
+        "check image sizes",
+        "remove an old image"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker images",
+        "docker images -a",
+        "docker rmi <image>",
+        "docker image prune"
+      ],
+      "examples": [
+        {
+          "scenario": "List all images sorted by size",
+          "commandLine": "docker images --format 'table {{.Repository}}\\t{{.Tag}}\\t{{.Size}}'",
+          "expectedOutputOrEffect": "Formatted table showing repo, tag, and size for each image",
+          "notes": "Use docker rmi <id> to remove images you no longer need."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-a",
+          "meaning": "Show all images including intermediate layers"
+        },
+        {
+          "flag": "--format",
+          "meaning": "Custom output format using Go templates"
+        }
+      ],
+      "relatedCommands": [
+        "docker build",
+        "docker pull",
+        "docker rmi"
+      ]
+    },
+    {
+      "id": "docker_pull_push",
+      "command": {
+        "windows": "docker pull / push",
+        "mac": "docker pull / push",
+        "linux": "docker pull / push"
+      },
+      "title": "Pull or push a Docker image",
+      "descriptionShort": "Download an image from a registry, or upload a local image to one.",
+      "descriptionLong": "`docker pull` downloads an image (or a specific tag) from Docker Hub or a private registry. `docker push` uploads a locally built and tagged image to a registry so others or deployments can use it.",
+      "searchKeywords": [
+        "docker pull",
+        "docker push",
+        "download image",
+        "push to registry",
+        "docker hub"
+      ],
+      "intentKeywords": [
+        "download a docker image",
+        "push my image to docker hub"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker pull <image>:<tag>",
+        "docker push <repo>/<image>:<tag>"
+      ],
+      "examples": [
+        {
+          "scenario": "Pull a specific version of postgres",
+          "commandLine": "docker pull postgres:16",
+          "expectedOutputOrEffect": "Downloads the postgres:16 image and all its layers to local cache",
+          "notes": "Omit the tag to pull 'latest'."
+        },
+        {
+          "scenario": "Push a locally built image to Docker Hub",
+          "commandLine": "docker push myuser/myapp:1.0.0",
+          "expectedOutputOrEffect": "Uploads the image layers to Docker Hub under myuser/myapp",
+          "notes": "Run docker login first if you're not already authenticated."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "docker build",
+        "docker images",
+        "docker tag"
+      ]
+    },
+    {
+      "id": "docker_cp",
+      "command": {
+        "windows": "docker cp",
+        "mac": "docker cp",
+        "linux": "docker cp"
+      },
+      "title": "Copy files between host and container",
+      "descriptionShort": "Copy files or directories from the host into a container, or the reverse.",
+      "descriptionLong": "Works like cp but crosses the Docker boundary. The container does not have to be running — files can be copied into or out of stopped containers too. Use container_name:/path syntax to address a path inside the container.",
+      "searchKeywords": [
+        "docker cp",
+        "copy file to container",
+        "copy from container",
+        "extract file from container"
+      ],
+      "intentKeywords": [
+        "copy a config into a container",
+        "extract a log file from a container"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker cp <src> <container>:<dest>",
+        "docker cp <container>:<src> <dest>"
+      ],
+      "examples": [
+        {
+          "scenario": "Extract a log file from a stopped container for inspection",
+          "commandLine": "docker cp my_container:/var/log/app.log ./app.log",
+          "expectedOutputOrEffect": "app.log appears in the current directory on your host",
+          "notes": "Useful when a container has crashed and you can't exec into it."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "docker exec",
+        "docker run"
+      ]
+    },
+    {
+      "id": "docker_stats",
+      "command": {
+        "windows": "docker stats",
+        "mac": "docker stats",
+        "linux": "docker stats"
+      },
+      "title": "Live resource usage of containers",
+      "descriptionShort": "Watch real-time CPU, memory, and network usage for all running containers.",
+      "descriptionLong": "Streams a live dashboard of resource consumption (CPU %, memory used/limit, network I/O, block I/O) for every running container. Press Ctrl+C to exit. Pass a container name to narrow to one.",
+      "searchKeywords": [
+        "docker stats",
+        "container cpu usage",
+        "container memory usage",
+        "live container stats"
+      ],
+      "intentKeywords": [
+        "see which container is using the most memory",
+        "monitor container resources live"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker stats",
+        "docker stats <container>",
+        "docker stats --no-stream (snapshot only)"
+      ],
+      "examples": [
+        {
+          "scenario": "Get a one-time snapshot of resource usage for all containers",
+          "commandLine": "docker stats --no-stream",
+          "expectedOutputOrEffect": "Prints current CPU/memory for each container and exits immediately",
+          "notes": "Drop --no-stream for a live-updating view."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--no-stream",
+          "meaning": "Print one snapshot then exit instead of streaming"
+        }
+      ],
+      "relatedCommands": [
+        "docker ps",
+        "docker logs"
+      ]
+    },
+    {
+      "id": "docker_prune",
+      "command": {
+        "windows": "docker system prune",
+        "mac": "docker system prune",
+        "linux": "docker system prune"
+      },
+      "title": "Remove all unused Docker resources",
+      "descriptionShort": "Free disk space by deleting stopped containers, dangling images, and unused networks.",
+      "descriptionLong": "`docker system prune` removes stopped containers, all dangling images, and unused networks in one shot. Add -a to also remove all images not currently used by a running container. Add --volumes to include unused volumes.",
+      "searchKeywords": [
+        "docker prune",
+        "docker cleanup",
+        "free docker disk space",
+        "remove dangling images",
+        "docker system prune"
+      ],
+      "intentKeywords": [
+        "clean up docker disk space",
+        "remove all unused docker resources"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker system prune",
+        "docker system prune -a",
+        "docker system prune -a --volumes"
+      ],
+      "examples": [
+        {
+          "scenario": "Aggressive cleanup on a disk-full dev machine",
+          "commandLine": "docker system prune -a --volumes",
+          "expectedOutputOrEffect": "Removes all stopped containers, all unused images, all unused volumes, and unused networks",
+          "notes": "This will force you to re-pull images next time you need them."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-a",
+          "meaning": "Also remove images not referenced by any container"
+        },
+        {
+          "flag": "--volumes",
+          "meaning": "Also remove unused volumes"
+        }
+      ],
+      "relatedCommands": [
+        "docker images",
+        "docker volume"
+      ]
+    },
+    {
+      "id": "docker_restart",
+      "command": {
+        "windows": "docker restart",
+        "mac": "docker restart",
+        "linux": "docker restart"
+      },
+      "title": "Restart a container",
+      "descriptionShort": "Stop and then immediately start a container again.",
+      "descriptionLong": "Sends SIGTERM to the container process, waits a grace period, then starts it again. Useful after changing environment variables or config files that were bind-mounted into the container.",
+      "searchKeywords": [
+        "docker restart",
+        "restart container",
+        "reload container"
+      ],
+      "intentKeywords": [
+        "restart a running container without removing it"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker restart <container>",
+        "docker restart -t <seconds> <container>"
+      ],
+      "examples": [
+        {
+          "scenario": "Restart a web container after updating its .env file",
+          "commandLine": "docker restart my_app",
+          "expectedOutputOrEffect": "Container stops and starts again, picking up any config changes",
+          "notes": "Bind-mounted files are re-read on start; environment variables set via -e are not changed without docker run."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-t <N>",
+          "meaning": "Seconds to wait before killing the container if stop doesn't complete"
+        }
+      ],
+      "relatedCommands": [
+        "docker stop",
+        "docker start"
+      ]
+    },
+    {
+      "id": "docker_logs_advanced",
+      "command": {
+        "windows": "docker logs",
+        "mac": "docker logs",
+        "linux": "docker logs"
+      },
+      "title": "Filter container logs by time or keyword",
+      "descriptionShort": "Show logs from a specific time window or pipe them into grep.",
+      "descriptionLong": "docker logs supports --since and --until to narrow output to a time range (relative like '1h' or absolute ISO timestamps), and --tail to show only the last N lines. Pipe into grep to search for specific patterns.",
+      "searchKeywords": [
+        "docker logs since",
+        "docker logs grep",
+        "filter container logs",
+        "docker logs time range",
+        "search docker logs"
+      ],
+      "intentKeywords": [
+        "find errors in docker logs from the last hour",
+        "search a container log for a keyword"
+      ],
+      "category": "Docker",
+      "subcategory": "Docker commands",
+      "variants": [
+        "docker logs --since 1h <container>",
+        "docker logs --since 2026-07-21T09:00:00 <container>",
+        "docker logs <container> 2>&1 | grep ERROR"
+      ],
+      "examples": [
+        {
+          "scenario": "Find all ERROR lines in a container's logs from the last 30 minutes",
+          "commandLine": "docker logs --since 30m my_container 2>&1 | grep -i error",
+          "expectedOutputOrEffect": "Prints only lines containing 'error' from the last 30 minutes of container output",
+          "notes": "2>&1 is needed because docker logs writes to both stdout and stderr."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--since <duration>",
+          "meaning": "Show logs from the last N minutes/hours (e.g. 30m, 2h) or since an ISO timestamp"
+        },
+        {
+          "flag": "--until <duration>",
+          "meaning": "Show logs before this time"
+        },
+        {
+          "flag": "--tail <N>",
+          "meaning": "Show only the last N lines"
+        }
+      ],
+      "relatedCommands": [
+        "docker logs",
+        "grep",
+        "journalctl"
       ]
     }
   ]

@@ -2,8 +2,8 @@
   "meta": {
     "category": "Networking",
     "slug": "networking",
-    "count": 6,
-    "generatedAt": "2026-07-22T05:05:12.626Z"
+    "count": 15,
+    "generatedAt": "2026-07-22T05:30:56.219Z"
   },
   "commands": [
     {
@@ -325,6 +325,459 @@
       "relatedCommands": [
         "wget",
         "ssh"
+      ]
+    },
+    {
+      "id": "ssh_keygen",
+      "command": {
+        "windows": "ssh-keygen",
+        "mac": "ssh-keygen",
+        "linux": "ssh-keygen"
+      },
+      "title": "Generate an SSH key pair",
+      "descriptionShort": "Create a public/private key pair for passwordless SSH authentication.",
+      "descriptionLong": "Generates an RSA, ED25519, or ECDSA key pair. The public key (~/.ssh/id_ed25519.pub) goes on the server; the private key (~/.ssh/id_ed25519) stays on your machine. ED25519 is the modern recommended algorithm.",
+      "searchKeywords": [
+        "ssh-keygen",
+        "generate ssh key",
+        "create ssh key",
+        "ssh key pair",
+        "public key",
+        "private key"
+      ],
+      "intentKeywords": [
+        "create ssh keys",
+        "set up key-based ssh authentication"
+      ],
+      "category": "Networking",
+      "subcategory": "SSH and remote access",
+      "variants": [
+        "ssh-keygen -t ed25519 -C 'email@example.com'",
+        "ssh-keygen -t rsa -b 4096"
+      ],
+      "examples": [
+        {
+          "scenario": "Generate a new ED25519 key with a comment",
+          "commandLine": "ssh-keygen -t ed25519 -C 'ramesh@work'",
+          "expectedOutputOrEffect": "Creates ~/.ssh/id_ed25519 (private) and ~/.ssh/id_ed25519.pub (public)",
+          "notes": "Use a strong passphrase when prompted for extra security."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-t <type>",
+          "meaning": "Key type: ed25519 (recommended), rsa, ecdsa"
+        },
+        {
+          "flag": "-b <bits>",
+          "meaning": "Key length in bits (relevant for rsa, e.g. 4096)"
+        },
+        {
+          "flag": "-C <comment>",
+          "meaning": "Descriptive comment embedded in the public key"
+        },
+        {
+          "flag": "-f <file>",
+          "meaning": "Output file path (default ~/.ssh/id_<type>)"
+        }
+      ],
+      "relatedCommands": [
+        "ssh-copy-id",
+        "ssh"
+      ]
+    },
+    {
+      "id": "ssh_copy_id",
+      "command": {
+        "windows": "N/A (manually append to ~/.ssh/authorized_keys)",
+        "mac": "ssh-copy-id",
+        "linux": "ssh-copy-id"
+      },
+      "title": "Install your public key on a remote server",
+      "descriptionShort": "Copy your public key to a remote host so you can SSH without a password.",
+      "descriptionLong": "`ssh-copy-id` appends your local public key to ~/.ssh/authorized_keys on the remote host. After this, SSH will use key-based authentication automatically and you won't need to type a password.",
+      "searchKeywords": [
+        "ssh-copy-id",
+        "copy public key",
+        "passwordless ssh",
+        "authorized keys"
+      ],
+      "intentKeywords": [
+        "set up passwordless ssh login",
+        "copy ssh key to server"
+      ],
+      "category": "Networking",
+      "subcategory": "SSH and remote access",
+      "variants": [
+        "ssh-copy-id <user@host>",
+        "ssh-copy-id -i ~/.ssh/id_ed25519.pub <user@host>"
+      ],
+      "examples": [
+        {
+          "scenario": "Install your key on a new VM so you can log in without a password",
+          "commandLine": "ssh-copy-id ramesh@azvm01.internal",
+          "expectedOutputOrEffect": "Your public key is appended to ramesh@azvm01.internal:~/.ssh/authorized_keys",
+          "notes": "You'll be prompted for the password once; after that you won't need it."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-i <keyfile>",
+          "meaning": "Specify which public key file to install (default: ~/.ssh/id_*.pub)"
+        }
+      ],
+      "relatedCommands": [
+        "ssh-keygen",
+        "ssh"
+      ]
+    },
+    {
+      "id": "ssh_tunnel_local",
+      "command": {
+        "windows": "ssh -L",
+        "mac": "ssh -L",
+        "linux": "ssh -L"
+      },
+      "title": "SSH local port forwarding",
+      "descriptionShort": "Forward a local port through an SSH tunnel to a remote service.",
+      "descriptionLong": "Local port forwarding (`ssh -L`) binds a port on your local machine and tunnels all traffic through the SSH connection to a host:port that the remote machine can reach. This lets you access private services (databases, dashboards) on a remote network as if they were running locally.",
+      "searchKeywords": [
+        "ssh port forwarding",
+        "ssh tunnel",
+        "ssh -L",
+        "local port forwarding",
+        "tunnel database"
+      ],
+      "intentKeywords": [
+        "access a remote database locally via ssh",
+        "create an ssh tunnel to a private service"
+      ],
+      "category": "Networking",
+      "subcategory": "SSH and remote access",
+      "variants": [
+        "ssh -L <localPort>:<remoteHost>:<remotePort> <user@jumphost>",
+        "ssh -L 5432:db.internal:5432 ramesh@bastion"
+      ],
+      "examples": [
+        {
+          "scenario": "Access a private Postgres DB at db.internal:5432 through a bastion host",
+          "commandLine": "ssh -L 5432:db.internal:5432 ramesh@bastion.example.com",
+          "expectedOutputOrEffect": "You can now connect to postgres on localhost:5432 — traffic tunnels through bastion to db.internal",
+          "notes": "Add -N to avoid opening a shell (just the tunnel). Add -f to background it."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-L <lPort>:<rHost>:<rPort>",
+          "meaning": "Forward local port to remote host:port via the SSH server"
+        },
+        {
+          "flag": "-N",
+          "meaning": "Don't execute a remote command — keep the tunnel open only"
+        },
+        {
+          "flag": "-f",
+          "meaning": "Go to background immediately after authentication"
+        }
+      ],
+      "relatedCommands": [
+        "ssh",
+        "ssh_tunnel_remote"
+      ]
+    },
+    {
+      "id": "ssh_tunnel_remote",
+      "command": {
+        "windows": "ssh -R",
+        "mac": "ssh -R",
+        "linux": "ssh -R"
+      },
+      "title": "SSH remote port forwarding",
+      "descriptionShort": "Expose a local service on a port of the remote server.",
+      "descriptionLong": "Remote port forwarding (`ssh -R`) binds a port on the remote SSH server and tunnels it back to a port on your local machine (or another host your machine can reach). Used to temporarily expose a local dev server to the internet via a public server.",
+      "searchKeywords": [
+        "ssh -R",
+        "remote port forwarding",
+        "expose local port",
+        "ssh reverse tunnel"
+      ],
+      "intentKeywords": [
+        "expose my local server on a remote machine",
+        "reverse tunnel via ssh"
+      ],
+      "category": "Networking",
+      "subcategory": "SSH and remote access",
+      "variants": [
+        "ssh -R <remotePort>:localhost:<localPort> <user@remoteHost>"
+      ],
+      "examples": [
+        {
+          "scenario": "Let teammates access your local dev server via a public machine",
+          "commandLine": "ssh -R 8080:localhost:3000 ramesh@pub.example.com",
+          "expectedOutputOrEffect": "Anyone connecting to pub.example.com:8080 is forwarded to your local :3000",
+          "notes": "The remote host's GatewayPorts must be enabled in sshd_config for external access."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-R <rPort>:localhost:<lPort>",
+          "meaning": "Forward remote port to local port via the SSH connection"
+        }
+      ],
+      "relatedCommands": [
+        "ssh",
+        "ssh_tunnel_local"
+      ]
+    },
+    {
+      "id": "sftp",
+      "command": {
+        "windows": "sftp",
+        "mac": "sftp",
+        "linux": "sftp"
+      },
+      "title": "Secure interactive file transfer",
+      "descriptionShort": "Open an interactive file transfer session over SSH.",
+      "descriptionLong": "SFTP (SSH File Transfer Protocol) provides an interactive prompt for uploading and downloading files over an encrypted SSH connection. Common commands inside the session: `get` to download, `put` to upload, `ls` to list remote files, `lcd` to change local directory.",
+      "searchKeywords": [
+        "sftp",
+        "secure ftp",
+        "transfer files ssh",
+        "file transfer",
+        "sftp get put"
+      ],
+      "intentKeywords": [
+        "transfer files interactively over ssh",
+        "download files from a server using sftp"
+      ],
+      "category": "Networking",
+      "subcategory": "SSH and remote access",
+      "variants": [
+        "sftp <user@host>",
+        "sftp -i <keyfile> <user@host>"
+      ],
+      "examples": [
+        {
+          "scenario": "Connect to a server and download a file",
+          "commandLine": "sftp ramesh@azvm01.internal\nget /var/data/export.csv ./export.csv",
+          "expectedOutputOrEffect": "Opens an sftp session, then downloads export.csv to the local directory",
+          "notes": "Type help inside the sftp shell to see all available commands."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-i <keyfile>",
+          "meaning": "Use a specific private key"
+        }
+      ],
+      "relatedCommands": [
+        "scp",
+        "ssh",
+        "rsync"
+      ]
+    },
+    {
+      "id": "dig",
+      "command": {
+        "windows": "nslookup",
+        "mac": "dig",
+        "linux": "dig"
+      },
+      "title": "Look up DNS records",
+      "descriptionShort": "Query DNS to resolve a hostname or inspect its records.",
+      "descriptionLong": "`dig` (Domain Information Groper) queries DNS servers and prints detailed results. More informative than ping for diagnosing DNS issues. `dig @8.8.8.8` forces a query against a specific DNS server. Common record types: A, AAAA, MX, CNAME, TXT.",
+      "searchKeywords": [
+        "dig",
+        "nslookup",
+        "dns lookup",
+        "resolve hostname",
+        "dns record",
+        "mx record",
+        "cname"
+      ],
+      "intentKeywords": [
+        "look up a dns record",
+        "check what ip a domain resolves to",
+        "debug dns"
+      ],
+      "category": "Networking",
+      "subcategory": "Networking",
+      "variants": [
+        "dig <domain>",
+        "dig <domain> MX",
+        "dig @8.8.8.8 <domain>",
+        "nslookup <domain> (Windows/Mac)"
+      ],
+      "examples": [
+        {
+          "scenario": "Check what IP a domain resolves to",
+          "commandLine": "dig api.example.com",
+          "expectedOutputOrEffect": "Returns the A record (IPv4 address) and the DNS server that answered",
+          "notes": "The ANSWER SECTION shows the resolved records."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "+short",
+          "meaning": "Print only the answer (no verbose metadata)"
+        },
+        {
+          "flag": "@<server>",
+          "meaning": "Use a specific DNS server (e.g. @8.8.8.8 for Google)"
+        }
+      ],
+      "relatedCommands": [
+        "ping",
+        "curl"
+      ]
+    },
+    {
+      "id": "wget",
+      "command": {
+        "windows": "curl -O / Invoke-WebRequest",
+        "mac": "wget",
+        "linux": "wget"
+      },
+      "title": "Download files from the web",
+      "descriptionShort": "Non-interactive file downloader — simpler than curl for just saving a file.",
+      "descriptionLong": "wget downloads files from HTTP/HTTPS/FTP URLs. Unlike curl, it defaults to saving the file locally (no redirect needed). Supports recursive downloads, resuming interrupted transfers, and mirroring websites.",
+      "searchKeywords": [
+        "wget",
+        "download file",
+        "http download",
+        "download url",
+        "wget recursive"
+      ],
+      "intentKeywords": [
+        "download a file from a url to disk",
+        "download and save a remote file"
+      ],
+      "category": "Networking",
+      "subcategory": "Networking",
+      "variants": [
+        "wget <url>",
+        "wget -O <filename> <url>",
+        "wget -c <url> (resume)"
+      ],
+      "examples": [
+        {
+          "scenario": "Download a remote release archive to disk",
+          "commandLine": "wget -O clickhouse-installer.tgz https://example.com/clickhouse-v24.tar.gz",
+          "expectedOutputOrEffect": "Downloads the file and saves it as clickhouse-installer.tgz",
+          "notes": "curl -O or curl -L does the same thing on systems without wget."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-O <file>",
+          "meaning": "Save to a specific local filename instead of the URL-derived name"
+        },
+        {
+          "flag": "-c",
+          "meaning": "Continue/resume an interrupted download"
+        },
+        {
+          "flag": "-q",
+          "meaning": "Quiet mode — suppress progress output"
+        }
+      ],
+      "relatedCommands": [
+        "curl",
+        "scp"
+      ]
+    },
+    {
+      "id": "nc",
+      "command": {
+        "windows": "nc (via ncat/nmap or WSL)",
+        "mac": "nc",
+        "linux": "nc"
+      },
+      "title": "Test TCP/UDP ports with Netcat",
+      "descriptionShort": "Check if a remote port is open or create simple TCP connections.",
+      "descriptionLong": "Netcat (`nc`) is a versatile networking tool. The most common use is port-checking: `nc -zv host port` tests whether a remote port accepts connections without sending any data. Also used to transfer data, create simple servers, and debug network pipes.",
+      "searchKeywords": [
+        "nc",
+        "netcat",
+        "check port open",
+        "test connection",
+        "tcp port test",
+        "nc -zv"
+      ],
+      "intentKeywords": [
+        "check if a remote port is open",
+        "test tcp connectivity"
+      ],
+      "category": "Networking",
+      "subcategory": "Networking",
+      "variants": [
+        "nc -zv <host> <port>",
+        "nc -zv <host> <startPort>-<endPort>"
+      ],
+      "examples": [
+        {
+          "scenario": "Verify that a database port is reachable from this machine",
+          "commandLine": "nc -zv db.internal 5432",
+          "expectedOutputOrEffect": "Connection to db.internal 5432 port [tcp/postgresql] succeeded!",
+          "notes": "-z means 'scan only, send no data'; -v means verbose (print result)."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-z",
+          "meaning": "Port scan mode — connect and disconnect immediately, send no data"
+        },
+        {
+          "flag": "-v",
+          "meaning": "Verbose output"
+        }
+      ],
+      "relatedCommands": [
+        "ss",
+        "curl",
+        "ping"
+      ]
+    },
+    {
+      "id": "traceroute",
+      "command": {
+        "windows": "tracert",
+        "mac": "traceroute",
+        "linux": "traceroute"
+      },
+      "title": "Trace the network path to a host",
+      "descriptionShort": "Show each hop between your machine and a remote host.",
+      "descriptionLong": "traceroute sends packets with incrementally larger TTL values to reveal each intermediate router between you and the destination. Useful for diagnosing where in the network a connection is slow or failing.",
+      "searchKeywords": [
+        "traceroute",
+        "tracert",
+        "network path",
+        "routing",
+        "hops",
+        "network debug"
+      ],
+      "intentKeywords": [
+        "trace the route to a server",
+        "find where a connection drops"
+      ],
+      "category": "Networking",
+      "subcategory": "Networking",
+      "variants": [
+        "traceroute <host>",
+        "tracert <host> (Windows)"
+      ],
+      "examples": [
+        {
+          "scenario": "Diagnose why a remote server is slow to connect",
+          "commandLine": "traceroute api.example.com",
+          "expectedOutputOrEffect": "Shows each hop with its IP address and round-trip time — spikes indicate the slow segment",
+          "notes": "* * * means a hop is not responding, which is common and not necessarily a problem."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "ping",
+        "dig"
       ]
     }
   ]
