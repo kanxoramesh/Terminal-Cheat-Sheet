@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>commands@reference</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Searchable terminal command reference for Mac, Linux and Windows with examples.">
+<style>
+/* ─── Design tokens ──────────────────────────────────────────── */
+:root{
+  --bg:#14171a;
+  --bg-el:#1b1f23;
+  --bg-card:#181c20;
+  --bg-input:#0f1214;
+  --bg-modal:#20252c;
+  --border:#2a2f35;
+  --border-soft:#22262b;
+  --text:#d4d7db;
+  --text-dim:#767c85;
+  --text-faint:#4a5058;
+  --amber:#e0a458;
+  --amber-dim:#8a6a41;
+  --cyan:#6cc9d1;
+  --green:#8fbc74;
+  --red:#d47a7a;
+  --blue:#7eaee0;
+  --purple:#b08ae0;
+  --pill-mac:#2a3e2a;
+  --pill-mac-t:#8fbc74;
+  --pill-linux:#2a3244;
+  --pill-linux-t:#7eaee0;
+  --pill-win:#3a2e3a;
+  --pill-win-t:#b08ae0;
+  --mono:'JetBrains Mono','IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --radius:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--mono);-webkit-font-smoothing:antialiased;}
+::selection{background:var(--amber-dim);color:#fff;}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:#3a4046;}
+
+/* ─── Layout ─────────────────────────────────────────────────── */
+.shell{
+  max-width:1220px;margin:24px auto;
+  background:var(--bg-el);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 32px 80px -20px rgba(0,0,0,.65);
+  height:calc(100vh - 48px);
+  display:flex;flex-direction:column;
+}
+
+/* ─── Titlebar ───────────────────────────────────────────────── */
+.titlebar{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 16px;
+  background:linear-gradient(to bottom,#20242a,#1b1f23);
+  border-bottom:1px solid var(--border);flex-shrink:0;
+}
+.dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.dot.r{background:#e0645a;}.dot.y{background:#e0b95a;}.dot.g{background:#5ac97a;}
+.titlebar-center{flex:1;text-align:center;font-family:var(--ui);font-size:12.5px;color:var(--text-dim);}
+.titlebar-center b{color:var(--text);}
+.titlebar-right{font-family:var(--ui);font-size:11px;color:var(--text-faint);text-align:right;min-width:90px;}
+
+/* ─── Body split ─────────────────────────────────────────────── */
+.body{display:flex;flex:1;min-height:0;overflow:hidden;}
+
+/* ─── Sidebar ────────────────────────────────────────────────── */
+.sidebar{
+  width:224px;flex-shrink:0;
+  border-right:1px solid var(--border);
+  background:#171a1e;padding:14px 0;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.sidebar-label{
+  font-family:var(--ui);font-size:10px;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--text-faint);padding:0 16px 8px;
+}
+.nav-item{
+  display:flex;align-items:baseline;gap:8px;
+  padding:7px 16px;cursor:pointer;font-size:13px;
+  color:var(--text-dim);border-left:2px solid transparent;
+  transition:background .1s;user-select:none;
+}
+.nav-item:hover{background:#1e2227;color:var(--text);}
+.nav-item.active{background:#1e2227;color:var(--amber);border-left-color:var(--amber);}
+.nav-num{color:var(--text-faint);font-size:11.5px;min-width:16px;}
+.nav-item.active .nav-num{color:var(--amber-dim);}
+.nav-count{margin-left:auto;font-size:11px;color:var(--text-faint);}
+.sidebar-foot{
+  margin-top:auto;padding:14px 16px 4px;
+  border-top:1px solid var(--border-soft);
+  font-family:var(--ui);font-size:10.5px;color:var(--text-faint);line-height:1.7;
+}
+.sidebar-foot a{color:var(--cyan);text-decoration:none;}
+.sidebar-foot a:hover{text-decoration:underline;}
+
+/* ─── Main pane ──────────────────────────────────────────────── */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;}
+
+/* ─── Top toolbar ────────────────────────────────────────────── */
+.toolbar{padding:14px 22px;border-bottom:1px solid var(--border);flex-shrink:0;background:var(--bg-el);}
+.search-row{display:flex;align-items:center;gap:12px;}
+.search-wrap{
+  flex:1;display:flex;align-items:center;
+  background:var(--bg-input);border:1px solid var(--border);
+  border-radius:var(--radius);padding:8px 12px;gap:8px;
+}
+.search-wrap:focus-within{border-color:var(--amber-dim);}
+.search-sigil{color:var(--green);font-size:14px;user-select:none;flex-shrink:0;}
+.search-wrap input{
+  flex:1;background:none;border:none;outline:none;
+  color:var(--text);font-family:var(--mono);font-size:13.5px;
+  caret-color:var(--amber);
+}
+.search-wrap input::placeholder{color:var(--text-faint);}
+.cursor{width:8px;height:15px;background:var(--amber);opacity:.85;animation:blink 1s steps(1) infinite;flex-shrink:0;}
+@keyframes blink{50%{opacity:0;}}
+
+/* platform tabs */
+.card-platforms{display:flex;gap:4px;flex-wrap:wrap;}
+.card-ptab{
+  padding:4px 10px;font-size:10.5px;font-family:var(--ui);
+  border-radius:4px;cursor:pointer;border:1px solid var(--border);
+  color:var(--text-faint);background:transparent;transition:all .1s;user-select:none;
+}
+.card-ptab[data-p="mac"].active  {background:var(--pill-mac);color:var(--pill-mac-t);border-color:var(--pill-mac);}
+.card-ptab[data-p="linux"].active{background:var(--pill-linux);color:var(--pill-linux-t);border-color:var(--pill-linux);}
+.card-ptab[data-p="windows"].active{background:var(--pill-win);color:var(--pill-win-t);border-color:var(--pill-win);}
+.card-ptab:not(.active):hover{background:var(--bg-card);color:var(--text-dim);}
+
+.card-command-box{
+  margin-top:10px;padding:10px 12px;
+  background:var(--bg-input);border:1px solid var(--border-soft);
+  border-radius:4px;
+}
+.card-command-label{
+  font-family:var(--ui);font-size:10px;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--cyan);margin-bottom:6px;
+}
+.card-command-line{
+  color:var(--green);font-size:13px;white-space:pre-wrap;word-break:break-word;
+}
+
+.meta-row{
+  margin-top:8px;display:flex;align-items:center;
+  font-size:11.5px;color:var(--text-faint);font-family:var(--ui);gap:16px;
+}
+.meta-count .n{color:var(--cyan);}
+.meta-kbd{margin-left:auto;font-size:10.5px;color:var(--text-faint);}
+.meta-kbd kbd{
+  background:var(--bg-input);border:1px solid var(--border);
+  border-radius:3px;padding:1px 5px;font-family:var(--ui);font-size:10px;
+}
+
+/* ─── Listing ────────────────────────────────────────────────── */
+.listing{flex:1;overflow-y:auto;padding:4px 22px 48px;}
+
+.cat-divider{
+  font-family:var(--ui);font-size:10.5px;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--text-faint);
+  padding:20px 0 8px;display:flex;align-items:center;gap:10px;
+}
+.cat-divider::after{content:'';flex:1;height:1px;background:var(--border-soft);}
+.cat-divider:first-child{padding-top:10px;}
+
+/* ─── Command card ───────────────────────────────────────────── */
+.card{
+  border-bottom:1px solid var(--border-soft);
+  transition:background .08s;
+}
+.card-header{
+  display:flex;align-items:baseline;gap:10px;
+  padding:10px 4px;cursor:pointer;flex-wrap:wrap;
+}
+.card-header:hover .card-cmd{color:#f0bd7a;}
+.card-sigil{color:var(--green);font-size:13px;flex-shrink:0;}
+.card-cmd{
+  color:var(--amber);font-size:13.5px;font-weight:600;
+  white-space:pre;flex-shrink:0;font-family:var(--mono);
+}
+.card-title{
+  color:var(--text-dim);font-family:var(--ui);
+  font-size:12.5px;flex-shrink:0;margin-left:2px;
+}
+.card-desc{
+  color:var(--text-dim);font-size:12.5px;flex:1;min-width:180px;
+}
+.card-desc::before{content:'# ';color:var(--text-faint);}
+.card-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.btn-details{
+  font-family:var(--ui);font-size:10.5px;
+  padding:3px 9px;border-radius:3px;cursor:pointer;
+  border:1px solid var(--border);color:var(--cyan);
+  background:transparent;transition:background .1s;
+}
+.btn-details:hover{background:rgba(108,201,209,.08);}
+.card-caret{color:var(--text-faint);font-size:11px;transition:transform .12s;}
+.card.open .card-caret{transform:rotate(90deg);}
+
+/* ─── Card body (examples) ───────────────────────────────────── */
+.card-body{
+  display:none;
+  margin:0 4px 14px 20px;
+}
+.card.open .card-body{display:block;}
+.examples-label{
+  font-family:var(--ui);font-size:10px;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--cyan);margin-bottom:6px;
+}
+.example{
+  background:var(--bg-input);border:1px solid var(--border-soft);
+  border-left:2px solid var(--cyan);border-radius:4px;
+  padding:9px 12px;margin-bottom:6px;font-size:12.5px;
+}
+.ex-scenario{
+  font-family:var(--ui);color:var(--text-faint);
+  font-size:11px;margin-bottom:4px;
+}
+.ex-cmd{color:var(--green);white-space:pre-wrap;word-break:break-word;}
+.ex-output{
+  color:var(--text-faint);font-size:11.5px;margin-top:4px;
+  white-space:pre-wrap;word-break:break-word;
+}
+.ex-note{
+  color:var(--amber-dim);font-family:var(--ui);
+  font-size:11px;margin-top:4px;
+}
+
+/* copy button */
+.ex-copy-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.btn-copy{
+  margin-left:auto;font-family:var(--ui);font-size:10px;
+  padding:2px 7px;border-radius:3px;cursor:pointer;
+  border:1px solid var(--border);color:var(--text-faint);
+  background:transparent;transition:all .15s;flex-shrink:0;
+}
+.btn-copy:hover{color:var(--green);border-color:var(--green);}
+.btn-copy.copied{color:var(--green);border-color:var(--green);}
+
+/* ─── Empty state ────────────────────────────────────────────── */
+.empty{padding:60px 20px;text-align:center;color:var(--text-faint);font-size:13px;}
+.empty .big{display:block;color:var(--text-dim);font-size:14px;margin-bottom:6px;}
+
+/* ─── Highlight ──────────────────────────────────────────────── */
+mark{background:var(--amber-dim);color:#fff;border-radius:2px;padding:0 1px;}
+
+/* ─── Modal ──────────────────────────────────────────────────── */
+.modal-backdrop{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.65);z-index:100;
+  align-items:center;justify-content:center;padding:24px;
+}
+.modal-backdrop.open{display:flex;}
+.modal{
+  background:var(--bg-modal);border:1px solid var(--border);
+  border-radius:8px;width:100%;max-width:680px;max-height:88vh;
+  display:flex;flex-direction:column;
+  box-shadow:0 40px 100px -20px rgba(0,0,0,.8);
+  overflow:hidden;
+}
+.modal-head{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 18px;border-bottom:1px solid var(--border);flex-shrink:0;
+}
+.modal-title{flex:1;font-size:14px;color:var(--amber);font-weight:600;}
+.modal-close{
+  background:none;border:none;color:var(--text-faint);font-size:18px;
+  cursor:pointer;line-height:1;padding:2px 6px;border-radius:3px;
+}
+.modal-close:hover{color:var(--text);background:var(--bg-card);}
+.modal-body{overflow-y:auto;padding:18px;}
+.modal-section{margin-bottom:18px;}
+.modal-section:last-child{margin-bottom:0;}
+.modal-section-label{
+  font-family:var(--ui);font-size:10px;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--text-faint);margin-bottom:8px;
+}
+.modal-desc{
+  font-size:13px;color:var(--text);font-family:var(--ui);line-height:1.65;
+}
+.flags-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.flags-table td{padding:5px 8px;border-bottom:1px solid var(--border-soft);vertical-align:top;}
+.flags-table td:first-child{color:var(--amber);white-space:pre;width:140px;}
+.flags-table td:last-child{color:var(--text-dim);font-family:var(--ui);}
+.platform-cmds{display:flex;flex-direction:column;gap:6px;}
+.pcmd-row{display:flex;align-items:baseline;gap:10px;}
+.pcmd-label{
+  font-size:10.5px;font-family:var(--ui);min-width:54px;
+  padding:2px 7px;border-radius:3px;text-align:center;
+}
+.pcmd-label.mac{background:var(--pill-mac);color:var(--pill-mac-t);}
+.pcmd-label.linux{background:var(--pill-linux);color:var(--pill-linux-t);}
+.pcmd-label.windows{background:var(--pill-win);color:var(--pill-win-t);}
+.pcmd-code{color:var(--green);font-size:13px;}
+.related-list{display:flex;flex-wrap:wrap;gap:6px;}
+.related-tag{
+  font-size:12px;padding:3px 10px;border-radius:3px;
+  background:var(--bg-card);border:1px solid var(--border);
+  color:var(--cyan);cursor:pointer;font-family:var(--mono);
+}
+.related-tag:hover{border-color:var(--cyan);}
+.variants-list{font-size:12.5px;color:var(--text-dim);list-style:none;display:flex;flex-direction:column;gap:4px;}
+.variants-list li::before{content:'• ';color:var(--text-faint);}
+
+/* ─── Loading ────────────────────────────────────────────────── */
+.loading{padding:60px 20px;text-align:center;color:var(--text-faint);font-size:13px;}
+.loading::after{content:'loading data...';animation:dots 1.4s steps(4,end) infinite;}
+@keyframes dots{
+  0%{content:'loading.';}25%{content:'loading..';}
+  50%{content:'loading...';}75%{content:'loading ';}
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media(max-width:760px){
+  .shell{margin:0;border-radius:0;min-height:100vh;}
+  .body{flex-direction:column;}
+  .sidebar{
+    width:auto;border-right:none;border-bottom:1px solid var(--border);
+    flex-direction:row;overflow-x:auto;padding:8px;flex-shrink:0;
+  }
+  .sidebar-label,.sidebar-foot{display:none;}
+  .nav-item{padding:6px 10px;border-left:none;border-bottom:2px solid transparent;white-space:nowrap;}
+  .nav-item.active{border-left:none;border-bottom-color:var(--amber);}
+  .search-row{flex-wrap:wrap;gap:8px;}
+  .card-title{display:none;}
+}
+@media(prefers-reduced-motion:reduce){
+  .cursor{animation:none;}
+  .card-caret{transition:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- Titlebar -->
+  <div class="titlebar">
+    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+    <div class="titlebar-center" id="titleText"><b>commands</b>@reference</div>
+    <div class="titlebar-right" id="clock"></div>
+  </div>
+
+  <div class="body">
+
+    <!-- Sidebar: category navigation -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-label">Categories</div>
+      <div id="navList"></div>
+      <div class="sidebar-foot">
+        Further reading:<br>
+        <a href="https://github.com/kanxoramesh" target="_blank" rel="noopener">Ramesh Pokhrel</a>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="main">
+
+      <!-- Toolbar: search + platform tabs -->
+      <div class="toolbar">
+        <div class="search-row">
+          <div class="search-wrap">
+            <span class="search-sigil">$</span>
+            <input id="search" type="text" placeholder="grep -i &lt;command, keyword, or task&gt;" autocomplete="off" spellcheck="false">
+            <span class="cursor"></span>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span class="meta-count" id="metaCount"></span>
+          <span class="meta-kbd"><kbd>/</kbd> to search &nbsp; <kbd>Esc</kbd> to clear</span>
+        </div>
+      </div>
+
+      <!-- Listing -->
+      <div class="listing" id="listing">
+        <div class="loading" id="loading"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Details modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="modalTitle"></span>
+      <button class="modal-close" id="modalClose" aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   State
+═══════════════════════════════════════════════════════════════ */
+let ALL = [];          // raw commands.json data
+let activeCat = 'all';
+let query = '';
+
+const COMMANDS_DATA_BASE_URL = normalizeBaseUrl('https://raw.githubusercontent.com/kanxoramesh/Terminal-Cheat-Sheet/main/public/data/');
+const DEFAULT_CATEGORY_FILES = [
+  'files-and-directories.json',
+  'system-and-processes.json',
+  'services-and-scheduling.json',
+  'packages.json',
+  'users-and-groups.json',
+  'networking.json',
+  'git.json',
+  'docker.json',
+  'kubernetes.json',
+  'compiling-and-running.json'
+];
+
+function normalizeBaseUrl(baseUrl){
+  const value = String(baseUrl || './data/').trim();
+  return value.endsWith('/') ? value : `${value}/`;
+}
+
+function joinUrl(baseUrl, fileName){
+  return `${normalizeBaseUrl(baseUrl)}${fileName}`;
+}
+
+async function fetchJson(url){
+  const response = await fetch(url);
+  if(!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+  return response.json();
+}
+
+function parseGitHubRawUrl(baseUrl){
+  const match = baseUrl.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/i);
+  if(!match) return null;
+  const [, owner, repo, branch, pathPart] = match;
+  return { owner, repo, branch, pathPart: pathPart.replace(/\/$/, '') };
+}
+
+async function discoverCategoryFiles(baseUrl){
+  if(Array.isArray(window.COMMANDS_CATEGORY_FILES) && window.COMMANDS_CATEGORY_FILES.length){
+    return window.COMMANDS_CATEGORY_FILES;
+  }
+
+  const gh = parseGitHubRawUrl(baseUrl);
+  if(gh){
+    const apiUrl = `https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/${gh.pathPart}?ref=${gh.branch}`;
+    const listing = await fetchJson(apiUrl);
+    return listing
+      .filter(item => item.type === 'file' && item.name.endsWith('.json'))
+      .map(item => item.name)
+      .sort();
+  }
+
+  return DEFAULT_CATEGORY_FILES;
+}
+
+function extractCommands(payload){
+  if(Array.isArray(payload)) return payload;
+  if(payload && Array.isArray(payload.commands)) return payload.commands;
+  return [];
+}
+
+async function loadFromCategoryFiles(baseUrl){
+  const files = await discoverCategoryFiles(baseUrl);
+  const categoryFiles = await Promise.all(files.map(async file => {
+    const payload = await fetchJson(joinUrl(baseUrl, file));
+    return extractCommands(payload);
+  }));
+  return categoryFiles.flat();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Boot: fetch data
+═══════════════════════════════════════════════════════════════ */
+async function boot(){
+  try{
+    ALL = await loadFromCategoryFiles(COMMANDS_DATA_BASE_URL);
+  } catch(e){
+    document.getElementById('loading').textContent = 'Error loading command data: ' + e.message;
+    return;
+  }
+  document.getElementById('loading').remove();
+  updateTitle();
+  buildNav();
+  render();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Helpers
+═══════════════════════════════════════════════════════════════ */
+const esc = s => String(s)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+const escAttr = s => esc(s).replace(/"/g,'&quot;');
+
+function hi(text, q){
+  if(!q) return esc(text);
+  const lo = text.toLowerCase(), qi = q.toLowerCase();
+  const idx = lo.indexOf(qi);
+  if(idx===-1) return esc(text);
+  return esc(text.slice(0,idx))+'<mark>'+esc(text.slice(idx,idx+q.length))+'</mark>'+esc(text.slice(idx+q.length));
+}
+
+function cmdForPlatform(cmd){
+  if(!cmd) return '';
+  if(typeof cmd === 'string') return cmd;
+  return cmd.linux || cmd.mac || cmd.windows || '';
+}
+
+function cmdForSpecificPlatform(cmd, platform){
+  if(!cmd) return '';
+  if(typeof cmd === 'string') return cmd;
+  return cmd[platform] || cmd.mac || cmd.linux || cmd.windows || '';
+}
+
+function matchesSearch(item, q){
+  if(!q) return true;
+  const ql = q.toLowerCase();
+  const pool = [
+    item.id, item.title,
+    item.descriptionShort, item.descriptionLong,
+    ...(item.searchKeywords||[]),
+    ...(item.intentKeywords||[]),
+    ...(item.variants||[]),
+    cmdForPlatform(item.command),
+    item.category, item.subcategory,
+    ...(item.examples||[]).map(e=>e.commandLine+' '+e.scenario),
+    ...(item.flags||[]).map(f=>f.flag+' '+f.meaning),
+  ].join(' ').toLowerCase();
+  return pool.includes(ql);
+}
+
+function categoryCounts(filtered){
+  const map={};
+  filtered.forEach(d=>{ map[d.category]=(map[d.category]||0)+1; });
+  return map;
+}
+
+function groupByCategory(items){
+  const map=new Map();
+  items.forEach(d=>{
+    if(!map.has(d.category)) map.set(d.category,[]);
+    map.get(d.category).push(d);
+  });
+  return map;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Title clock
+═══════════════════════════════════════════════════════════════ */
+function updateTitle(){
+  const cats = [...new Set(ALL.map(d=>d.category))].length;
+  document.getElementById('titleText').innerHTML =
+    `<b>commands</b>@reference &mdash; ${ALL.length} commands / ${cats} categories`;
+}
+function tickClock(){
+  const el=document.getElementById('clock');
+  if(el) el.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}
+tickClock(); setInterval(tickClock,30000);
+
+/* ═══════════════════════════════════════════════════════════════
+   Sidebar nav
+═══════════════════════════════════════════════════════════════ */
+function buildNav(){
+  const filtered = ALL.filter(d=>matchesSearch(d,query));
+  const counts   = categoryCounts(filtered);
+  const cats     = [...new Set(ALL.map(d=>d.category))];
+  const total    = filtered.length;
+
+  let html = `<div class="nav-item ${activeCat==='all'?'active':''}" data-cat="all">
+    <span class="nav-num">0</span><span>all</span>
+    <span class="nav-count">${total}</span></div>`;
+
+  cats.forEach((c,i)=>{
+    const n = counts[c]||0;
+    html += `<div class="nav-item ${activeCat===c?'active':''}" data-cat="${esc(c)}">
+      <span class="nav-num">${i+1}</span>
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.toLowerCase())}</span>
+      <span class="nav-count">${n}</span></div>`;
+  });
+  document.getElementById('navList').innerHTML = html;
+
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      activeCat=el.dataset.cat;
+      buildNav(); render();
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Main render
+═══════════════════════════════════════════════════════════════ */
+function render(){
+  const q   = query.trim();
+  const list = document.getElementById('listing');
+  const meta = document.getElementById('metaCount');
+
+  const filtered = ALL.filter(d=>{
+    if(activeCat!=='all' && d.category!==activeCat) return false;
+    return matchesSearch(d,q);
+  });
+
+  meta.innerHTML = q
+    ? `# <span class="n">${filtered.length}</span> match${filtered.length===1?'':'es'} for "${esc(q)}"`
+    : `# <span class="n">${filtered.length}</span> command${filtered.length===1?'':'s'}`;
+
+  if(!filtered.length){
+    list.innerHTML=`<div class="empty">
+      <span class="big">grep: no matches found</span>
+      try a different keyword or clear the search to browse all commands
+    </div>`;
+    return;
+  }
+
+  const groups = groupByCategory(filtered);
+  let html='';
+  groups.forEach((items,cat)=>{
+    html+=`<div class="cat-divider">${esc(cat)}</div>`;
+    items.forEach(item=>{
+      const cmd = cmdForPlatform(item.command);
+      const hasExamples = item.examples && item.examples.length;
+      const hasDetails  = item.descriptionLong || (item.flags&&item.flags.length) || (item.variants&&item.variants.length);
+      const defaultPlatform = item.command?.linux ? 'linux' : (item.command?.mac ? 'mac' : 'windows');
+
+      let exHtml='';
+      if(hasExamples){
+        exHtml='<div class="examples-label">examples</div>';
+        item.examples.forEach(ex=>{
+          const exCmd = ex.commandLine || cmdForSpecificPlatform(ex.command, defaultPlatform) || '';
+          exHtml+=`<div class="example">
+            <div class="ex-scenario">${esc(ex.scenario||'')}</div>
+            <div class="ex-copy-row">
+              <code class="ex-cmd">${hi(exCmd,q)}</code>
+              <button class="btn-copy" data-copy-text="${escAttr(exCmd)}" onclick="copyCmd(this)">copy</button>
+            </div>
+            ${ex.expectedOutputOrEffect?`<div class="ex-output">→ ${esc(ex.expectedOutputOrEffect)}</div>`:''}
+            ${ex.notes?`<div class="ex-note">💡 ${esc(ex.notes)}</div>`:''}
+          </div>`;
+        });
+      }
+
+      html+=`<div class="card" id="card-${esc(item.id)}">
+        <div class="card-header" onclick="toggleCard('${esc(item.id)}')">
+          <span class="card-sigil">$</span>
+          <code class="card-cmd">${hi(cmd||item.id,q)}</code>
+          <span class="card-title">${hi(item.title||'',q)}</span>
+          <span class="card-desc">${hi(item.descriptionShort||'',q)}</span>
+          <span class="card-actions">
+            ${hasDetails?`<button class="btn-details" onclick="showModal(event,'${esc(item.id)}')">details ›</button>`:''}
+            ${hasExamples?`<span class="card-caret">&#9656;</span>`:''}
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="card-command-box">
+            <div class="card-command-label">command</div>
+            <div class="card-platforms">
+              ${item.command?.mac ? `<button class="card-ptab ${defaultPlatform==='mac'?'active':''}" data-p="mac" onclick="setCardPlatform(event,'${esc(item.id)}','mac')">mac</button>` : ''}
+              ${item.command?.linux ? `<button class="card-ptab ${defaultPlatform==='linux'?'active':''}" data-p="linux" onclick="setCardPlatform(event,'${esc(item.id)}','linux')">linux</button>` : ''}
+              ${item.command?.windows ? `<button class="card-ptab ${defaultPlatform==='windows'?'active':''}" data-p="windows" onclick="setCardPlatform(event,'${esc(item.id)}','windows')">windows</button>` : ''}
+            </div>
+            <code class="card-command-line" data-command-line="${esc(item.id)}">${esc(cmdForSpecificPlatform(item.command, defaultPlatform))}</code>
+          </div>
+          ${hasExamples?exHtml:''}
+        </div>
+      </div>`;
+    });
+  });
+
+  list.innerHTML=html;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Card toggle
+═══════════════════════════════════════════════════════════════ */
+function toggleCard(id){
+  const el=document.getElementById('card-'+id);
+  if(el) el.classList.toggle('open');
+}
+
+function setCardPlatform(e, id, platform){
+  e.stopPropagation();
+  const card = document.getElementById('card-'+id);
+  if(!card) return;
+  const item = ALL.find(d=>d.id===id);
+  if(!item) return;
+
+  card.querySelectorAll('.card-ptab').forEach(btn=>btn.classList.remove('active'));
+  const activeBtn = card.querySelector(`.card-ptab[data-p="${platform}"]`);
+  if(activeBtn) activeBtn.classList.add('active');
+
+  const cmdLine = card.querySelector('.card-command-line');
+  if(cmdLine) cmdLine.textContent = cmdForSpecificPlatform(item.command, platform);
+
+  const exampleCmds = card.querySelectorAll('.ex-cmd');
+  exampleCmds.forEach((node, index)=>{
+    const ex = item.examples?.[index];
+    if(!ex) return;
+    const exCmd = ex.command?.[platform] || ex.commandLine || cmdForSpecificPlatform(ex.command, platform) || '';
+    node.textContent = exCmd;
+    const copyBtn = node.parentElement?.querySelector('.btn-copy');
+    if(copyBtn) copyBtn.dataset.copyText = exCmd;
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Copy to clipboard
+═══════════════════════════════════════════════════════════════ */
+function copyCmd(btn, text){
+  const payload = text || btn.dataset.copyText || '';
+  navigator.clipboard.writeText(payload).then(()=>{
+    btn.textContent='✓ copied';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='copy';btn.classList.remove('copied');},1600);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Details modal
+═══════════════════════════════════════════════════════════════ */
+function showModal(e, id){
+  e.stopPropagation();
+  const item = ALL.find(d=>d.id===id);
+  if(!item) return;
+
+  document.getElementById('modalTitle').textContent = item.title || item.id;
+
+  let body = '';
+
+  // Description
+  if(item.descriptionLong){
+    body+=`<div class="modal-section">
+      <div class="modal-section-label">Description</div>
+      <p class="modal-desc">${esc(item.descriptionLong)}</p>
+    </div>`;
+  }
+
+  // Platform commands
+  const cmd=item.command;
+  if(cmd && typeof cmd==='object'){
+    body+=`<div class="modal-section">
+      <div class="modal-section-label">Command by platform</div>
+      <div class="platform-cmds">`;
+    ['mac','linux','windows'].forEach(p=>{
+      if(cmd[p]) body+=`<div class="pcmd-row">
+        <span class="pcmd-label ${p}">${p}</span>
+        <code class="pcmd-code">${esc(cmd[p])}</code>
+      </div>`;
+    });
+    body+=`</div></div>`;
+  }
+
+  // Flags
+  if(item.flags && item.flags.length){
+    body+=`<div class="modal-section">
+      <div class="modal-section-label">Flags / Options</div>
+      <table class="flags-table">`;
+    item.flags.forEach(f=>{
+      body+=`<tr><td>${esc(f.flag)}</td><td>${esc(f.meaning)}</td></tr>`;
+    });
+    body+=`</table></div>`;
+  }
+
+  // Variants
+  if(item.variants && item.variants.length){
+    body+=`<div class="modal-section">
+      <div class="modal-section-label">Variants</div>
+      <ul class="variants-list">`;
+    item.variants.forEach(v=>{
+      body+=`<li>${esc(v)}</li>`;
+    });
+    body+=`</ul></div>`;
+  }
+
+  // Related commands
+  if(item.relatedCommands && item.relatedCommands.length){
+    body+=`<div class="modal-section">
+      <div class="modal-section-label">Related commands</div>
+      <div class="related-list">`;
+    item.relatedCommands.forEach(r=>{
+      body+=`<span class="related-tag" onclick="jumpTo('${esc(r)}')">${esc(r)}</span>`;
+    });
+    body+=`</div></div>`;
+  }
+
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+function jumpTo(id){
+  closeModal();
+  activeCat='all';
+  query='';
+  document.getElementById('search').value='';
+  buildNav();
+  render();
+  setTimeout(()=>{
+    const el=document.getElementById('card-'+id);
+    if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('open'); }
+  },100);
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalBackdrop').addEventListener('click', e=>{
+  if(e.target===document.getElementById('modalBackdrop')) closeModal();
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   Search
+═══════════════════════════════════════════════════════════════ */
+document.getElementById('search').addEventListener('input', e=>{
+  query=e.target.value;
+  buildNav();
+  render();
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   Keyboard shortcuts
+═══════════════════════════════════════════════════════════════ */
+document.addEventListener('keydown', e=>{
+  if(e.key==='/' && document.activeElement.tagName!=='INPUT'){
+    e.preventDefault();
+    document.getElementById('search').focus();
+  }
+  if(e.key==='Escape'){
+    if(document.getElementById('modalBackdrop').classList.contains('open')){
+      closeModal(); return;
+    }
+    query='';
+    document.getElementById('search').value='';
+    buildNav(); render();
+  }
+});
+
+/* ─── Start ──────────────────────────────────────────────────── */
+boot();
+</script>
+</body>
+</html>

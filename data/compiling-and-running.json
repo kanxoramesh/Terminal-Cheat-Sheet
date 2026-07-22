@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "category": "Compiling & Running",
+    "slug": "compiling-and-running",
+    "count": 6,
+    "generatedAt": "2026-07-22T05:52:38.025Z"
+  },
+  "commands": [
+    {
+      "id": "gcc_gpp",
+      "command": {
+        "windows": "g++ (via MSYS2/MinGW or WSL)",
+        "mac": "g++",
+        "linux": "g++"
+      },
+      "title": "Compile a C++ program",
+      "descriptionShort": "Turn C++ source files into an executable.",
+      "descriptionLong": "Invokes the GCC C++ compiler. -o names the output binary, -std sets the language standard, -I adds an include directory, and -g includes debug symbols for use with a debugger.",
+      "searchKeywords": [
+        "g++",
+        "gcc",
+        "compile c++",
+        "build executable",
+        "c++ compiler"
+      ],
+      "intentKeywords": [
+        "compile my c++ code",
+        "build a c++ program with debug symbols"
+      ],
+      "category": "Compiling & Running",
+      "subcategory": "Compiling and Running Programs",
+      "variants": [
+        "g++ -o <out> -std=c++17 -I<dir> <src>",
+        "g++ ... -g (debug symbols)",
+        "g++ ... -fopenmp (parallelism)"
+      ],
+      "examples": [
+        {
+          "scenario": "Compile a project with C++17 and debug symbols for gdb",
+          "commandLine": "g++ -o app -std=c++17 -Iinclude src/*.cpp -g",
+          "expectedOutputOrEffect": "Produces an 'app' executable with debug info gdb can use",
+          "notes": "-g is worth including any time you might need to debug a crash later."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-o <name>",
+          "meaning": "Output executable name"
+        },
+        {
+          "flag": "-std=<standard>",
+          "meaning": "C++ language standard, e.g. c++17"
+        },
+        {
+          "flag": "-I<dir>",
+          "meaning": "Add a directory to search for header files"
+        },
+        {
+          "flag": "-g",
+          "meaning": "Include debug symbols"
+        },
+        {
+          "flag": "-fopenmp",
+          "meaning": "Enable OpenMP for shared-memory parallelism"
+        }
+      ],
+      "relatedCommands": [
+        "cmake",
+        "gdb",
+        "valgrind"
+      ]
+    },
+    {
+      "id": "cmake",
+      "command": {
+        "windows": "cmake",
+        "mac": "cmake",
+        "linux": "cmake"
+      },
+      "title": "Configure and build a CMake project",
+      "descriptionShort": "Generate build files and compile a project managed by CMake.",
+      "descriptionLong": "CMake is a cross-platform build system generator. `cmake -B <dir>` configures the project into a build folder, and `cmake --build <dir>` compiles it using whatever underlying build tool CMake generated (Make, Ninja, MSBuild, etc.).",
+      "searchKeywords": [
+        "cmake",
+        "build system",
+        "configure project",
+        "cmake build"
+      ],
+      "intentKeywords": [
+        "build a cmake project",
+        "set up a build folder"
+      ],
+      "category": "Compiling & Running",
+      "subcategory": "Compiling and Running Programs",
+      "variants": [
+        "cmake -B <build-dir>",
+        "cmake --build <build-dir>"
+      ],
+      "examples": [
+        {
+          "scenario": "Configure and build a project into a dedicated build folder",
+          "commandLine": "cmake -B build\ncmake --build build",
+          "expectedOutputOrEffect": "Generates build files in build/, then compiles the project using them",
+          "notes": "Keeping build/ separate from source keeps the source tree clean."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-B <dir>",
+          "meaning": "Directory to generate build files into"
+        }
+      ],
+      "relatedCommands": [
+        "g++",
+        "gdb"
+      ]
+    },
+    {
+      "id": "gdb",
+      "command": {
+        "windows": "gdb (via WSL/MinGW)",
+        "mac": "lldb (gdb often unavailable on modern Mac)",
+        "linux": "gdb"
+      },
+      "title": "Debug a compiled program",
+      "descriptionShort": "Step through a running program to find bugs.",
+      "descriptionLong": "The GNU Debugger lets you run a program under close supervision — set breakpoints, step line by line, inspect variables, and examine a crash's call stack. Requires the program to be compiled with debug symbols (-g).",
+      "searchKeywords": [
+        "gdb",
+        "debugger",
+        "debug program",
+        "breakpoint",
+        "step through code"
+      ],
+      "intentKeywords": [
+        "debug a crashing program",
+        "step through my code"
+      ],
+      "category": "Compiling & Running",
+      "subcategory": "Compiling and Running Programs",
+      "variants": [
+        "gdb <executable>",
+        "lldb <executable> (Mac equivalent)"
+      ],
+      "examples": [
+        {
+          "scenario": "Debug a compiled executable interactively",
+          "commandLine": "gdb ./my_exe",
+          "expectedOutputOrEffect": "Opens an interactive debugger session; type run to start execution",
+          "notes": "The binary needs to be compiled with -g for symbol names to show up properly."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "g++",
+        "valgrind"
+      ]
+    },
+    {
+      "id": "valgrind",
+      "command": {
+        "windows": "N/A (Windows equivalent: Dr. Memory)",
+        "mac": "N/A (limited Mac support, use leaks/Instruments)",
+        "linux": "valgrind"
+      },
+      "title": "Detect memory errors and leaks",
+      "descriptionShort": "Run a program under Valgrind to catch memory bugs.",
+      "descriptionLong": "Valgrind instruments a running program to detect memory leaks, use-after-free bugs, and out-of-bounds access, at the cost of running much slower than normal. Primarily a Linux tool; Mac and Windows have their own separate memory-debugging tools.",
+      "searchKeywords": [
+        "valgrind",
+        "memory leak",
+        "memory debugging",
+        "detect leaks"
+      ],
+      "intentKeywords": [
+        "check my program for memory leaks",
+        "debug a memory error"
+      ],
+      "category": "Compiling & Running",
+      "subcategory": "Compiling and Running Programs",
+      "variants": [
+        "valgrind ./<executable>"
+      ],
+      "examples": [
+        {
+          "scenario": "Check a compiled program for memory leaks",
+          "commandLine": "valgrind ./my_exe",
+          "expectedOutputOrEffect": "Prints a detailed report of memory allocations that were never freed, plus any invalid accesses",
+          "notes": "Expect the program to run noticeably slower under Valgrind's instrumentation."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "gdb",
+        "g++"
+      ]
+    },
+    {
+      "id": "make",
+      "command": {
+        "windows": "make (via MSYS2/MinGW/WSL)",
+        "mac": "make",
+        "linux": "make"
+      },
+      "title": "Build a project using a Makefile",
+      "descriptionShort": "Run build targets defined in a Makefile.",
+      "descriptionLong": "`make` reads a Makefile and executes the rules for the requested target (default: first target). Each target specifies commands to run and dependencies that must be built first. Widely used for C/C++ projects, but also common for scripting any multi-step build or dev workflow.",
+      "searchKeywords": [
+        "make",
+        "makefile",
+        "build project",
+        "make target",
+        "run make"
+      ],
+      "intentKeywords": [
+        "build a c or c++ project",
+        "run a makefile target"
+      ],
+      "category": "Compiling & Running",
+      "subcategory": "Build Tools",
+      "variants": [
+        "make",
+        "make <target>",
+        "make -C <dir> <target>"
+      ],
+      "examples": [
+        {
+          "scenario": "Build the default target",
+          "commandLine": "make",
+          "expectedOutputOrEffect": "Runs the first target in the Makefile, typically 'all', compiling the project",
+          "notes": "If nothing has changed since the last build, make skips up-to-date targets."
+        },
+        {
+          "scenario": "Run only the test target",
+          "commandLine": "make test",
+          "expectedOutputOrEffect": "Executes the commands under the 'test' target in the Makefile",
+          "notes": "make is not limited to compilation — teams use it for testing, linting, deploying, etc."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-j <N>",
+          "meaning": "Run N jobs in parallel for faster builds"
+        },
+        {
+          "flag": "-n",
+          "meaning": "Dry run — print commands without running them"
+        },
+        {
+          "flag": "-C <dir>",
+          "meaning": "Change to directory before reading the Makefile"
+        }
+      ],
+      "relatedCommands": [
+        "cmake",
+        "g++"
+      ]
+    },
+    {
+      "id": "make_clean_install",
+      "command": {
+        "windows": "make clean / make install (via MSYS2/WSL)",
+        "mac": "make clean / make install",
+        "linux": "make clean / make install"
+      },
+      "title": "Clean build artifacts or install",
+      "descriptionShort": "Remove compiled files with 'make clean', or install with 'make install'.",
+      "descriptionLong": "`make clean` removes previously compiled object files and binaries so the next `make` does a completely fresh build. `make install` copies the built binaries and libraries to system directories (often /usr/local). Both depend on the targets being defined in the Makefile.",
+      "searchKeywords": [
+        "make clean",
+        "make install",
+        "clean build",
+        "install from source",
+        "build from source"
+      ],
+      "intentKeywords": [
+        "clean build artifacts",
+        "install a program built from source"
+      ],
+      "category": "Compiling & Running",
+      "subcategory": "Build Tools",
+      "variants": [
+        "make clean",
+        "sudo make install"
+      ],
+      "examples": [
+        {
+          "scenario": "Force a clean rebuild after changing a header file",
+          "commandLine": "make clean && make",
+          "expectedOutputOrEffect": "Removes all .o and binary files, then rebuilds everything from scratch",
+          "notes": "Necessary when incremental builds give confusing results after major changes."
+        },
+        {
+          "scenario": "Install a tool built from source",
+          "commandLine": "sudo make install",
+          "expectedOutputOrEffect": "Copies the compiled binary to /usr/local/bin (or the prefix configured with ./configure)",
+          "notes": "sudo is usually required to write to /usr/local/."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "make",
+        "cmake",
+        "g++"
+      ]
+    }
+  ]
+}

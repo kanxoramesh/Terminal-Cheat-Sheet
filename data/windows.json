@@ -1,0 +1,356 @@
+{
+  "meta": {
+    "category": "Windows",
+    "slug": "windows",
+    "count": 6,
+    "generatedAt": "2026-07-22T05:52:38.026Z"
+  },
+  "commands": [
+    {
+      "id": "windows_cmd_basics",
+      "command": {
+        "windows": "dir / cd / mkdir / rmdir / copy / move / del",
+        "mac": "N/A (use bash equivalents)",
+        "linux": "N/A (use bash equivalents)"
+      },
+      "title": "Windows CMD file management",
+      "descriptionShort": "Core file and directory commands for the Windows Command Prompt.",
+      "descriptionLong": "The Windows Command Prompt (cmd.exe) uses its own command set. Key equivalents: `dir` = ls, `mkdir` = mkdir, `rmdir /S /Q` = rm -rf, `copy` = cp, `move` = mv, `del` = rm, `type` = cat, `cls` = clear.",
+      "searchKeywords": [
+        "cmd",
+        "windows command prompt",
+        "dir",
+        "mkdir cmd",
+        "del cmd",
+        "rmdir",
+        "cmd commands"
+      ],
+      "intentKeywords": [
+        "list files in windows cmd",
+        "delete a file in cmd",
+        "copy files in windows"
+      ],
+      "category": "Windows",
+      "subcategory": "Windows CMD",
+      "variants": [
+        "dir",
+        "dir /A (show hidden)",
+        "mkdir <name>",
+        "rmdir /S /Q <dir>",
+        "copy <src> <dest>",
+        "move <src> <dest>",
+        "del <file>",
+        "type <file>"
+      ],
+      "examples": [
+        {
+          "scenario": "List all files including hidden ones",
+          "commandLine": "dir /A",
+          "expectedOutputOrEffect": "Lists all files and directories including hidden and system files",
+          "notes": "Use dir /B for bare file names only (equivalent to ls without details)."
+        },
+        {
+          "scenario": "Delete a directory and all its contents",
+          "commandLine": "rmdir /S /Q old_build",
+          "expectedOutputOrEffect": "Recursively removes old_build and everything inside without prompting",
+          "notes": "/S = recursive, /Q = quiet (no confirmation prompt)."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "/A",
+          "meaning": "(dir) Show all files including hidden"
+        },
+        {
+          "flag": "/S /Q",
+          "meaning": "(rmdir) Recursive and quiet (no prompt)"
+        }
+      ],
+      "relatedCommands": [
+        "windows_cmd_processes",
+        "windows_cmd_network"
+      ]
+    },
+    {
+      "id": "windows_cmd_processes",
+      "command": {
+        "windows": "tasklist / taskkill",
+        "mac": "N/A (use ps / kill)",
+        "linux": "N/A (use ps / kill)"
+      },
+      "title": "List and kill processes in Windows CMD",
+      "descriptionShort": "See running processes and forcefully terminate one by PID or name.",
+      "descriptionLong": "`tasklist` is the Windows equivalent of `ps aux` — it lists every running process with its PID. `taskkill /PID <pid> /F` forcefully terminates a process; `/IM <name>` targets by image (exe) name instead of PID.",
+      "searchKeywords": [
+        "tasklist",
+        "taskkill",
+        "kill process windows",
+        "list processes windows",
+        "taskkill /PID /F"
+      ],
+      "intentKeywords": [
+        "list all running processes on windows",
+        "kill a process on windows"
+      ],
+      "category": "Windows",
+      "subcategory": "Windows CMD",
+      "variants": [
+        "tasklist",
+        "tasklist | findstr <name>",
+        "taskkill /PID <pid> /F",
+        "taskkill /IM chrome.exe /F"
+      ],
+      "examples": [
+        {
+          "scenario": "Find the PID of a stuck node process then kill it",
+          "commandLine": "tasklist | findstr node\ntaskkill /PID 4321 /F",
+          "expectedOutputOrEffect": "First command shows node.exe PID; second forcefully terminates it",
+          "notes": "/F forces termination; without it the process may ignore the request."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "/PID <pid>",
+          "meaning": "Target by process ID"
+        },
+        {
+          "flag": "/IM <name>",
+          "meaning": "Target by image (executable) name"
+        },
+        {
+          "flag": "/F",
+          "meaning": "Force termination"
+        }
+      ],
+      "relatedCommands": [
+        "windows_cmd_basics",
+        "windows_cmd_network"
+      ]
+    },
+    {
+      "id": "windows_cmd_network",
+      "command": {
+        "windows": "ipconfig / ping / tracert",
+        "mac": "N/A (use ip addr / ping / traceroute)",
+        "linux": "N/A (use ip addr / ping / traceroute)"
+      },
+      "title": "Windows CMD network commands",
+      "descriptionShort": "Check IP configuration, test connectivity, and trace network paths on Windows.",
+      "descriptionLong": "`ipconfig` shows all network interfaces and their IP addresses. `ipconfig /all` includes MAC addresses and DNS info. `ping` and `tracert` work the same as on Linux (just named differently: tracert vs traceroute).",
+      "searchKeywords": [
+        "ipconfig",
+        "ipconfig /all",
+        "tracert",
+        "windows network",
+        "ping windows",
+        "show ip address windows"
+      ],
+      "intentKeywords": [
+        "find my ip address on windows",
+        "trace network path on windows"
+      ],
+      "category": "Windows",
+      "subcategory": "Windows CMD",
+      "variants": [
+        "ipconfig",
+        "ipconfig /all",
+        "ping google.com",
+        "tracert google.com",
+        "netstat -ano"
+      ],
+      "examples": [
+        {
+          "scenario": "Find your machine's IP address and DNS server on Windows",
+          "commandLine": "ipconfig /all",
+          "expectedOutputOrEffect": "Shows each adapter with IPv4/IPv6 addresses, subnet mask, default gateway, and DNS servers",
+          "notes": "Look for the 'Ethernet adapter' or 'Wi-Fi adapter' section matching your connection."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "/all",
+          "meaning": "(ipconfig) Show all adapter details including MAC and DNS"
+        }
+      ],
+      "relatedCommands": [
+        "windows_cmd_basics",
+        "windows_cmd_processes"
+      ]
+    },
+    {
+      "id": "powershell_basics",
+      "command": {
+        "windows": "Get-ChildItem / Get-Content / Set-Location / Copy-Item / Remove-Item",
+        "mac": "N/A (use bash)",
+        "linux": "N/A (use bash)"
+      },
+      "title": "PowerShell file management",
+      "descriptionShort": "Navigate and manage files using PowerShell cmdlets.",
+      "descriptionLong": "PowerShell cmdlets follow a Verb-Noun pattern. Key file cmdlets: `Get-ChildItem` (ls/dir), `Get-Content` (cat), `Set-Location` (cd), `Copy-Item` (cp), `Move-Item` (mv), `Remove-Item` (rm), `New-Item` (touch/mkdir). All have short aliases: gci, gc, sl, cp, mv, rm, ni.",
+      "searchKeywords": [
+        "powershell",
+        "Get-ChildItem",
+        "Get-Content",
+        "Set-Location",
+        "powershell file commands",
+        "ps1"
+      ],
+      "intentKeywords": [
+        "list files in powershell",
+        "read a file in powershell",
+        "navigate in powershell"
+      ],
+      "category": "Windows",
+      "subcategory": "PowerShell",
+      "variants": [
+        "Get-ChildItem (alias: ls, dir, gci)",
+        "Get-Content <file> (alias: cat, gc)",
+        "Set-Location <path> (alias: cd, sl)",
+        "Copy-Item <src> <dest>",
+        "Remove-Item -Recurse -Force <dir>"
+      ],
+      "examples": [
+        {
+          "scenario": "List all .log files recursively in the current directory",
+          "commandLine": "Get-ChildItem -Recurse -Filter *.log",
+          "expectedOutputOrEffect": "Lists all .log files in the current directory tree with size and timestamp",
+          "notes": "Pipe to | Select-Object Name, Length to see just names and sizes."
+        },
+        {
+          "scenario": "Read and display a file",
+          "commandLine": "Get-Content app.log",
+          "expectedOutputOrEffect": "Prints the contents of app.log to the terminal — same as Linux cat",
+          "notes": "Get-Content -Tail 20 is equivalent to tail -n 20."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-Recurse",
+          "meaning": "Process subdirectories recursively"
+        },
+        {
+          "flag": "-Filter <pattern>",
+          "meaning": "Filter by filename pattern (faster than Where-Object)"
+        },
+        {
+          "flag": "-Force",
+          "meaning": "Include hidden/system items or override protection"
+        }
+      ],
+      "relatedCommands": [
+        "powershell_process",
+        "powershell_network"
+      ]
+    },
+    {
+      "id": "powershell_process",
+      "command": {
+        "windows": "Get-Process / Stop-Process / Get-Service / Start-Service",
+        "mac": "N/A",
+        "linux": "N/A"
+      },
+      "title": "PowerShell process and service management",
+      "descriptionShort": "List, stop, or start processes and Windows services with PowerShell.",
+      "descriptionLong": "`Get-Process` lists running processes (like Task Manager / ps aux). `Stop-Process` kills one by name or ID. `Get-Service` lists Windows services, and `Start-Service` / `Stop-Service` / `Restart-Service` manage them.",
+      "searchKeywords": [
+        "Get-Process",
+        "Stop-Process",
+        "Get-Service",
+        "powershell kill process",
+        "powershell service"
+      ],
+      "intentKeywords": [
+        "list processes in powershell",
+        "kill a process in powershell",
+        "restart a windows service in powershell"
+      ],
+      "category": "Windows",
+      "subcategory": "PowerShell",
+      "variants": [
+        "Get-Process",
+        "Get-Process chrome | Stop-Process",
+        "Get-Service",
+        "Restart-Service nginx"
+      ],
+      "examples": [
+        {
+          "scenario": "Kill all chrome processes",
+          "commandLine": "Get-Process chrome | Stop-Process",
+          "expectedOutputOrEffect": "All processes with the name 'chrome' are terminated",
+          "notes": "Add -Force if processes don't terminate gracefully."
+        },
+        {
+          "scenario": "Restart a Windows service",
+          "commandLine": "Restart-Service -Name 'W3SVC'",
+          "expectedOutputOrEffect": "Stops and starts the IIS service (W3SVC)",
+          "notes": "Run PowerShell as Administrator to manage services."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "powershell_basics",
+        "powershell_network"
+      ]
+    },
+    {
+      "id": "powershell_network",
+      "command": {
+        "windows": "Test-NetConnection / Invoke-WebRequest / Resolve-DnsName",
+        "mac": "N/A",
+        "linux": "N/A"
+      },
+      "title": "PowerShell network commands",
+      "descriptionShort": "Test connectivity, download files, and look up DNS with PowerShell.",
+      "descriptionLong": "`Test-NetConnection` is the PowerShell equivalent of ping + port scan. `Invoke-WebRequest` downloads URLs (like curl/wget). `Resolve-DnsName` is the PowerShell equivalent of dig/nslookup.",
+      "searchKeywords": [
+        "Test-NetConnection",
+        "Invoke-WebRequest",
+        "Resolve-DnsName",
+        "powershell ping",
+        "powershell curl",
+        "powershell dns"
+      ],
+      "intentKeywords": [
+        "test if a port is open in powershell",
+        "download a file in powershell",
+        "lookup dns in powershell"
+      ],
+      "category": "Windows",
+      "subcategory": "PowerShell",
+      "variants": [
+        "Test-NetConnection google.com",
+        "Test-NetConnection google.com -Port 443",
+        "Invoke-WebRequest https://example.com -OutFile file.html",
+        "Resolve-DnsName google.com"
+      ],
+      "examples": [
+        {
+          "scenario": "Check if port 5432 is reachable on a remote database server",
+          "commandLine": "Test-NetConnection db.internal -Port 5432",
+          "expectedOutputOrEffect": "TcpTestSucceeded: True (or False)",
+          "notes": "Equivalent to nc -zv db.internal 5432 on Linux/Mac."
+        },
+        {
+          "scenario": "Download a file from a URL",
+          "commandLine": "Invoke-WebRequest https://example.com/setup.exe -OutFile setup.exe",
+          "expectedOutputOrEffect": "Downloads setup.exe to the current directory",
+          "notes": "Alias: iwr or curl (yes, PowerShell aliased curl to Invoke-WebRequest)."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-Port <N>",
+          "meaning": "(Test-NetConnection) Test TCP connectivity on a specific port"
+        },
+        {
+          "flag": "-OutFile <file>",
+          "meaning": "(Invoke-WebRequest) Save response body to a file"
+        }
+      ],
+      "relatedCommands": [
+        "powershell_basics",
+        "powershell_process"
+      ]
+    }
+  ]
+}

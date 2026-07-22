@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "category": "Nginx",
+    "slug": "nginx",
+    "count": 3,
+    "generatedAt": "2026-07-22T05:52:38.025Z"
+  },
+  "commands": [
+    {
+      "id": "nginx_test",
+      "command": {
+        "windows": "nginx -t",
+        "mac": "nginx -t",
+        "linux": "nginx -t"
+      },
+      "title": "Test Nginx configuration",
+      "descriptionShort": "Validate nginx.conf syntax before applying changes.",
+      "descriptionLong": "`nginx -t` parses the nginx configuration files and reports any syntax errors without actually restarting the server. Always run this before reloading or restarting nginx to avoid taking the server down with a bad config.",
+      "searchKeywords": [
+        "nginx -t",
+        "nginx test config",
+        "validate nginx",
+        "nginx syntax check"
+      ],
+      "intentKeywords": [
+        "check nginx config before reloading",
+        "validate my nginx configuration file"
+      ],
+      "category": "Nginx",
+      "subcategory": "Nginx management",
+      "variants": [
+        "nginx -t",
+        "nginx -T (also print full resolved config)"
+      ],
+      "examples": [
+        {
+          "scenario": "Confirm a config change is valid before reloading nginx",
+          "commandLine": "nginx -t && systemctl reload nginx",
+          "expectedOutputOrEffect": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file test is successful\nReloads nginx only if the test passes.",
+          "notes": "Use nginx -T (capital T) to also print the entire merged config."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-t",
+          "meaning": "Test configuration syntax"
+        },
+        {
+          "flag": "-T",
+          "meaning": "Test and dump the full resolved configuration"
+        }
+      ],
+      "relatedCommands": [
+        "systemctl",
+        "nginx_logs"
+      ]
+    },
+    {
+      "id": "nginx_logs",
+      "command": {
+        "windows": "type C:\\nginx\\logs\\access.log",
+        "mac": "tail -f /var/log/nginx/access.log",
+        "linux": "tail -f /var/log/nginx/access.log"
+      },
+      "title": "Follow Nginx access and error logs",
+      "descriptionShort": "Watch nginx access or error logs in real time.",
+      "descriptionLong": "Nginx writes two main log files: access.log (every HTTP request) and error.log (warnings, errors, and crashes). Tailing these live is the fastest way to debug 404s, 502s, upstream timeouts, and permission errors.",
+      "searchKeywords": [
+        "nginx logs",
+        "nginx access log",
+        "nginx error log",
+        "tail nginx log",
+        "debug nginx"
+      ],
+      "intentKeywords": [
+        "watch nginx live requests",
+        "see nginx errors in real time",
+        "debug a 502 bad gateway"
+      ],
+      "category": "Nginx",
+      "subcategory": "Nginx management",
+      "variants": [
+        "tail -f /var/log/nginx/access.log",
+        "tail -f /var/log/nginx/error.log",
+        "tail -f /var/log/nginx/access.log | grep ' 5[0-9][0-9] '"
+      ],
+      "examples": [
+        {
+          "scenario": "Watch only 5xx errors in the nginx access log live",
+          "commandLine": "tail -f /var/log/nginx/access.log | grep ' 5[0-9][0-9] '",
+          "expectedOutputOrEffect": "Streams only lines with HTTP 500/502/503/504 etc. as they occur",
+          "notes": "Error log is usually more useful for diagnosing upstream or config problems."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "nginx_test",
+        "systemctl",
+        "journalctl"
+      ]
+    },
+    {
+      "id": "nginx_reload",
+      "command": {
+        "windows": "nginx -s reload",
+        "mac": "nginx -s reload",
+        "linux": "systemctl reload nginx"
+      },
+      "title": "Reload or restart Nginx",
+      "descriptionShort": "Apply config changes without downtime (reload) or fully restart the service.",
+      "descriptionLong": "`systemctl reload nginx` sends SIGHUP which makes nginx re-read config and gracefully hand off connections — zero downtime. `systemctl restart nginx` fully stops and starts (brief downtime). Always run `nginx -t` before either.",
+      "searchKeywords": [
+        "nginx reload",
+        "restart nginx",
+        "nginx -s reload",
+        "nginx no downtime reload"
+      ],
+      "intentKeywords": [
+        "reload nginx config without downtime",
+        "restart nginx after a config change"
+      ],
+      "category": "Nginx",
+      "subcategory": "Nginx management",
+      "variants": [
+        "systemctl reload nginx",
+        "systemctl restart nginx",
+        "nginx -s reload"
+      ],
+      "examples": [
+        {
+          "scenario": "Deploy a new nginx config with zero downtime",
+          "commandLine": "nginx -t && systemctl reload nginx",
+          "expectedOutputOrEffect": "Config validated, then nginx gracefully reloads with the new config — no dropped connections",
+          "notes": "Prefer reload over restart in production to avoid dropping in-flight requests."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "nginx_test",
+        "systemctl",
+        "nginx_logs"
+      ]
+    }
+  ]
+}

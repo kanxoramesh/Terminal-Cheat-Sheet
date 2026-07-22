@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "category": "Terminal Shortcuts",
+    "slug": "terminal-shortcuts",
+    "count": 2,
+    "generatedAt": "2026-07-22T05:52:38.026Z"
+  },
+  "commands": [
+    {
+      "id": "terminal_shortcuts",
+      "command": {
+        "windows": "Various (see description)",
+        "mac": "Ctrl+C / Ctrl+Z / Ctrl+R / Ctrl+A / Ctrl+E / Ctrl+L",
+        "linux": "Ctrl+C / Ctrl+Z / Ctrl+R / Ctrl+A / Ctrl+E / Ctrl+L"
+      },
+      "title": "Essential terminal keyboard shortcuts",
+      "descriptionShort": "Speed up terminal work with these universal readline keyboard shortcuts.",
+      "descriptionLong": "These readline shortcuts work in bash, zsh, and most terminal programs on Linux and Mac. Ctrl+C stops the running process, Ctrl+Z suspends it to background, Ctrl+R opens reverse history search, Ctrl+A/E jump to line start/end, Ctrl+L clears the screen.",
+      "searchKeywords": [
+        "terminal shortcuts",
+        "ctrl c",
+        "ctrl z",
+        "ctrl r",
+        "ctrl a ctrl e",
+        "clear screen ctrl l",
+        "readline shortcuts"
+      ],
+      "intentKeywords": [
+        "stop a running command",
+        "search command history",
+        "go to start of line in terminal"
+      ],
+      "category": "Terminal Shortcuts",
+      "subcategory": "Keyboard shortcuts",
+      "variants": [
+        "Ctrl+C  — interrupt / stop current process",
+        "Ctrl+Z  — suspend to background (resume with fg)",
+        "Ctrl+R  — reverse history search (type to filter)",
+        "Ctrl+A  — jump to start of line",
+        "Ctrl+E  — jump to end of line",
+        "Ctrl+L  — clear the screen (keeps history)",
+        "Ctrl+U  — delete from cursor to start of line",
+        "Ctrl+K  — delete from cursor to end of line",
+        "Ctrl+W  — delete previous word",
+        "!!      — repeat the last command",
+        "!<N>    — run command number N from history",
+        "Alt+.   — insert last argument of previous command"
+      ],
+      "examples": [
+        {
+          "scenario": "Quickly re-run the previous command with sudo",
+          "commandLine": "sudo !!",
+          "expectedOutputOrEffect": "Repeats the last command prefixed with sudo",
+          "notes": "!! expands to the exact previous command before execution."
+        },
+        {
+          "scenario": "Search for a previously run kubectl command",
+          "commandLine": "Ctrl+R, then type 'kubectl'",
+          "expectedOutputOrEffect": "Reverse-searches history and shows the most recent matching command",
+          "notes": "Press Ctrl+R again to cycle to older matches. Enter to run, Esc to edit first."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "history",
+        "jobs_fg",
+        "screen",
+        "tmux"
+      ]
+    },
+    {
+      "id": "terminal_history_tricks",
+      "command": {
+        "windows": "F7 (cmd history popup)",
+        "mac": "history / fc / !!",
+        "linux": "history / fc / !!"
+      },
+      "title": "Command history tricks",
+      "descriptionShort": "Navigate, search, and reuse command history efficiently.",
+      "descriptionLong": "`history` shows all past commands with line numbers. `!<N>` re-runs command number N. `!!` re-runs the last command. `history | grep <keyword>` finds past commands. `fc` opens the last command in your editor for modification then runs it.",
+      "searchKeywords": [
+        "history",
+        "command history",
+        "!!",
+        "history grep",
+        "fc",
+        "rerun command"
+      ],
+      "intentKeywords": [
+        "find a command i ran earlier",
+        "repeat a previous command by number",
+        "edit and rerun last command"
+      ],
+      "category": "Terminal Shortcuts",
+      "subcategory": "Keyboard shortcuts",
+      "variants": [
+        "history",
+        "history | grep <keyword>",
+        "!<N>",
+        "!!",
+        "fc"
+      ],
+      "examples": [
+        {
+          "scenario": "Find a long docker command you ran 2 hours ago",
+          "commandLine": "history | grep 'docker run'",
+          "expectedOutputOrEffect": "Lists all past commands containing 'docker run' with their history line numbers",
+          "notes": "Use !<N> to re-run the one you want: e.g. !342"
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "terminal_shortcuts",
+        "alias"
+      ]
+    }
+  ]
+}

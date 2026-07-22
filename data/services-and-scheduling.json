@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "category": "Services & Scheduling",
+    "slug": "services-and-scheduling",
+    "count": 3,
+    "generatedAt": "2026-07-22T05:52:38.022Z"
+  },
+  "commands": [
+    {
+      "id": "systemctl",
+      "command": {
+        "windows": "sc / Get-Service",
+        "mac": "N/A (systemd is Linux-only)",
+        "linux": "sudo systemctl"
+      },
+      "title": "Control a systemd service",
+      "descriptionShort": "Start, stop, restart, or check the status of a background service.",
+      "descriptionLong": "systemctl is the main interface to systemd, the service manager on most modern Linux distros. Use it to control long-running services (databases, web servers, custom daemons) without manually managing processes.",
+      "searchKeywords": [
+        "systemctl",
+        "service management",
+        "start service",
+        "stop service",
+        "restart service",
+        "service status",
+        "systemd"
+      ],
+      "intentKeywords": [
+        "restart a service",
+        "check if a service is running",
+        "stop a background service"
+      ],
+      "category": "Services & Scheduling",
+      "subcategory": "Service management",
+      "variants": [
+        "sudo systemctl start/stop/restart/status <service>",
+        "sudo systemctl reload <service>",
+        "sc / Get-Service, Start-Service (Windows equivalents)"
+      ],
+      "examples": [
+        {
+          "scenario": "Restart ClickHouse after a config change",
+          "commandLine": "sudo systemctl restart clickhouse-server",
+          "expectedOutputOrEffect": "The service stops and starts again, picking up the new config",
+          "notes": "restart = stop then start; reload applies config without a full restart, when supported."
+        },
+        {
+          "scenario": "Check whether a service is healthy",
+          "commandLine": "sudo systemctl status clickhouse-server",
+          "expectedOutputOrEffect": "Shows active/inactive state plus the last several log lines",
+          "notes": "Green 'active (running)' means it's up."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "journalctl",
+        "ps",
+        "kill"
+      ]
+    },
+    {
+      "id": "journalctl",
+      "command": {
+        "windows": "Get-EventLog / Get-WinEvent",
+        "mac": "N/A (systemd is Linux-only)",
+        "linux": "journalctl"
+      },
+      "title": "View systemd service logs",
+      "descriptionShort": "Read logs collected by systemd, live or historical.",
+      "descriptionLong": "journalctl queries the systemd journal, the centralized log store for services managed by systemd. -f follows new entries live like tail -f, and -u filters to a single unit/service.",
+      "searchKeywords": [
+        "journalctl",
+        "systemd logs",
+        "service logs",
+        "follow logs",
+        "journal"
+      ],
+      "intentKeywords": [
+        "view logs for a service",
+        "follow a service's logs live"
+      ],
+      "category": "Services & Scheduling",
+      "subcategory": "Service management",
+      "variants": [
+        "journalctl -f",
+        "journalctl -u <unit_name>",
+        "Get-WinEvent (Windows equivalent)"
+      ],
+      "examples": [
+        {
+          "scenario": "Tail the last 200 lines of a specific service's logs",
+          "commandLine": "journalctl -u clickhouse-server -n 200 --no-pager",
+          "expectedOutputOrEffect": "Prints the most recent 200 log lines for that unit and exits",
+          "notes": "--no-pager avoids dropping into `less`, useful when piping output."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-f",
+          "meaning": "Follow the journal live"
+        },
+        {
+          "flag": "-u <unit>",
+          "meaning": "Filter to a specific systemd unit"
+        },
+        {
+          "flag": "-n <N>",
+          "meaning": "Show only the last N lines"
+        },
+        {
+          "flag": "--no-pager",
+          "meaning": "Print directly instead of opening a pager"
+        }
+      ],
+      "relatedCommands": [
+        "systemctl",
+        "tail"
+      ]
+    },
+    {
+      "id": "crontab",
+      "command": {
+        "windows": "schtasks",
+        "mac": "crontab -e",
+        "linux": "crontab -e"
+      },
+      "title": "Schedule recurring jobs",
+      "descriptionShort": "Run a command automatically on a recurring schedule.",
+      "descriptionLong": "crontab -e opens the current user's cron table for editing, where each line defines a schedule (minute, hour, day, month, weekday) and a command to run. crontab -l lists the current jobs without opening an editor.",
+      "searchKeywords": [
+        "crontab",
+        "cron job",
+        "scheduled task",
+        "recurring task",
+        "cron schedule"
+      ],
+      "intentKeywords": [
+        "run this script every night",
+        "schedule a recurring task"
+      ],
+      "category": "Services & Scheduling",
+      "subcategory": "Cron jobs and scheduling",
+      "variants": [
+        "crontab -e (edit)",
+        "crontab -l (list)",
+        "schtasks (Windows cmd)",
+        "Task Scheduler (Windows GUI)"
+      ],
+      "examples": [
+        {
+          "scenario": "Run a nightly export script at 2am",
+          "commandLine": "crontab -e\n0 2 * * * /home/ramesh/scripts/nightly_export.sh",
+          "expectedOutputOrEffect": "The script now runs automatically every day at 02:00",
+          "notes": "Field order is minute hour day-of-month month day-of-week."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "systemctl",
+        "at"
+      ]
+    }
+  ]
+}

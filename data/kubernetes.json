@@ -1,0 +1,657 @@
+{
+  "meta": {
+    "category": "Kubernetes",
+    "slug": "kubernetes",
+    "count": 14,
+    "generatedAt": "2026-07-22T05:52:38.024Z"
+  },
+  "commands": [
+    {
+      "id": "kubectl_get",
+      "command": {
+        "windows": "kubectl get",
+        "mac": "kubectl get",
+        "linux": "kubectl get"
+      },
+      "title": "List Kubernetes resources",
+      "descriptionShort": "Show pods, deployments, services, or other resources in a cluster.",
+      "descriptionLong": "The primary way to inspect what's running in a Kubernetes cluster. `kubectl get pods` lists pods, `kubectl get all` lists deployments/pods/services together, and --namespace scopes the query to one namespace.",
+      "searchKeywords": [
+        "kubectl get",
+        "list pods",
+        "list deployments",
+        "kubernetes resources",
+        "get all"
+      ],
+      "intentKeywords": [
+        "what's running in my cluster",
+        "list pods in a namespace"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl get pods",
+        "kubectl get all",
+        "kubectl get pods --namespace=<ns>"
+      ],
+      "examples": [
+        {
+          "scenario": "Check what's running in a specific team namespace",
+          "commandLine": "kubectl get pods --namespace=data-eng",
+          "expectedOutputOrEffect": "Lists every pod in the data-eng namespace with its status and restart count",
+          "notes": "Omit --namespace to see only the default namespace."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--namespace / -n",
+          "meaning": "Scope the query to a specific namespace"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl describe",
+        "kubectl logs"
+      ]
+    },
+    {
+      "id": "kubectl_apply",
+      "command": {
+        "windows": "kubectl apply",
+        "mac": "kubectl apply",
+        "linux": "kubectl apply"
+      },
+      "title": "Create or update resources from a manifest",
+      "descriptionShort": "Apply a YAML file's desired state to the cluster.",
+      "descriptionLong": "Declaratively creates resources that don't exist yet, and updates ones that do, to match a YAML manifest file. This is the standard way to manage Kubernetes resources in a repeatable, version-controllable way, rather than issuing imperative create/expose commands.",
+      "searchKeywords": [
+        "kubectl apply",
+        "apply manifest",
+        "yaml deployment",
+        "declarative kubernetes"
+      ],
+      "intentKeywords": [
+        "deploy this yaml file",
+        "update a kubernetes resource from a file"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl apply -f <file.yaml>"
+      ],
+      "examples": [
+        {
+          "scenario": "Deploy a set of related resources defined as YAML",
+          "commandLine": "kubectl apply -f pg-config.yaml\nkubectl apply -f pg-deployment.yaml",
+          "expectedOutputOrEffect": "Creates the ConfigMap and Deployment described in each file, or updates them if they already exist",
+          "notes": "Applying the same file again is safe — it only changes what's different."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-f <file>",
+          "meaning": "Path to the manifest file to apply"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl get",
+        "kubectl describe"
+      ]
+    },
+    {
+      "id": "kubectl_describe",
+      "command": {
+        "windows": "kubectl describe",
+        "mac": "kubectl describe",
+        "linux": "kubectl describe"
+      },
+      "title": "Show detailed info and events for a resource",
+      "descriptionShort": "Get a full, human-readable dump of a resource's config, status, and recent events.",
+      "descriptionLong": "Far more detailed than `get` — shows a pod or deployment's full spec, current status, and a chronological event log (scheduling, image pulls, crashes), which is usually the fastest way to diagnose why something isn't working.",
+      "searchKeywords": [
+        "kubectl describe",
+        "pod details",
+        "debug pod",
+        "pod events",
+        "why is my pod not starting"
+      ],
+      "intentKeywords": [
+        "debug why a pod won't start",
+        "see full details of a resource"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl describe pod <name>",
+        "kubectl describe deployment <name>"
+      ],
+      "examples": [
+        {
+          "scenario": "Diagnose a pod that's stuck or crash-looping",
+          "commandLine": "kubectl describe pod k8-node-deployment-abc123",
+          "expectedOutputOrEffect": "Prints the pod's spec plus an Events section showing things like failed image pulls or OOM kills",
+          "notes": "The Events section at the bottom is usually where the actual problem shows up."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "kubectl get",
+        "kubectl logs"
+      ]
+    },
+    {
+      "id": "kubectl_logs",
+      "command": {
+        "windows": "kubectl logs",
+        "mac": "kubectl logs",
+        "linux": "kubectl logs"
+      },
+      "title": "View logs from a pod or deployment",
+      "descriptionShort": "Read the console output of a running container in the cluster.",
+      "descriptionLong": "Prints the stdout/stderr of a pod's container. -f follows live, similar to `docker logs -f` or `tail -f`. When pointed at a deployment name, Kubernetes resolves it to one of its running pods.",
+      "searchKeywords": [
+        "kubectl logs",
+        "pod logs",
+        "follow pod logs",
+        "debug kubernetes app"
+      ],
+      "intentKeywords": [
+        "see what a pod is printing",
+        "watch a deployment's logs live"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl logs <pod>",
+        "kubectl logs <deployment> -f"
+      ],
+      "examples": [
+        {
+          "scenario": "Follow a deployment's logs live while debugging a rollout",
+          "commandLine": "kubectl logs k8-node -f",
+          "expectedOutputOrEffect": "Streams new log output from the deployment's pod as it happens",
+          "notes": "Add -f (follow) the same way you would with docker logs or tail."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-f",
+          "meaning": "Follow logs live"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl get",
+        "kubectl describe"
+      ]
+    },
+    {
+      "id": "kubectl_expose_rollout",
+      "command": {
+        "windows": "kubectl expose / rollout",
+        "mac": "kubectl expose / rollout",
+        "linux": "kubectl expose / rollout"
+      },
+      "title": "Expose a deployment and manage rollouts",
+      "descriptionShort": "Create a Service for a deployment, and roll it onto a new image version.",
+      "descriptionLong": "`kubectl expose` creates a Service that gives a deployment a stable network endpoint. `kubectl set image` updates a deployment to a new container image, and `kubectl rollout status` watches that rollout complete.",
+      "searchKeywords": [
+        "kubectl expose",
+        "kubectl rollout",
+        "kubernetes service",
+        "rolling update",
+        "deploy new version"
+      ],
+      "intentKeywords": [
+        "expose my deployment as a service",
+        "roll out a new image version"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl expose deployment <name> --port=<p> --target-port=<tp>",
+        "kubectl set image deployment <name> <container>=<image>",
+        "kubectl rollout status deploy <name>"
+      ],
+      "examples": [
+        {
+          "scenario": "Expose a deployment externally via NodePort",
+          "commandLine": "kubectl expose deployment k8-node --port=8080 --target-port=80 --type=NodePort",
+          "expectedOutputOrEffect": "Creates a Service reachable on port 8080 that forwards to container port 80",
+          "notes": "type=NodePort makes it reachable from outside the cluster via the node's IP."
+        },
+        {
+          "scenario": "Roll a deployment onto a new image and watch it complete",
+          "commandLine": "kubectl set image deployment k8-node k8-node=myrepo/k8-demo-node:1.0.1\nkubectl rollout status deploy k8-node",
+          "expectedOutputOrEffect": "Kubernetes gradually replaces old pods with new ones running the updated image",
+          "notes": "rollout status blocks and prints progress until the rollout finishes or fails."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--port / --target-port",
+          "meaning": "Service port and the container port it forwards to"
+        },
+        {
+          "flag": "--type",
+          "meaning": "Service type: ClusterIP (internal), NodePort, or LoadBalancer"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl apply",
+        "kubectl get"
+      ]
+    },
+    {
+      "id": "kubectl_delete",
+      "command": {
+        "windows": "kubectl delete",
+        "mac": "kubectl delete",
+        "linux": "kubectl delete"
+      },
+      "title": "Delete Kubernetes resources",
+      "descriptionShort": "Remove pods, deployments, services, or other resources from the cluster.",
+      "descriptionLong": "Deletes one or more Kubernetes resources either by name, by label selector, or by the same manifest file used to create them. Deleting a Deployment also removes its ReplicaSet and Pods.",
+      "searchKeywords": [
+        "kubectl delete",
+        "delete pod",
+        "delete deployment",
+        "remove kubernetes resource"
+      ],
+      "intentKeywords": [
+        "delete a pod",
+        "remove a deployment from kubernetes"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl delete pod <name>",
+        "kubectl delete -f <file.yaml>",
+        "kubectl delete deployment <name>",
+        "kubectl delete all --all -n <ns>"
+      ],
+      "examples": [
+        {
+          "scenario": "Delete all resources created by a manifest file",
+          "commandLine": "kubectl delete -f app-deployment.yaml",
+          "expectedOutputOrEffect": "Removes all resources described in the file from the cluster",
+          "notes": "This is the clean inverse of kubectl apply -f."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-f <file>",
+          "meaning": "Delete all resources described in this manifest file"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl apply",
+        "kubectl get"
+      ]
+    },
+    {
+      "id": "kubectl_exec",
+      "command": {
+        "windows": "kubectl exec",
+        "mac": "kubectl exec",
+        "linux": "kubectl exec"
+      },
+      "title": "Run a command inside a pod",
+      "descriptionShort": "Open a shell or execute a one-off command inside a running pod.",
+      "descriptionLong": "Runs a command directly inside a pod's container. `-it` gives an interactive terminal — same as `docker exec -it`. Use -- to separate kubectl flags from the command you want to run.",
+      "searchKeywords": [
+        "kubectl exec",
+        "shell into pod",
+        "exec into pod",
+        "run command in kubernetes pod"
+      ],
+      "intentKeywords": [
+        "get a shell inside a kubernetes pod",
+        "run a debug command in a pod"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl exec -it <pod> -- bash",
+        "kubectl exec -it <pod> -c <container> -- sh"
+      ],
+      "examples": [
+        {
+          "scenario": "Get an interactive shell inside a running pod",
+          "commandLine": "kubectl exec -it my-pod -- bash",
+          "expectedOutputOrEffect": "Opens a bash shell inside the pod",
+          "notes": "Use sh instead of bash on minimal images. Add -c <container> if the pod has multiple containers."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "-it",
+          "meaning": "Interactive terminal"
+        },
+        {
+          "flag": "-c <container>",
+          "meaning": "Target a specific container in a multi-container pod"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl get",
+        "kubectl describe",
+        "docker exec"
+      ]
+    },
+    {
+      "id": "kubectl_port_forward",
+      "command": {
+        "windows": "kubectl port-forward",
+        "mac": "kubectl port-forward",
+        "linux": "kubectl port-forward"
+      },
+      "title": "Forward a local port to a pod or service",
+      "descriptionShort": "Access a Kubernetes pod or service on your local machine without exposing it publicly.",
+      "descriptionLong": "Creates a tunnel from a port on your machine to a port inside a pod or service in the cluster. Useful for accessing dashboards, databases, or services that are only reachable inside the cluster.",
+      "searchKeywords": [
+        "kubectl port-forward",
+        "port forwarding kubernetes",
+        "access pod locally",
+        "forward kubernetes port",
+        "local port to pod"
+      ],
+      "intentKeywords": [
+        "access a kubernetes service locally",
+        "forward a port from a pod to my machine"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl port-forward pod/<name> 8080:80",
+        "kubectl port-forward svc/<name> 5432:5432",
+        "kubectl port-forward deploy/<name> 3000:3000"
+      ],
+      "examples": [
+        {
+          "scenario": "Access a Postgres database inside the cluster from a local client",
+          "commandLine": "kubectl port-forward svc/postgres 5432:5432",
+          "expectedOutputOrEffect": "You can now connect to postgres on localhost:5432 as if it were running locally",
+          "notes": "This blocks the terminal; run in background with & or a separate tab."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "kubectl get",
+        "kubectl expose"
+      ]
+    },
+    {
+      "id": "kubectl_config",
+      "command": {
+        "windows": "kubectl config",
+        "mac": "kubectl config",
+        "linux": "kubectl config"
+      },
+      "title": "Manage kubeconfig contexts",
+      "descriptionShort": "Switch between clusters, users, and namespaces configured in your kubeconfig.",
+      "descriptionLong": "kubectl uses a kubeconfig file (~/.kube/config) to store cluster connection info and credentials. `kubectl config get-contexts` lists available contexts, `use-context` switches the active one, and `set-context --current --namespace` changes the default namespace.",
+      "searchKeywords": [
+        "kubectl config",
+        "switch cluster",
+        "change context",
+        "kubeconfig",
+        "kubectl use-context",
+        "switch namespace"
+      ],
+      "intentKeywords": [
+        "switch to a different kubernetes cluster",
+        "change the default namespace"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl config get-contexts",
+        "kubectl config use-context <name>",
+        "kubectl config set-context --current --namespace=<ns>"
+      ],
+      "examples": [
+        {
+          "scenario": "Switch to a different cluster context",
+          "commandLine": "kubectl config use-context prod-cluster",
+          "expectedOutputOrEffect": "All subsequent kubectl commands now target prod-cluster",
+          "notes": "Run get-contexts first to see available context names."
+        },
+        {
+          "scenario": "Set a default namespace so you stop typing -n on every command",
+          "commandLine": "kubectl config set-context --current --namespace=data-eng",
+          "expectedOutputOrEffect": "kubectl commands now default to the data-eng namespace",
+          "notes": "Useful when working in one namespace for an extended session."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "kubectl get",
+        "kubectl apply"
+      ]
+    },
+    {
+      "id": "kubectl_scale",
+      "command": {
+        "windows": "kubectl scale",
+        "mac": "kubectl scale",
+        "linux": "kubectl scale"
+      },
+      "title": "Scale a deployment",
+      "descriptionShort": "Set the number of replicas for a deployment, statefulset, or replicaset.",
+      "descriptionLong": "Adjusts how many pod replicas Kubernetes maintains for a workload. Scaling to 0 stops all pods without deleting the deployment. Scaling up creates new pods to match the desired count.",
+      "searchKeywords": [
+        "kubectl scale",
+        "scale deployment",
+        "change replicas",
+        "scale down",
+        "scale up kubernetes"
+      ],
+      "intentKeywords": [
+        "scale a kubernetes deployment",
+        "set replica count",
+        "stop all pods temporarily"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl scale deployment <name> --replicas=<N>",
+        "kubectl scale deployment <name> --replicas=0"
+      ],
+      "examples": [
+        {
+          "scenario": "Scale a deployment to zero to temporarily take it offline",
+          "commandLine": "kubectl scale deployment my-api --replicas=0",
+          "expectedOutputOrEffect": "All pods for my-api are terminated; deployment definition remains intact",
+          "notes": "Scale back up with --replicas=3 (or whatever your normal count is) to restore it."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--replicas=<N>",
+          "meaning": "Desired number of pod replicas"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl get",
+        "kubectl rollout"
+      ]
+    },
+    {
+      "id": "kubectl_rollout",
+      "command": {
+        "windows": "kubectl rollout",
+        "mac": "kubectl rollout",
+        "linux": "kubectl rollout"
+      },
+      "title": "Manage and undo deployment rollouts",
+      "descriptionShort": "Check rollout status, view history, or roll back to a previous version.",
+      "descriptionLong": "`kubectl rollout status` waits until a rollout completes. `kubectl rollout history` shows past revisions. `kubectl rollout undo` rolls the deployment back to the previous (or a specific) revision.",
+      "searchKeywords": [
+        "kubectl rollout",
+        "rollback kubernetes",
+        "undo deployment",
+        "rollout history",
+        "rollout status"
+      ],
+      "intentKeywords": [
+        "roll back a failed deployment",
+        "undo a kubernetes rollout",
+        "check if rollout is done"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl rollout status deploy/<name>",
+        "kubectl rollout history deploy/<name>",
+        "kubectl rollout undo deploy/<name>"
+      ],
+      "examples": [
+        {
+          "scenario": "Roll back a deployment after a bad release",
+          "commandLine": "kubectl rollout undo deployment my-api",
+          "expectedOutputOrEffect": "Kubernetes reverts the deployment to the previous revision's pod template",
+          "notes": "Use --to-revision=<N> to roll back to a specific historic revision."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--to-revision=<N>",
+          "meaning": "Roll back to a specific revision number from rollout history"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl apply",
+        "kubectl scale",
+        "kubectl describe"
+      ]
+    },
+    {
+      "id": "kubectl_top",
+      "command": {
+        "windows": "kubectl top",
+        "mac": "kubectl top",
+        "linux": "kubectl top"
+      },
+      "title": "Show CPU and memory usage in the cluster",
+      "descriptionShort": "Display live resource consumption for pods or nodes.",
+      "descriptionLong": "`kubectl top pods` shows CPU/memory used by each pod, and `kubectl top nodes` shows node-level utilization. Requires the metrics-server to be running in the cluster.",
+      "searchKeywords": [
+        "kubectl top",
+        "pod resource usage",
+        "node resource usage",
+        "kubernetes cpu memory",
+        "metrics server"
+      ],
+      "intentKeywords": [
+        "see which pod is using the most cpu",
+        "check kubernetes resource usage"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl top pods",
+        "kubectl top pods -n <ns>",
+        "kubectl top nodes"
+      ],
+      "examples": [
+        {
+          "scenario": "Find the most resource-hungry pods in the data-eng namespace",
+          "commandLine": "kubectl top pods -n data-eng --sort-by=memory",
+          "expectedOutputOrEffect": "Lists pods sorted by memory consumption, highest first",
+          "notes": "metrics-server must be installed; many managed clusters include it by default."
+        }
+      ],
+      "flags": [
+        {
+          "flag": "--sort-by",
+          "meaning": "Sort output by cpu or memory"
+        }
+      ],
+      "relatedCommands": [
+        "kubectl get",
+        "kubectl describe"
+      ]
+    },
+    {
+      "id": "kubectl_cp",
+      "command": {
+        "windows": "kubectl cp",
+        "mac": "kubectl cp",
+        "linux": "kubectl cp"
+      },
+      "title": "Copy files between local machine and a pod",
+      "descriptionShort": "Transfer files to or from a running pod without exec or SSH.",
+      "descriptionLong": "Works like `scp` but targets a Kubernetes pod. Use `<namespace>/<pod>:/path` or just `<pod>:/path` to specify the pod-side path.",
+      "searchKeywords": [
+        "kubectl cp",
+        "copy file to pod",
+        "copy from pod",
+        "upload to kubernetes",
+        "download from kubernetes"
+      ],
+      "intentKeywords": [
+        "copy a file into a running pod",
+        "extract a file from a pod"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl cp <local> <pod>:<dest>",
+        "kubectl cp <pod>:<src> <local>"
+      ],
+      "examples": [
+        {
+          "scenario": "Copy a config file into a running pod",
+          "commandLine": "kubectl cp ./config.yaml my-pod:/app/config.yaml",
+          "expectedOutputOrEffect": "config.yaml appears at /app/config.yaml inside the pod",
+          "notes": "tar must be available inside the container; it's used internally by kubectl cp."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "kubectl exec",
+        "docker cp"
+      ]
+    },
+    {
+      "id": "kubectl_create_namespace",
+      "command": {
+        "windows": "kubectl create namespace",
+        "mac": "kubectl create namespace",
+        "linux": "kubectl create namespace"
+      },
+      "title": "Create a Kubernetes namespace",
+      "descriptionShort": "Add a new namespace to isolate workloads within the cluster.",
+      "descriptionLong": "Namespaces partition a single cluster into virtual clusters, letting teams share the same cluster while keeping their resources separate. Use `kubectl get namespaces` to list existing ones.",
+      "searchKeywords": [
+        "kubectl namespace",
+        "create namespace",
+        "kubernetes namespace",
+        "list namespaces"
+      ],
+      "intentKeywords": [
+        "create a new kubernetes namespace",
+        "list all namespaces"
+      ],
+      "category": "Kubernetes",
+      "subcategory": "Kubectl",
+      "variants": [
+        "kubectl create namespace <name>",
+        "kubectl get namespaces",
+        "kubectl delete namespace <name>"
+      ],
+      "examples": [
+        {
+          "scenario": "Create a namespace for a staging environment",
+          "commandLine": "kubectl create namespace staging",
+          "expectedOutputOrEffect": "A new namespace 'staging' is created in the cluster",
+          "notes": "Then use -n staging (or set it as default in kubeconfig) on all subsequent commands."
+        }
+      ],
+      "flags": [],
+      "relatedCommands": [
+        "kubectl config",
+        "kubectl apply"
+      ]
+    }
+  ]
+}
