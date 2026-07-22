@@ -306,6 +306,9 @@
         {
           "flag": "--state=failed",
           "description": "Filter to only failed units"
+        },{
+          "flag": "--state=running",
+          "description": "Filter to only running units"
         }
       ],
       "examples": [

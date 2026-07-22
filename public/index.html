@@ -529,7 +529,7 @@ function matchesSearch(item, q){
     cmdForPlatform(item.command),
     item.category, item.subcategory,
     ...(item.examples||[]).map(e=>e.commandLine+' '+e.scenario),
-    ...(item.flags||[]).map(f=>f.flag+' '+f.meaning),
+    ...(item.flags||[]).map(f=>`${f.flag||''} ${f.meaning||f.description||''}`),
   ].join(' ').toLowerCase();
   return pool.includes(ql);
 }
@@ -761,7 +761,7 @@ function showModal(e, id){
       <div class="modal-section-label">Flags / Options</div>
       <table class="flags-table">`;
     item.flags.forEach(f=>{
-      body+=`<tr><td>${esc(f.flag)}</td><td>${esc(f.meaning)}</td></tr>`;
+      body+=`<tr><td>${esc(f.flag || '')}</td><td>${esc(f.meaning || f.description || '')}</td></tr>`;
     });
     body+=`</table></div>`;
   }
